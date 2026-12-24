@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Leo núi Vật lí</title>
+<meta name="claude:search" content="Trò chơi ôn tập Vật lí 12, chương Vật lí nhiệt, chơi trên điện thoại. Người chơi trả lời câu hỏi để leo 12 chặng lên đỉnh Fansipan, sai thì tụt xuống và xem lời giải, câu sai sẽ gặp lại. Hình núi vẽ phẳng nhiều màu, có nhân vật đeo ba lô, 3 mạng và bảng kết quả theo từng bài. Educational physics quiz climbing game in Vietnamese.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174f7a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Lexend:wght@400;500;600;700&display=swap&subset=vietnamese">
+<style>
+/*KIEU*/
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="canh">
+    <svg id="nui" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Núi Fansipan với đường mòn 12 chặng và người leo núi"></svg>
+    <div id="dau">
+      <div><h1>Leo núi Vật lí</h1><p class="chu">Ôn chương Vật lí nhiệt, lớp 12</p></div>
+      <div class="the">
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M3 20L10 7l4 7 2-3 5 9z" fill="#1d5c4e"/></svg>Trả lời đúng thì leo một chặng. Có 12 chặng, càng lên càng khó.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#c92a54"/></svg>Trả lời sai thì tụt xuống và mất 1 trong 3 mạng.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4.500h4.500" fill="none" stroke="#1f6488" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Câu sai sẽ gặp lại. Làm đúng thì hồi 1 mạng.</li>
+          <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500" fill="#e9b13b"/><path d="M8 7h8M8 12h2M14 12h2M8 16.500h2M14 16.500h2" stroke="#10303f" stroke-width="2" stroke-linecap="round"/></svg>Không tính giờ. Em chuẩn bị giấy nháp và máy tính.</li>
+        </ul>
+        <button type="button" class="nut" id="tiep" hidden>Leo tiếp</button>
+        <button type="button" class="nut" id="moi">Bắt đầu leo</button>
+        <p class="kyluc" id="kyluc" hidden></p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="bien"><span id="chang"></span><b id="cao"></b><span id="soi"></span></div>
+      <div class="phai"><div class="tim" id="tim" role="img"></div><button type="button" class="tron" id="tieng"></button><button type="button" class="tron" id="ve" aria-label="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button></div>
+    </div>
+  </section>
+  <section id="bang" hidden><div id="cuon"></div><div id="chan"><div id="go"></div><button type="button" class="nut" id="nut">Trả lời</button></div></section>
+</main>
+<div id="hoi" hidden role="dialog" aria-modal="true" aria-labelledby="hoiChu"><div class="the"><p id="hoiChu">Em đang có một lượt leo dở. Leo lượt mới thì lượt đó sẽ mất.</p><button type="button" class="nut" id="boKhong">Giữ lượt cũ</button><button type="button" class="nut phu" id="boOk">Leo lượt mới</button></div></div>
+<script>
+/*CAUHOI*/
+</script>
+<script>
+/*CANH*/
+</script>
+<script>
+/*CHOI*/
+</script>
+</body>
+</html>

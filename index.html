@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Leo núi Vật lí</title>
+<meta name="claude:search" content="Trò chơi ôn tập Vật lí 12, chương Vật lí nhiệt, chơi trên điện thoại. Người chơi trả lời câu hỏi để leo 12 chặng lên đỉnh Fansipan, sai thì tụt xuống và xem lời giải, câu sai sẽ gặp lại. Hình núi vẽ phẳng nhiều màu, có nhân vật đeo ba lô, 3 mạng và bảng kết quả theo từng bài. Educational physics quiz climbing game in Vietnamese.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174f7a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Lexend:wght@400;500;600;700&display=swap&subset=vietnamese">
+<style>
+:root{color-scheme:light;--troi:#174f7a;--may:#f4f8f6;--muc:#10303f;--nhat:#4a6470;--vien:#c5d5d6;--hoa:#c92a54;--hoa2:#94193a;--lua:#f1c04d;--rung:#1d5c4e;--dung:#17694a;--sai:#a92b1b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--troi);color:var(--muc);font:16px/1.5 Lexend,"Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2f7ea6;outline-offset:2px}
+[hidden]{display:none!important}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr)}
+#canh{position:relative;overflow:hidden;background:var(--troi)}
+#nui{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Cảnh */
+.moc circle{fill:#fff6dc;stroke:var(--muc);stroke-width:2}.moc text{font:600 11px Lexend,sans-serif;fill:var(--muc)}
+.moc.qua circle{fill:var(--hoa)}.moc.qua text{fill:#fff}
+.chan{fill:none;stroke:var(--muc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transform-origin:1px -17px;transform-box:view-box}
+#co{opacity:0;transition:opacity .5s}.toi #co{opacity:1}
+.di .c1{animation:buoc .34s infinite alternate ease-in-out}.di .c2{animation:buoc .34s infinite alternate-reverse ease-in-out}.di #xoay{animation:nhun .34s infinite}
+.truot #xoay{animation:nga .85s ease-out}.lac #xoay{animation:lac .12s 4 alternate}
+.may{animation:troi 26s infinite alternate ease-in-out}.m2{animation-duration:34s;animation-direction:alternate-reverse}
+.canh{transform-box:fill-box;transform-origin:center;opacity:0;animation:roi 3.4s ease-in forwards}
+@keyframes buoc{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+@keyframes nhun{50%{transform:translateY(-3px)}}
+@keyframes nga{0%{transform:rotate(0)}25%{transform:rotate(-62deg)}75%{transform:rotate(-62deg)}100%{transform:rotate(0)}}
+@keyframes lac{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes troi{from{transform:translateX(-22px)}to{transform:translateX(26px)}}
+@keyframes roi{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--q))}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.canh{display:none}}
+
+/* Màn mở đầu */
+#dau{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+h1{margin:0;font:400 clamp(38px,12.5vw,64px)/1.12 Bungee,Lexend,sans-serif;color:#fff;text-shadow:0 3px 0 var(--muc);text-wrap:balance}
+#dau p.chu{margin:4px 0 0;color:#fff;font-weight:500;font-size:17px;text-shadow:0 1px 3px #10303fcc}
+.the{background:var(--may);border-radius:20px;padding:16px;box-shadow:0 -2px 24px #10303f59;width:100%;max-width:460px}
+.the ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px;line-height:1.45}
+.the li{padding:5px 0 5px 34px;position:relative}.the li svg{position:absolute;left:0;top:5px;width:22px;height:22px}
+.nut{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--hoa);color:#fff;font-weight:700;font-size:17px;padding:12px 16px;box-shadow:0 4px 0 var(--hoa2)}
+.nut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hoa2)}
+.nut:disabled{background:#c5d1d3;color:#3f5862;box-shadow:none;transform:none;cursor:default}
+.nut.phu{background:#dfeaea;color:var(--muc);box-shadow:0 4px 0 #b4c8ca;margin-top:12px;font-weight:600}
+.kyluc{margin:10px 0 0;font-size:14px;color:var(--nhat);text-align:center}
+
+/* Khi chơi */
+.choi #app{grid-template-rows:clamp(190px,34dvh,340px) minmax(0,1fr)}
+.choi.go #app{grid-template-rows:clamp(130px,23dvh,240px) minmax(0,1fr)}
+.choi.xong #app{grid-template-rows:clamp(210px,40dvh,400px) minmax(0,1fr)}
+#hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+#hud>*{pointer-events:auto}
+.bien{background:#10303fdb;color:#fff;border-radius:12px;padding:7px 12px 8px;line-height:1.3;font-size:13px}
+.bien{white-space:nowrap}.bien b{display:block;font:400 21px/1.15 Bungee,Lexend,sans-serif}.bien small{font:600 16px Lexend,sans-serif}
+.phai{display:flex;gap:6px;align-items:center}
+.tim{display:flex;gap:3px;background:#10303fdb;border-radius:12px;padding:0 9px;height:44px;align-items:center}
+.tim svg{width:22px;height:22px;fill:#ff6d8f;transition:fill .3s,transform .3s}.tim svg.het{fill:#5e7782;transform:scale(.8)}
+.tron{width:44px;height:44px;border:0;border-radius:12px;background:#10303fdb;display:grid;place-items:center;padding:0}
+.tron svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bang{background:var(--may);display:flex;flex-direction:column;border-radius:18px 18px 0 0;margin-top:-14px;position:relative;box-shadow:0 -3px 16px #10303f40;overflow:hidden}
+#cuon{flex:1;overflow-y:auto;padding:16px 16px 14px;overscroll-behavior:contain}
+#chan{padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--vien);background:var(--may)}
+.nhan{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:var(--nhat);margin-bottom:8px}
+.nhan b{color:#fff;background:var(--rung);border-radius:7px;padding:2px 9px;font-weight:600}.nhan b.m2{background:#1f6488}.nhan b.m3{background:var(--hoa2)}
+.nhan i{font-style:normal;font-weight:600;color:var(--muc);background:var(--lua);border-radius:7px;padding:2px 9px}
+.de{margin:0 0 12px;font-size:17px;line-height:1.5;text-wrap:pretty}
+.lam{color:var(--nhat);font-size:14px;margin:0 0 10px}
+sup,sub{font-size:.72em;line-height:0}
+.pa{display:grid;gap:9px}
+.pa button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--vien);border-radius:13px;padding:10px 12px;min-height:52px;line-height:1.4}
+.pa button>span:first-child{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e3eded;font-weight:700;font-size:15px}
+.pa button[aria-pressed=true]{border-color:#1f6488;background:#e4f1f7}.pa button[aria-pressed=true]>span:first-child{background:#1f6488;color:#fff}
+.pa button:disabled{cursor:default;color:inherit}
+.pa button.ok{border-color:var(--dung);background:#e2f3ea}.pa button.ok>span:first-child{background:var(--dung);color:#fff}
+.pa button.no{border-color:var(--sai);background:#fbe7e3}.pa button.no>span:first-child{background:var(--sai);color:#fff}
+.y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--vien);font-size:16px;line-height:1.42}
+.y .cap{display:flex;gap:6px}
+.y button{width:52px;min-height:44px;border:2px solid var(--vien);background:#fff;border-radius:11px;font-weight:600;font-size:15px;padding:0}
+.y button[aria-pressed=true]{background:#1f6488;border-color:#1f6488;color:#fff}
+.y small{grid-column:1/-1;font-size:14.500px;line-height:1.45}.y small b.ok{color:var(--dung)}.y small b.no{color:var(--sai)}
+.nhap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.nhap input{flex:1;height:54px;border:2px solid #1f6488;border-radius:13px;font:700 24px Lexend,sans-serif;text-align:center;color:var(--muc);background:#fff;padding:0 8px}
+.nhap input::placeholder{color:#5f7882;font-weight:500;font-size:18px}.nhap span{font-weight:600;font-size:18px;min-width:44px}
+.nhap input.ok{border-color:var(--dung);background:#e2f3ea}.nhap input.no{border-color:var(--sai);background:#fbe7e3}
+.phim{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.phim button{min-height:46px;border:0;border-radius:11px;background:#e0ebeb;font-weight:600;font-size:20px;padding:0}.phim button:active{background:#b9d0d2}
+.loi{color:var(--sai);font-weight:600;font-size:15px;margin:0 0 8px}.loi:empty{display:none}
+.kq{border-radius:14px;padding:12px 14px;margin-bottom:16px;background:#e2f3ea;border:2px solid var(--dung)}
+.kq h2{margin:0 0 4px;font-size:19px;line-height:1.3;color:var(--dung)}.kq p{margin:6px 0 0;overflow-wrap:anywhere}
+.kq.sai{background:#fbe7e3;border-color:var(--sai)}.kq.sai h2{color:var(--sai)}
+.kq.giu{background:#fff3d2;border-color:#8a6410}.kq.giu h2{color:#6f4f08}
+.kq .gi{font-size:15px;color:var(--muc);margin:0}
+.dothi{display:block;width:100%;max-width:440px;margin:0 auto 12px;font:14px Lexend,sans-serif}
+.dothi text{fill:var(--muc)}.dothi .ten{font-weight:700;font-size:17px}
+.dothi .luoi{stroke:#d3dfe0;fill:none}.dothi .giong{stroke:#7b949d;stroke-dasharray:4 4;fill:none}.dothi .truc{stroke:var(--muc);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.dothi .net{fill:none;stroke:var(--hoa);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}.dothi .n1{stroke:#1f6488}.dothi .cham{fill:var(--hoa)}
+.bang{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.bang th,.bang td{padding:8px 6px;border:1px solid var(--vien);text-align:center}.bang thead th{background:#dcebec;font-weight:600;font-size:14px;line-height:1.3}.bang tbody th{text-align:left;font-weight:500;padding-left:10px}
+
+/* Màn kết */
+#ket h2{font-size:24px;font-weight:700;line-height:1.25;margin:0 0 6px}
+#ket h3{font-size:17px;margin:20px 0 8px}
+#ket .lon{margin:0;font-size:16px}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0}
+.ba div{background:#dfeaea;border-radius:12px;padding:9px 8px;text-align:center;font-size:13px;line-height:1.3}.ba b{display:block;font-size:22px;line-height:1.25}
+.bb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;font-size:15px;line-height:1.35}
+.bb u{grid-column:1/-1;height:9px;border-radius:5px;background:#d3e0e1;overflow:hidden;text-decoration:none}.bb u i{display:block;height:100%;background:var(--dung);border-radius:5px}.bb.yeu u i{background:var(--hoa)}
+.bb p{grid-column:1/-1;margin:4px 0 0;padding:8px 11px;background:#fff3d2;border-radius:9px;font-size:14.500px}
+details{border-top:1px solid var(--vien);padding:4px 0}summary{padding:10px 0;font-weight:500;line-height:1.45;cursor:pointer}details>div{padding:0 0 12px;font-size:15px}
+#hoi{position:fixed;inset:0;background:#10303fb3;display:grid;place-items:center;padding:20px;z-index:5}
+#hoi .the{max-width:380px}#hoi p{margin:0 0 14px}
+
+@media(min-width:860px){
+  .choi #app,.choi.go #app,.choi.xong #app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(440px,540px)}
+  #bang{border-radius:0;margin:0;box-shadow:-3px 0 16px #10303f40}
+  #cuon{padding:26px 28px}#chan{padding:14px 28px 22px}
+  #dau{padding:40px 48px}h1{font-size:72px;max-width:480px}
+}
+@media(max-height:620px) and (max-width:859px){.choi #app,.choi.go #app,.choi.xong #app{grid-template-rows:130px minmax(0,1fr)}.bien b{font-size:17px}.phim button{min-height:44px}}
+
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="canh">
+    <svg id="nui" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Núi Fansipan với đường mòn 12 chặng và người leo núi"></svg>
+    <div id="dau">
+      <div><h1>Leo núi Vật lí</h1><p class="chu">Ôn chương Vật lí nhiệt, lớp 12</p></div>
+      <div class="the">
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M3 20L10 7l4 7 2-3 5 9z" fill="#1d5c4e"/></svg>Trả lời đúng thì leo một chặng. Có 12 chặng, càng lên càng khó.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#c92a54"/></svg>Trả lời sai thì tụt xuống và mất 1 trong 3 mạng.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4.500h4.500" fill="none" stroke="#1f6488" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Câu sai sẽ gặp lại. Làm đúng thì hồi 1 mạng.</li>
+          <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500" fill="#e9b13b"/><path d="M8 7h8M8 12h2M14 12h2M8 16.500h2M14 16.500h2" stroke="#10303f" stroke-width="2" stroke-linecap="round"/></svg>Không tính giờ. Em chuẩn bị giấy nháp và máy tính.</li>
+        </ul>
+        <button type="button" class="nut" id="tiep" hidden>Leo tiếp</button>
+        <button type="button" class="nut" id="moi">Bắt đầu leo</button>
+        <p class="kyluc" id="kyluc" hidden></p>
+      </div>
+    </div>
+    <div id="hud" hidden>
+      <div class="bien"><span id="chang"></span><b id="cao"></b><span id="soi"></span></div>
+      <div class="phai"><div class="tim" id="tim" role="img"></div><button type="button" class="tron" id="tieng"></button><button type="button" class="tron" id="ve" aria-label="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button></div>
+    </div>
+  </section>
+  <section id="bang" hidden><div id="cuon"></div><div id="chan"><div id="go"></div><button type="button" class="nut" id="nut">Trả lời</button></div></section>
+</main>
+<div id="hoi" hidden role="dialog" aria-modal="true" aria-labelledby="hoiChu"><div class="the"><p id="hoiChu">Em đang có một lượt leo dở. Leo lượt mới thì lượt đó sẽ mất.</p><button type="button" class="nut" id="boKhong">Giữ lượt cũ</button><button type="button" class="nut phu" id="boOk">Leo lượt mới</button></div></div>
+<script>
+/* Bộ câu hỏi "Leo núi Vật lí" - Vật lí 12, Chương I. Vật lí nhiệt (Bài 1 đến Bài 6, theo SGK Kết nối tri thức).
+   Mỗi câu có hàm tao(r) trả về một bản của câu hỏi; r là bộ sinh số ngẫu nhiên nên câu có số liệu sẽ đổi số mỗi lần gặp.
+   dang: "chon"  = nhiều lựa chọn: chon[0] LUÔN là phương án đúng (trò chơi tự xáo thứ tự);
+                   mỗi phương án là [nội dung, vì sao sai].
+         "ds"    = đúng/sai: y là các ý [nội dung, true/false, giải thích]; trò chơi bốc 4 trong 6 ý.
+         "ngan"  = trả lời ngắn: dap là đáp số chưa làm tròn, sole là số chữ số thập phân cần lấy.
+   muc: 1 nhận biết, 2 thông hiểu, 3 vận dụng. */
+const BAI = {
+  1: {ten: "Cấu trúc của chất. Sự chuyển thể", nho: "Đang nóng chảy hay đang sôi thì nhiệt độ không đổi, dù vẫn nhận nhiệt."},
+  2: {ten: "Nội năng. Định luật I", nho: "ΔU = A + Q. Khí nhận công thì A > 0, khí nhận nhiệt thì Q > 0."},
+  3: {ten: "Nhiệt độ. Thang nhiệt độ", nho: "T (K) = t (°C) + 273, nhưng độ biến thiên thì ΔT = Δt."},
+  4: {ten: "Nhiệt dung riêng", nho: "Q = mcΔt. Cùng m, cùng Q thì c càng lớn, nhiệt độ tăng càng ít."},
+  5: {ten: "Nhiệt nóng chảy riêng", nho: "Q = λm, chỉ dùng khi vật đang ở nhiệt độ nóng chảy."},
+  6: {ten: "Nhiệt hoá hơi riêng", nho: "Q = Lm, chỉ dùng cho phần nước đã hoá hơi ở nhiệt độ sôi."}
+};
+const MUC = {1: "Nhận biết", 2: "Thông hiểu", 3: "Vận dụng"};
+
+const so = (x, d) => {                      // viết số kiểu Việt Nam: dấu phẩy thập phân, dấu trừ dài
+  let s = d === undefined ? String(+x.toFixed(6)) : (Math.sign(x) * Math.round(Math.abs(x) * 10 ** d + 1e-7) / 10 ** d).toFixed(d);
+  return s.replace(".", ",").replace("-", "−");
+};
+const mu = (a, n) => `${a}.10<sup>${n}</sup>`;
+const LAM = mu("3,34", 5) + " J/kg", LH = mu("2,26", 6) + " J/kg", CN = "4200 J/(kg.K)";
+
+/* Đồ thị SVG: cỡ chữ 14 trên khung rộng 340 nên đọc được trên điện thoại */
+function doThi({duong, xm, y0, y1, xl, yl, xt, yt, giong = []}) {
+  const L = 48, R = 318, T = 30, B = 188, X = v => L + v / xm * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
+  const f = n => n.toFixed(1);
+  return `<svg class="dothi" viewBox="0 0 340 236" role="img" aria-label="Đồ thị ${yl} theo ${xl}">
+  ${xt.map(v => `<path class="luoi" d="M${f(X(v))} ${T}V${B}"/><text x="${f(X(v))}" y="${B + 18}" text-anchor="middle">${so(v)}</text>`).join("")}
+  ${yt.map(v => `<path class="luoi" d="M${L} ${f(Y(v))}H${R}"/><text x="${L - 7}" y="${f(Y(v) + 5)}" text-anchor="end">${so(v)}</text>`).join("")}
+  ${giong.map(([x, y]) => `<path class="giong" d="M${f(X(x))} ${B}V${f(Y(y))}H${L}"/>`).join("")}
+  <path class="truc" d="M${L} ${T - 14}V${B}H${R + 14}M${L - 4} ${T - 8}l4 -8l4 8M${R + 8} ${B - 4}l8 4l-8 4"/>
+  ${duong.map((d, i) => `<path class="net n${i}" d="M${d.p.map(([x, y]) => f(X(x)) + " " + f(Y(y))).join("L")}"/>` +
+    (d.cham ? d.p.map(([x, y]) => `<circle class="cham" cx="${f(X(x))}" cy="${f(Y(y))}" r="3.5"/>`).join("") : "") +
+    (d.ten ? `<text class="ten" x="${f(X(d.o[0]))}" y="${f(Y(d.o[1]))}">${d.ten}</text>` : "")).join("")}
+  <text x="${L + 8}" y="16">${yl}</text><text x="${R + 16}" y="${B + 40}" text-anchor="end">${xl}</text></svg>`;
+}
+const bang = (dau, hang) => `<table class="bang"><thead><tr>${dau.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${hang.map(h => `<tr>${h.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+const CAU_HOI = [
+/* ───────── NHẬN BIẾT ───────── */
+{id: "n01", bai: 1, muc: 1, dang: "chon", tao: () => ({
+  de: "Theo mô hình động học phân tử, nhiệt độ của vật càng cao thì các phân tử cấu tạo nên vật",
+  chon: [["chuyển động càng nhanh."], ["có kích thước càng lớn.", "Vật nở ra vì khoảng cách giữa các phân tử tăng, bản thân phân tử không to lên."], ["có khối lượng càng lớn.", "Khối lượng phân tử không phụ thuộc nhiệt độ."], ["sắp xếp càng trật tự.", "Nhiệt độ tăng, chuyển động hỗn loạn mạnh lên nên trật tự giảm."]],
+  giai: "Các phân tử chuyển động không ngừng. Nhiệt độ của vật càng cao thì tốc độ chuyển động của các phân tử càng lớn."})},
+{id: "n02", bai: 1, muc: 1, dang: "chon", tao: () => ({
+  de: "Đặc điểm nào sau đây là của chất lỏng?",
+  chon: [["Có thể tích riêng, hình dạng theo phần bình chứa nó."], ["Có thể tích riêng và hình dạng riêng.", "Đây là đặc điểm của chất rắn."], ["Luôn chiếm toàn bộ thể tích của bình chứa.", "Đây là đặc điểm của chất khí."], ["Có hình dạng riêng nhưng không có thể tích riêng.", "Không thể nào của chất có đặc điểm này."]],
+  giai: "Lực liên kết giữa các phân tử chất lỏng đủ lớn để giữ thể tích riêng, nhưng không đủ để giữ hình dạng riêng."})},
+{id: "n03", bai: 1, muc: 1, dang: "chon", tao: () => ({
+  de: "Viên đá khô (CO<sub>2</sub> ở thể rắn) để ngoài không khí nhỏ dần rồi biến mất mà không để lại chất lỏng. Quá trình chuyển thể này là",
+  chon: [["sự thăng hoa."], ["sự nóng chảy.", "Nóng chảy là từ thể rắn sang thể lỏng, còn ở đây không thấy chất lỏng."], ["sự ngưng tụ.", "Ngưng tụ là từ thể khí sang thể lỏng."], ["sự bay hơi.", "Bay hơi là từ thể lỏng sang thể khí."]],
+  giai: "Chất chuyển thẳng từ thể rắn sang thể khí gọi là sự thăng hoa."})},
+{id: "n04", bai: 2, muc: 1, dang: "chon", tao: () => ({
+  de: "Nội năng của một vật là",
+  chon: [["tổng động năng và thế năng của các phân tử cấu tạo nên vật."], ["nhiệt lượng chứa trong vật.", "Vật không chứa nhiệt lượng. Nhiệt lượng chỉ xuất hiện khi có truyền nhiệt."], ["tổng động năng và thế năng trọng trường của vật.", "Đó là cơ năng của vật."], ["nhiệt lượng vật nhận được khi truyền nhiệt.", "Nhiệt lượng chỉ là phần nội năng truyền đi trong quá trình truyền nhiệt."]],
+  giai: "Phân tử chuyển động nên có động năng, tương tác với nhau nên có thế năng. Tổng của hai phần này trong cả vật là nội năng."})},
+{id: "n05", bai: 2, muc: 1, dang: "chon", tao: () => ({
+  de: "Trường hợp nào sau đây nội năng của miếng kim loại thay đổi do <b>thực hiện công</b>?",
+  chon: [["Cọ xát miếng kim loại lên mặt bàn."], ["Thả miếng kim loại vào cốc nước nóng.", "Đây là truyền nhiệt từ nước sang kim loại."], ["Phơi miếng kim loại ngoài nắng.", "Đây là truyền nhiệt bằng bức xạ."], ["Đặt miếng kim loại vào ngăn đá tủ lạnh.", "Đây là truyền nhiệt từ kim loại ra ngoài."]],
+  giai: "Khi cọ xát, lực ma sát thực hiện công và cơ năng chuyển thành nội năng. Ba trường hợp còn lại là truyền nhiệt."})},
+{id: "n06", bai: 2, muc: 1, dang: "chon", tao: r => {
+  const nhanCong = r.b(), nhanNhiet = r.b(), t = (a, q) => `A ${a ? ">" : "<"} 0 và Q ${q ? ">" : "<"} 0.`;
+  return {de: `Trong hệ thức ΔU = A + Q của định luật I nhiệt động lực học, khi khối khí <b>${nhanCong ? "nhận công" : "thực hiện công"}</b> và <b>${nhanNhiet ? "nhận nhiệt lượng" : "truyền nhiệt lượng ra ngoài"}</b> thì`,
+    chon: [[t(nhanCong, nhanNhiet)], [t(!nhanCong, nhanNhiet), "Em nhầm dấu của A."], [t(nhanCong, !nhanNhiet), "Em nhầm dấu của Q."], [t(!nhanCong, !nhanNhiet), "Em nhầm dấu của cả A và Q."]],
+    giai: "Quy ước: hệ nhận công thì A > 0, thực hiện công thì A < 0; nhận nhiệt lượng thì Q > 0, truyền nhiệt lượng ra ngoài thì Q < 0."}; }},
+{id: "n07", bai: 3, muc: 1, dang: "chon", tao: r => {
+  const [noi, t] = r.p([["Một trưa nắng ở An Giang, nhiệt độ không khí là", 37], ["Nhiệt độ phòng học lúc sáng là", 27], ["Ngăn đông của tủ lạnh có nhiệt độ", -18], ["Kho lạnh bảo quản cá có nhiệt độ", -25], ["Nước trong bình giữ nhiệt có nhiệt độ", 65]]);
+  return {de: `${noi} ${so(t)} °C. Lấy T (K) = t (°C) + 273. Theo thang Kelvin, nhiệt độ đó là`, p: {t},
+    chon: [[`${t + 273} K.`], [`${273 - t} K.`, t > 0 ? "Em lấy 273 trừ t. Phải cộng." : "Em đã bỏ qua dấu trừ của nhiệt độ."], [`${so(t)} K.`, "Đổi thang phải cộng 273. Ngoài ra, nhiệt độ Kelvin không bao giờ âm."], [`${t + 373} K.`, "Mốc 0 °C ứng với 273 K, còn 373 K là 100 °C."]],
+    giai: `T = t + 273 = ${so(t)} + 273 = ${t + 273} K.`}; }},
+{id: "n08", bai: 3, muc: 1, dang: "chon", tao: () => ({
+  de: "Hai vật tiếp xúc với nhau và đang ở trạng thái cân bằng nhiệt. Hai vật chắc chắn có cùng",
+  chon: [["nhiệt độ."], ["nội năng.", "Vật lớn và vật nhỏ cùng nhiệt độ vẫn có nội năng khác nhau."], ["khối lượng.", "Cân bằng nhiệt không liên quan tới khối lượng hai vật có bằng nhau hay không."], ["nhiệt dung riêng.", "Nhiệt dung riêng là đặc trưng của chất, không đổi theo sự truyền nhiệt."]],
+  giai: "Khi hai vật có cùng nhiệt độ thì không còn truyền năng lượng nhiệt cho nhau. Đó là trạng thái cân bằng nhiệt."})},
+{id: "n09", bai: 3, muc: 1, dang: "chon", tao: () => ({
+  de: "Nhiệt độ 0 K (độ không tuyệt đối) là",
+  chon: [["nhiệt độ thấp nhất mà các vật có thể có."], ["nhiệt độ của nước đá đang tan ở áp suất tiêu chuẩn.", "Đó là 0 °C, tức 273 K."], ["nhiệt độ thấp nhất từng đo được trên Trái Đất.", "Nơi lạnh nhất trên Trái Đất vẫn cao hơn 0 K rất nhiều."], ["nhiệt độ mà nước cùng tồn tại ở ba thể rắn, lỏng, hơi.", "Đó là điểm ba của nước, ứng với 273,16 K."]],
+  giai: "Ở 0 K, động năng chuyển động nhiệt của các phân tử bằng không và thế năng của chúng là tối thiểu, nên không có nhiệt độ thấp hơn."})},
+{id: "n10", bai: 4, muc: 1, dang: "chon", tao: r => {
+  const [ch, c] = r.p([["đồng", 380], ["nhôm", 880], ["nước", 4200]]);
+  return {de: `Nhiệt dung riêng của ${ch} là ${c} J/(kg.K). Con số này cho biết`,
+    chon: [[`để 1 kg ${ch} nóng thêm 1 K cần cung cấp ${c} J.`], [`trong 1 kg ${ch} ở nhiệt độ 1 K có chứa ${c} J nhiệt lượng.`, "Vật không chứa nhiệt lượng. Con số này nói về độ tăng 1 K."], [`để ${c} kg ${ch} nóng thêm 1 K cần cung cấp 1 J.`, "Em đảo ngược khối lượng và nhiệt lượng."], [`để 1 kg ${ch} chuyển thể hoàn toàn cần cung cấp ${c} J.`, "Chuyển thể thì dùng nhiệt nóng chảy riêng hoặc nhiệt hoá hơi riêng, đơn vị J/kg."]],
+    giai: "Nhiệt dung riêng của một chất là nhiệt lượng cần cung cấp để nhiệt độ của 1 kg chất đó tăng thêm 1 K."}; }},
+{id: "n11", bai: 4, muc: 1, dang: "chon", tao: () => ({
+  de: "Nhiệt lượng cần cung cấp để một vật nóng lên (chưa chuyển thể) <b>không</b> phụ thuộc vào",
+  chon: [["hình dạng của vật."], ["khối lượng của vật.", "Q = mcΔt: khối lượng càng lớn thì cần nhiệt lượng càng lớn."], ["độ tăng nhiệt độ của vật.", "Q = mcΔt: có Δt trong công thức."], ["chất làm nên vật.", "Mỗi chất có nhiệt dung riêng c khác nhau."]],
+  giai: "Q = mcΔt chỉ gồm khối lượng m, nhiệt dung riêng c của chất và độ tăng nhiệt độ Δt."})},
+{id: "n12", bai: 5, muc: 1, dang: "chon", tao: () => ({
+  de: "Nhiệt nóng chảy riêng của một chất là nhiệt lượng cần cung cấp để",
+  chon: [["1 kg chất đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy."], ["1 kg chất đó nóng thêm 1 K.", "Đó là nhiệt dung riêng."], ["1 kg chất đó hoá hơi hoàn toàn ở nhiệt độ sôi.", "Đó là nhiệt hoá hơi riêng."], ["một khối chất bất kì nóng chảy hoàn toàn.", "Chữ “riêng” có nghĩa là tính cho 1 kg."]],
+  giai: "λ là nhiệt lượng cần để 1 kg chất nóng chảy hoàn toàn ở nhiệt độ nóng chảy. Đơn vị là J/kg."})},
+{id: "n13", bai: 5, muc: 1, dang: "chon", tao: r => {
+  const ds = [["Nước đá", 3.34], ["Sắt", 2.77], ["Đồng", 1.8], ["Chì", 0.25]], nhieu = r.b(), ds2 = [...ds].sort((a, b) => nhieu ? b[1] - a[1] : a[1] - b[1]);
+  return {de: `Bốn khối chất có cùng khối lượng và đều đang ở nhiệt độ nóng chảy của mình. Dựa vào bảng, khối nào cần <b>${nhieu ? "nhiều" : "ít"}</b> nhiệt lượng nhất để nóng chảy hoàn toàn?`,
+    hinh: bang(["Chất", "Nhiệt nóng chảy riêng (J/kg)"], ds.map(([t, v]) => [t, mu(so(v, 2), 5)])),
+    chon: ds2.map(([t], i) => [t + ".", i ? `Bảng cho thấy λ của ${t.toLowerCase()} không phải là ${nhieu ? "lớn" : "nhỏ"} nhất.` : ""]),
+    giai: `Q = λm. Cùng m thì chất có λ ${nhieu ? "lớn" : "nhỏ"} nhất cần ${nhieu ? "nhiều" : "ít"} nhiệt lượng nhất, đó là ${ds2[0][0].toLowerCase()}.`}; }},
+{id: "n14", bai: 6, muc: 1, dang: "chon", tao: () => ({
+  de: "Đơn vị của nhiệt hoá hơi riêng là",
+  chon: [["J/kg."], ["J/(kg.K).", "Đó là đơn vị của nhiệt dung riêng. Khi sôi, nhiệt độ không đổi nên không có K."], ["J.", "J là đơn vị của nhiệt lượng."], ["J/K.", "Từ Q = Lm suy ra L = Q/m, mẫu số là kg."]],
+  giai: "Từ Q = Lm suy ra L = Q/m, nên đơn vị là J/kg, giống nhiệt nóng chảy riêng."})},
+{id: "n15", bai: 6, muc: 1, dang: "chon", tao: () => ({
+  de: "Một khối chất lỏng khối lượng m đang ở nhiệt độ sôi, có nhiệt hoá hơi riêng L. Nhiệt lượng cần cung cấp để khối chất lỏng hoá hơi hoàn toàn ở nhiệt độ đó là",
+  chon: [["Q = Lm."], ["Q = L/m.", "Khối lượng càng lớn thì cần càng nhiều nhiệt lượng, nên phải nhân với m."], ["Q = m/L.", "Theo định nghĩa L = Q/m, suy ra Q = Lm."], ["Q = mLΔt.", "Khi sôi, nhiệt độ không đổi nên công thức không có Δt."]],
+  giai: "L là nhiệt lượng để 1 kg chất lỏng hoá hơi hoàn toàn ở nhiệt độ sôi, vậy m kg cần Q = Lm."})},
+
+/* ───────── THÔNG HIỂU ───────── */
+{id: "h01", bai: 1, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét sự bay hơi và sự sôi của nước.",
+  y: [["Nước ở 25 °C vẫn bay hơi được.", true, "Bay hơi xảy ra ở mọi nhiệt độ."],
+    ["Nếu không được cung cấp thêm nhiệt, nước bay hơi thì phần nước còn lại lạnh đi.", true, "Các phân tử có động năng lớn thoát ra trước, nên động năng trung bình của phần còn lại giảm."],
+    ["Trên đỉnh Fansipan, nước sôi ở nhiệt độ thấp hơn 100 °C.", true, "Lên cao, áp suất khí quyển giảm nên nhiệt độ sôi giảm."],
+    ["Khi nước sôi, sự hoá hơi chỉ xảy ra ở mặt thoáng.", false, "Sôi là hoá hơi cả trong lòng và trên mặt thoáng."],
+    ["Nước đang sôi trong nồi hở, tiếp tục đun thì nhiệt độ của nước tăng dần.", false, "Trong khi sôi ở áp suất không đổi, nhiệt độ không đổi."],
+    ["Phơi quần áo ở nơi có gió thì nước bay hơi chậm hơn nơi kín gió.", false, "Gió cuốn hơi nước đi nên nước bay hơi nhanh hơn."]]})},
+{id: "h02", bai: 1, muc: 2, dang: "chon", tao: () => ({
+  de: "Rót nước đá vào li thuỷ tinh khô, một lúc sau mặt ngoài li đọng nhiều giọt nước. Các giọt nước này có là do",
+  chon: [["hơi nước trong không khí gặp thành li lạnh nên ngưng tụ."], ["nước trong li thấm qua thành li ra ngoài.", "Thuỷ tinh không để nước thấm qua như vậy."], ["nước đá trong li thăng hoa rồi đọng lại bên ngoài.", "Giọt nước vẫn xuất hiện khi li có nắp đậy kín, vì hơi nước đến từ không khí."], ["không khí quanh li bị lạnh nên hoá lỏng thành nước.", "Không khí chỉ hoá lỏng ở nhiệt độ rất thấp, và khi đó không thành nước."]],
+  giai: "Không khí luôn có hơi nước. Khi gặp thành li lạnh, hơi nước toả nhiệt và chuyển sang thể lỏng, đó là sự ngưng tụ."})},
+{id: "h03", bai: 1, muc: 2, dang: "chon", tao: r => {
+  const T0 = r.p([20, 30]), Tn = r.p([80, 90, 110]), t1 = r.p([4, 6]), t2 = t1 + r.p([4, 6]), t3 = t2 + 4, T3 = Tn + 40;
+  return {de: `Đồ thị biểu diễn nhiệt độ của một chất rắn kết tinh được đun nóng đều. Trong khoảng từ phút ${t1} đến phút ${t2}, phát biểu nào đúng?`,
+    hinh: doThi({duong: [{p: [[0, T0], [t1, Tn], [t2, Tn], [t3, T3]], cham: 1}], xm: t3, y0: 0, y1: 160, xl: "Thời gian (phút)", yl: "Nhiệt độ (°C)", xt: [0, t1, t2, t3], yt: [T0, Tn], giong: [[t1, Tn], [t2, Tn]]}),
+    chon: [["Nhiệt lượng nhận vào dùng để phá vỡ liên kết giữa các phân tử, chất đang nóng chảy."], ["Chất không nhận thêm nhiệt lượng nên nhiệt độ không đổi.", "Chất vẫn đang được đun, chỉ là nhiệt lượng không làm tăng nhiệt độ."], ["Chất đã chuyển hết sang thể lỏng.", `Phải tới phút ${t2} chất mới nóng chảy hết.`], ["Động năng trung bình của các phân tử tăng dần.", "Nhiệt độ không đổi nên động năng trung bình của các phân tử không tăng."]],
+    giai: `Đoạn nằm ngang là lúc chất đang nóng chảy ở ${Tn} °C. Chất vẫn nhận nhiệt, nhưng năng lượng này dùng để phá vỡ liên kết phân tử (tăng thế năng).`}; }},
+{id: "h04", bai: 2, muc: 2, dang: "chon", tao: r => {
+  const nen = r.b();
+  return nen ? {de: "Khí được nhốt trong một xilanh cách nhiệt hoàn toàn với bên ngoài. Khi đẩy pit-tông để <b>nén</b> khí thì khí",
+    chon: [["nhận công, nội năng tăng."], ["thực hiện công, nội năng giảm.", "Khí bị nén là khí nhận công, không phải thực hiện công."], ["nhận nhiệt lượng từ bên ngoài, nội năng tăng.", "Xilanh cách nhiệt nên Q = 0."], ["có nội năng không đổi vì không trao đổi nhiệt.", "Nội năng còn thay đổi được bằng thực hiện công."]],
+    giai: "Cách nhiệt nên Q = 0. Khí bị nén là nhận công, A > 0. Vậy ΔU = A > 0: nội năng tăng."}
+  : {de: "Khí được nhốt trong một xilanh cách nhiệt hoàn toàn với bên ngoài. Khi khí <b>dãn ra</b> đẩy pit-tông đi lên thì khí",
+    chon: [["thực hiện công, nội năng giảm."], ["nhận công, nội năng tăng.", "Khí dãn ra đẩy pit-tông là khí thực hiện công."], ["truyền nhiệt lượng ra ngoài, nội năng giảm.", "Xilanh cách nhiệt nên Q = 0."], ["có nội năng không đổi vì không trao đổi nhiệt.", "Nội năng còn thay đổi được bằng thực hiện công."]],
+    giai: "Cách nhiệt nên Q = 0. Khí dãn ra là thực hiện công, A < 0. Vậy ΔU = A < 0: nội năng giảm."}; }},
+{id: "h05", bai: 2, muc: 2, dang: "chon", tao: r => {
+  const Q = r.n(90, 200, 10), A = r.n(20, 70, 10), nhan = r.b();
+  const d = nhan ? Q - A : A - Q;
+  return {p: {Q, A, nhan}, de: nhan ? `Khí trong xilanh nhận nhiệt lượng ${Q} J, đồng thời dãn ra và thực hiện công ${A} J. Độ biến thiên nội năng của khí là`
+      : `Khí trong xilanh bị nén, nhận công ${A} J, đồng thời truyền ra môi trường nhiệt lượng ${Q} J. Độ biến thiên nội năng của khí là`,
+    chon: [[so(d) + " J."], [so(-d) + " J.", "Em nhầm dấu của cả A và Q."], [so(Q + A) + " J.", nhan ? "Khí thực hiện công nên A < 0, không cộng hai số dương." : "Khí truyền nhiệt ra ngoài nên Q < 0, không cộng hai số dương."], [so(-Q - A) + " J.", nhan ? "Khí nhận nhiệt nên Q > 0." : "Khí nhận công nên A > 0."]],
+    giai: nhan ? `Khí nhận nhiệt: Q = ${Q} J. Khí thực hiện công: A = −${A} J. ΔU = A + Q = −${A} + ${Q} = ${so(d)} J.` : `Khí nhận công: A = ${A} J. Khí truyền nhiệt ra ngoài: Q = −${Q} J. ΔU = A + Q = ${A} − ${Q} = ${so(d)} J.`}; }},
+{id: "h06", bai: 2, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét nội năng và nhiệt lượng.",
+  y: [["Nội năng của một vật phụ thuộc vào nhiệt độ và thể tích của vật.", true, "Nhiệt độ liên quan tới động năng, thể tích liên quan tới khoảng cách và thế năng của các phân tử."],
+    ["Có thể làm thay đổi nội năng của vật bằng cách thực hiện công hoặc truyền nhiệt.", true, "Đây là hai cách làm thay đổi nội năng."],
+    ["Nung nóng một miếng sắt thì nội năng của nó tăng.", true, "Miếng sắt nhận nhiệt, nhiệt độ tăng nên động năng phân tử tăng."],
+    ["Vật càng nóng thì chứa càng nhiều nhiệt lượng.", false, "Vật có nội năng, không chứa nhiệt lượng. Nhiệt lượng chỉ có khi truyền nhiệt."],
+    ["Đưa hòn đá từ chân núi lên đỉnh núi, giữ nguyên nhiệt độ, thì nội năng của hòn đá tăng.", false, "Chỉ thế năng trọng trường của hòn đá tăng, đó là cơ năng."],
+    ["Vật nằm yên trên mặt đất thì nội năng của nó bằng không.", false, "Các phân tử của vật vẫn chuyển động không ngừng."]]})},
+{id: "h07", bai: 3, muc: 2, dang: "chon", tao: r => {
+  const d = r.n(12, 28, 1);
+  return {p: {d}, de: `Từ sáng tới trưa, nhiệt độ của mặt đường nhựa tăng thêm ${d} °C. Theo thang Kelvin, nhiệt độ của mặt đường tăng thêm`,
+    chon: [[`${d} K.`], [`${d + 273} K.`, "Chỉ cộng 273 khi đổi một nhiệt độ, không cộng khi đổi độ tăng."], [`${273 - d} K.`, "Độ tăng nhiệt độ ở hai thang bằng nhau, không cần phép tính nào."], [`${so(d / 2)} K.`, "Mỗi độ chia của hai thang có độ lớn bằng nhau."]],
+    giai: `1 độ chia trên thang Celsius bằng 1 độ chia trên thang Kelvin, nên ΔT = Δt = ${d} K.`}; }},
+{id: "h08", bai: 3, muc: 2, dang: "chon", tao: r => {
+  const a = r.p([70, 80, 90]), b = r.p([25, 28, 30]);
+  return {de: `Thả một viên bi đồng nhỏ ở ${a} °C vào một xô nước đầy ở ${b} °C. Phát biểu nào đúng?`,
+    chon: [["Năng lượng nhiệt truyền từ viên bi sang nước vì viên bi có nhiệt độ cao hơn."], ["Năng lượng nhiệt truyền từ nước sang viên bi vì nước có khối lượng lớn hơn.", "Chiều truyền nhiệt do nhiệt độ quyết định, không do khối lượng."], ["Năng lượng nhiệt truyền từ nước sang viên bi vì nước có nội năng lớn hơn.", "Nước có thể có nội năng lớn hơn, nhưng chiều truyền nhiệt do nhiệt độ quyết định."], ["Sự truyền nhiệt dừng lại khi nội năng của viên bi bằng nội năng của nước.", "Sự truyền nhiệt dừng khi nhiệt độ hai vật bằng nhau."]],
+    giai: "Năng lượng nhiệt tự truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn, tới khi hai vật có cùng nhiệt độ."}; }},
+{id: "h09", bai: 4, muc: 2, dang: "chon", tao: r => {
+  const k = r.b(), a = k ? "Y" : "X", b = k ? "X" : "Y";  // a: đường dốc hơn (nóng nhanh hơn)
+  return {de: "Hai chất lỏng X và Y có cùng khối lượng, được đun bằng hai bếp giống hệt nhau, bỏ qua hao phí. Dựa vào đồ thị, so sánh nhiệt dung riêng của hai chất.",
+    hinh: doThi({duong: [{p: [[0, 20], [6, 80]], ten: a, o: [6.2, 80]}, {p: [[0, 20], [8, 60]], ten: b, o: [8.2, 60]}], xm: 9, y0: 0, y1: 100, xl: "Thời gian (phút)", yl: "Nhiệt độ (°C)", xt: [0, 2, 4, 6, 8], yt: [20, 40, 60, 80]}),
+    chon: [[`c<sub>${a}</sub> < c<sub>${b}</sub>`, ""], [`c<sub>${a}</sub> > c<sub>${b}</sub>`, `Chất ${a} nóng nhanh hơn, tức cần ít nhiệt hơn cho mỗi độ, nên c của ${a} nhỏ hơn.`], [`c<sub>${a}</sub> = c<sub>${b}</sub>, vì hai bếp giống nhau`, "Bếp giống nhau chỉ cho biết Q bằng nhau trong cùng thời gian."], ["Không so sánh được, vì chưa biết công suất của bếp", "Hai bếp giống nhau nên không cần biết giá trị công suất."]],
+    giai: `Trong cùng thời gian hai chất nhận Q như nhau. Từ Q = mcΔt, chất ${a} tăng nhiệt độ nhiều hơn nên có c nhỏ hơn.`}; }},
+{id: "h10", bai: 4, muc: 2, dang: "chon", tao: r => {
+  const kho = [["Nước", 4200], ["Rượu", 2500], ["Nhôm", 880], ["Sắt", 460], ["Đồng", 380], ["Chì", 130]], ds = r.x(kho).slice(0, 4), nhieu = r.b();
+  const s = [...ds].sort((a, b) => nhieu ? a[1] - b[1] : b[1] - a[1]);
+  return {p: {ds, nhieu}, de: `Cung cấp cùng một nhiệt lượng cho 1 kg mỗi chất trong bảng (chưa chất nào chuyển thể). Nhiệt độ của chất nào tăng <b>${nhieu ? "nhiều" : "ít"}</b> nhất?`,
+    hinh: bang(["Chất", "Nhiệt dung riêng (J/(kg.K))"], ds.map(([t, c]) => [t, c])),
+    chon: s.map(([t], i) => [t + ".", i ? `Δt = Q/(mc): c càng lớn thì Δt càng nhỏ, nên phải tìm c ${nhieu ? "nhỏ" : "lớn"} nhất.` : ""]),
+    giai: `Δt = Q/(mc). Cùng Q và m, chất có c ${nhieu ? "nhỏ" : "lớn"} nhất tăng nhiệt độ ${nhieu ? "nhiều" : "ít"} nhất, đó là ${s[0][0].toLowerCase()}.`}; }},
+{id: "h11", bai: 4, muc: 2, dang: "chon", tao: () => ({
+  de: "Nước thường được dùng để làm mát động cơ ô tô. Tính chất nào của nước là lí do chính?",
+  chon: [["Nhiệt dung riêng lớn nên nhận nhiều nhiệt lượng mà nhiệt độ tăng ít."], ["Nhiệt dung riêng nhỏ nên nóng lên rất nhanh.", "Nước có nhiệt dung riêng lớn, khoảng 4200 J/(kg.K)."], ["Nhiệt độ sôi thấp nên lúc nào cũng lạnh.", "Nước lạnh hay nóng tuỳ nhiệt lượng nó đã nhận, không do nhiệt độ sôi."], ["Dẫn nhiệt tốt hơn kim loại.", "Nước dẫn nhiệt kém kim loại rất nhiều."]],
+  giai: "Q = mcΔt. Với c lớn, mỗi kilôgam nước mang đi được nhiều nhiệt lượng từ động cơ mà chỉ nóng lên ít."})},
+{id: "h12", bai: 5, muc: 2, dang: "chon", tao: r => {
+  const t1 = r.p([2, 3]), d = r.p([5, 6, 7]), t2 = t1 + d, t3 = t2 + 3;
+  return {p: {t1, t2, t3}, de: "Lấy một khối nước đá từ ngăn đông ra rồi đun nóng đều. Nhiệt độ của khối nước (đá) theo thời gian như đồ thị. Nước đá tan trong bao lâu?",
+    hinh: doThi({duong: [{p: [[0, -15], [t1, 0], [t2, 0], [t3, 20]], cham: 1}], xm: t3, y0: -20, y1: 30, xl: "Thời gian (phút)", yl: "Nhiệt độ (°C)", xt: [0, t1, t2, t3], yt: [-15, 0, 20]}),
+    chon: [[`${d} phút.`], [`${t2} phút.`, `Em tính cả ${t1} phút đầu, lúc nước đá mới nóng lên tới 0 °C.`], [`${t1} phút.`, "Đó là thời gian nước đá nóng lên tới 0 °C, chưa tan."], [`${t3} phút.`, "Đó là toàn bộ thời gian đun."]].filter((c, i, a) => a.findIndex(z => z[0] === c[0]) === i),
+    giai: `Nước đá tan khi nhiệt độ giữ ở 0 °C, tức đoạn nằm ngang từ phút ${t1} đến phút ${t2}: ${t2} − ${t1} = ${d} phút.`}; }},
+{id: "h13", bai: 5, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét sự nóng chảy và đông đặc (ở áp suất tiêu chuẩn).",
+  y: [["Trong lúc nước đá tinh khiết đang tan, hỗn hợp nước và nước đá có nhiệt độ 0 °C.", true, "Nhiệt độ không đổi trong suốt quá trình nóng chảy."],
+    ["Khi một chất lỏng đông đặc, nó toả nhiệt lượng ra môi trường.", true, "Đông đặc ngược với nóng chảy: chất toả ra đúng phần nhiệt lượng đã thu vào."],
+    ["Để làm mát nước ngọt, dùng 100 g nước đá ở 0 °C hiệu quả hơn dùng 100 g nước ở 0 °C.", true, "Nước đá còn thu thêm nhiệt lượng để tan, rồi mới nóng lên."],
+    ["Khối chất càng nặng thì nhiệt nóng chảy riêng của nó càng lớn.", false, "λ là đặc trưng của chất, tính cho 1 kg. Khối lượng lớn chỉ làm Q lớn."],
+    ["Mọi chất rắn đều có nhiệt độ nóng chảy xác định.", false, "Chất rắn vô định hình như thuỷ tinh, nhựa đường mềm dần, không có nhiệt độ nóng chảy xác định."],
+    ["Khi nước đá đang tan ở 0 °C, nội năng của nó không đổi vì nhiệt độ không đổi.", false, "Nó đang nhận nhiệt, thế năng phân tử tăng nên nội năng tăng."]]})},
+{id: "h14", bai: 6, muc: 2, dang: "chon", tao: () => ({
+  de: "Thoa cồn vào tay, ta thấy mát dù cồn vốn có nhiệt độ bằng nhiệt độ phòng. Nguyên nhân chính là",
+  chon: [["cồn bay hơi và lấy nhiệt lượng từ da."], ["cồn có nhiệt độ thấp hơn nhiệt độ phòng.", "Đề đã cho cồn có nhiệt độ bằng nhiệt độ phòng."], ["cồn ngưng tụ trên da và thu nhiệt lượng.", "Ngưng tụ là toả nhiệt, và ở đây cồn đang hoá hơi."], ["cồn ngăn không cho nhiệt từ không khí truyền vào da.", "Lớp cồn rất mỏng, không cách nhiệt được. Da mát vì mất nhiệt."]],
+  giai: "Cồn bay hơi nhanh. Muốn hoá hơi, cồn phải thu nhiệt lượng, và nó lấy từ da nên da mát đi."})},
+{id: "h15", bai: 6, muc: 2, dang: "ds", tao: () => ({
+  de: `Cho nhiệt hoá hơi riêng của nước L = ${LH} (ở 100 °C) và nhiệt nóng chảy riêng của nước đá λ = ${LAM}.`,
+  y: [["Nước trong nồi hở đã sôi, vặn lửa to hơn thì nước cạn nhanh hơn nhưng không nóng hơn.", true, "Nhiệt độ sôi không đổi. Nhiệt lượng nhận thêm chỉ làm nước hoá hơi nhanh hơn."],
+    [`1 kg hơi nước ở 100 °C ngưng tụ hết thành nước ở 100 °C thì toả ra ${mu("2,26", 6)} J.`, true, "Nhiệt lượng toả ra khi ngưng tụ bằng nhiệt lượng thu vào khi hoá hơi."],
+    ["Làm hoá hơi hết 1 kg nước ở 100 °C cần nhiều nhiệt lượng hơn làm tan hết 1 kg nước đá ở 0 °C.", true, `${mu("2,26", 6)} J lớn hơn ${mu("3,34", 5)} J gần 7 lần.`],
+    [`Để 1 kg nước ở 25 °C hoá hơi hoàn toàn ở 100 °C, chỉ cần cung cấp ${mu("2,26", 6)} J.`, false, "Còn phải cung cấp nhiệt lượng để đun nước từ 25 °C lên 100 °C."],
+    ["Nồi áp suất làm thức ăn mau chín vì nước trong nồi sôi ở nhiệt độ thấp hơn 100 °C.", false, "Áp suất trong nồi lớn nên nước sôi ở nhiệt độ cao hơn 100 °C."],
+    ["1 kg hơi nước ở 100 °C và 1 kg nước ở 100 °C có nội năng bằng nhau vì cùng nhiệt độ.", false, "Hơi nước có thế năng phân tử lớn hơn nên nội năng lớn hơn."]]})},
+
+/* ───────── VẬN DỤNG ───────── */
+{id: "v01", bai: 1, muc: 3, dang: "chon", tao: r => {
+  const [t, dung] = r.p([[-60, 0], [-50, 0], [150, 1], [200, 1], [250, 1], [500, 3], [800, 3]]);
+  const ds = [["Rượu etylic", -114, 78], ["Thuỷ ngân", -39, 357], ["Nước", 0, 100], ["Chì", 327, 1749]];
+  const the = ([, a, b]) => t < a ? "thể rắn" : t > b ? "thể khí" : "thể lỏng";
+  return {p: {t}, de: `Bảng cho nhiệt độ nóng chảy và nhiệt độ sôi của bốn chất ở áp suất tiêu chuẩn. Ở ${so(t)} °C, chất nào ở <b>thể lỏng</b>?`,
+    hinh: bang(["Chất", "Nóng chảy (°C)", "Sôi (°C)"], ds.map(d => [d[0], so(d[1]), so(d[2])])),
+    chon: [ds[dung], ...ds.filter((_, i) => i !== dung)].map((d, i) => [d[0] + ".", i ? `Ở ${so(t)} °C, ${d[0].toLowerCase()} ở ${the(d)}.` : ""]),
+    giai: `Chất ở thể lỏng khi nhiệt độ nằm giữa nhiệt độ nóng chảy và nhiệt độ sôi. Với ${ds[dung][0].toLowerCase()}: ${so(ds[dung][1])} °C < ${so(t)} °C < ${so(ds[dung][2])} °C.`}; }},
+{id: "v02", bai: 1, muc: 3, dang: "ds", tao: r => {
+  const T0 = r.p([20, 30, 40]), k = r.p([10, 15]), t1 = r.p([4, 6]), Tn = T0 + k * t1, d = r.p([5, 6, 7]), t2 = t1 + d, t3 = t2 + 4, T3 = Tn + 40;
+  return {p: {T0, k, t1, Tn, t2, t3}, de: "Một chất rắn kết tinh được đun nóng đều. Nhiệt độ của chất theo thời gian được ghi lại như đồ thị.",
+    hinh: doThi({duong: [{p: [[0, T0], [t1, Tn], [t2, Tn], [t3, T3]], cham: 1}], xm: t3, y0: 0, y1: 190, xl: "Thời gian (phút)", yl: "Nhiệt độ (°C)", xt: [0, t1, t2, t3], yt: [T0, Tn, T3], giong: [[t1, Tn], [t2, Tn]]}),
+    y: [[`Nhiệt độ nóng chảy của chất là ${Tn} °C.`, true, "Đọc ở đoạn nằm ngang của đồ thị."],
+      [`Quá trình nóng chảy kéo dài ${d} phút.`, true, `Đoạn nằm ngang từ phút ${t1} đến phút ${t2}: ${t2} − ${t1} = ${d} phút.`],
+      [`Trong ${t1} phút đầu, trung bình mỗi phút nhiệt độ tăng ${k} °C.`, true, `(${Tn} − ${T0}) : ${t1} = ${k} °C mỗi phút.`],
+      [`Ở phút thứ ${t1 + 2}, toàn bộ chất đã ở thể lỏng.`, false, `Lúc này chất đang nóng chảy, gồm cả thể rắn và thể lỏng. Tới phút ${t2} mới lỏng hết.`],
+      [`Từ phút ${t1} đến phút ${t2}, chất không nhận nhiệt lượng.`, false, "Chất vẫn được đun. Nhiệt lượng dùng để phá vỡ liên kết phân tử."],
+      [`Trong ${t1} phút đầu, chất tồn tại ở cả thể rắn và thể lỏng.`, false, "Lúc này nhiệt độ chưa tới nhiệt độ nóng chảy nên chất hoàn toàn ở thể rắn."]]}; }},
+{id: "v03", bai: 2, muc: 3, dang: "ngan", tao: r => {
+  const F = r.n(10, 40, 10), s = r.n(4, 10, 1), Q = r.n(5, 9, 0.5), A = F * s / 100, dap = Q - A;
+  return {p: {F, s, Q}, de: `Khí trong xilanh nhận nhiệt lượng ${so(Q)} J và dãn ra, đẩy pit-tông đi một đoạn ${s} cm. Coi lực khí tác dụng lên pit-tông không đổi, cùng hướng chuyển động và bằng ${F} N. Nội năng của khí tăng thêm bao nhiêu jun?`,
+    dap, sole: 1, dv: "J", giai: `Công khí thực hiện: ${F} × ${so(s / 100)} = ${so(A)} J, nên A = −${so(A)} J.<br>ΔU = A + Q = −${so(A)} + ${so(Q)} = ${so(dap)} J.`}; }},
+{id: "v04", bai: 2, muc: 3, dang: "ngan", tao: r => {
+  const h = r.n(14, 40, 1), dap = 10 * h / 130;
+  return {p: {h}, de: `Một viên bi chì rơi tự do từ độ cao ${h} m xuống sàn cứng rồi nằm yên. Coi toàn bộ cơ năng chuyển thành nội năng của viên bi. Lấy g = 10 m/s<sup>2</sup>, nhiệt dung riêng của chì là 130 J/(kg.K). Nhiệt độ của viên bi tăng thêm bao nhiêu °C?`,
+    dap, sole: 1, dv: "°C", giai: `Cơ năng chuyển hết thành nội năng: mgh = mcΔt.<br>Δt = gh/c = 10 × ${h} : 130 ≈ ${so(dap, 1)} °C. Khối lượng triệt tiêu nên không cần biết.`}; }},
+{id: "v05", bai: 3, muc: 3, dang: "ngan", tao: r => {
+  const l0 = r.p([2, 3, 4]), k = r.p([0.2, 0.25]), t = r.n(24, 76, 4), l = l0 + k * t, l1 = l0 + k * 100;
+  return {p: {l0, l1, l}, de: `Một nhiệt kế thuỷ ngân bị mờ hết vạch số. Khi nhúng vào nước đá đang tan (0 °C), cột thuỷ ngân dài ${so(l0)} cm. Khi nhúng vào hơi nước đang sôi (100 °C), cột dài ${so(l1)} cm. Khi nhúng vào một cốc nước, cột dài ${so(l)} cm. Coi chiều dài cột tăng đều theo nhiệt độ. Nước trong cốc có nhiệt độ bao nhiêu °C?`,
+    dap: t, sole: 0, dv: "°C", giai: `Mỗi 1 °C, cột dài thêm (${so(l1)} − ${so(l0)}) : 100 = ${so(k)} cm.<br>t = (${so(l)} − ${so(l0)}) : ${so(k)} = ${t} °C.`}; }},
+{id: "v06", bai: 3, muc: 3, dang: "ngan", tao: r => {
+  const F = r.n(50, 104, 9), t = (F - 32) / 1.8, dap = t + 273;
+  return {p: {F}, de: `Một trang dự báo thời tiết của Mĩ ghi nhiệt độ là ${F} °F. Biết t (°F) = 1,8 × t (°C) + 32 và T (K) = t (°C) + 273. Nhiệt độ đó bằng bao nhiêu kelvin?`,
+    dap, sole: 0, dv: "K", giai: `t = (${F} − 32) : 1,8 = ${so(t)} °C.<br>T = ${so(t)} + 273 = ${so(dap)} K.`}; }},
+{id: "v07", bai: 4, muc: 3, dang: "ngan", tao: r => {
+  const P = r.p([1500, 1800, 2000]), H = r.p([80, 85, 90]), m = r.p([1, 1.5, 1.8]), t0 = r.p([20, 25, 28, 30]), Q = m * 4200 * (100 - t0), s = Q / (P * H / 100), dap = s / 60;
+  return {p: {P, H, m, t0}, de: `Ấm điện có công suất ${P} W, hiệu suất ${H}%, dùng để đun ${so(m)} kg nước từ ${t0} °C tới 100 °C. Nhiệt dung riêng của nước là ${CN}. Thời gian đun là bao nhiêu phút?`,
+    dap, sole: 1, dv: "phút", giai: `Nước thu vào: Q = mcΔt = ${so(m)} × 4200 × ${100 - t0} = ${so(Q)} J.<br>Phần có ích mỗi giây: ${so(H / 100)} × ${P} = ${so(P * H / 100)} J.<br>Thời gian: ${so(Q)} : ${so(P * H / 100)} ≈ ${so(s, 0)} s ≈ ${so(dap, 1)} phút.`}; }},
+{id: "v08", bai: 4, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([10, 12, 15, 20]), t0 = r.p([20, 24, 26]), t = r.p([36, 38, 40]), dap = m * (t - t0) / (100 - t);
+  return {p: {m, t0, t}, de: `Trời lạnh, em pha nước ấm để tắm: có sẵn ${m} kg nước ở ${t0} °C, cần đổ thêm bao nhiêu kilôgam nước sôi ở 100 °C để được nước ở ${t} °C? Bỏ qua nhiệt truyền cho chậu và không khí.`,
+    dap, sole: 1, dv: "kg", giai: `Nhiệt lượng nước sôi toả ra bằng nhiệt lượng nước lạnh thu vào:<br>m × (100 − ${t}) = ${m} × (${t} − ${t0}), nhiệt dung riêng ở hai vế giống nhau nên giản ước.<br>m = ${m * (t - t0)} : ${100 - t} ≈ ${so(dap, 1)} kg.`}; }},
+{id: "v09", bai: 4, muc: 3, dang: "ds", tao: r => {
+  const P = r.p([43, 44, 45]), c = P * 100, T0 = r.p([24, 25, 26, 27]);
+  return {p: {P, T0}, de: `Để đo nhiệt dung riêng của nước, một nhóm học sinh cho 0,20 kg nước vào nhiệt lượng kế, đun bằng dây điện trở có công suất không đổi ${P} W và khuấy nhẹ. Số liệu ghi trong bảng. Giá trị trong sách là ${CN}.`,
+    hinh: bang(["Thời gian (phút)", "0", "2", "4", "6"], [["Nhiệt độ (°C)", ...[0, 1, 2, 3].map(i => T0 + 6 * i)]]),
+    y: [[`Cứ 2 phút, dây điện trở toả ra nhiệt lượng ${P * 120} J.`, true, `Q = P.t = ${P} × 120 = ${P * 120} J.`],
+      [`Từ số liệu, tính được nhiệt dung riêng của nước khoảng ${c} J/(kg.K).`, true, `c = Q/(mΔt) = ${P * 120} : (0,20 × 6) = ${c} J/(kg.K).`],
+      ["Kết quả đo lớn hơn giá trị trong sách, một phần vì nhiệt lượng còn truyền cho nhiệt lượng kế và môi trường.", true, "Ta coi nước nhận hết nhiệt lượng nên Q dùng để tính lớn hơn thực tế, làm c lớn hơn."],
+      ["Nếu dùng 0,40 kg nước với cùng dây điện trở thì cứ 2 phút nước nóng thêm khoảng 12 °C.", false, "Khối lượng gấp đôi, cùng Q thì độ tăng nhiệt độ giảm một nửa, còn khoảng 3 °C."],
+      ["Không nên khuấy nước, vì khuấy làm số chỉ nhiệt kế kém chính xác.", false, "Khuấy nhẹ giúp nhiệt độ trong nước đồng đều, nhiệt kế chỉ đúng hơn."],
+      ["Trong 6 phút, nhiệt độ của nước tăng không đều theo thời gian.", false, "Cứ 2 phút tăng 6 °C, tức là tăng đều."]]}; }},
+{id: "v10", bai: 5, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([0.2, 0.4, 0.5, 0.8]), t = r.p([5, 10, 15, 20]), Q1 = m * 2100 * t, Q2 = 334000 * m, dap = (Q1 + Q2) / 1000;
+  return {p: {m, t}, de: `Cho nhiệt dung riêng của nước đá là 2100 J/(kg.K), nhiệt nóng chảy riêng của nước đá là ${LAM}. Để ${so(m)} kg nước đá ở −${t} °C nóng lên rồi tan hoàn toàn thành nước ở 0 °C, cần cung cấp nhiệt lượng bao nhiêu kilôjun?`,
+    dap, sole: 0, dv: "kJ", giai: `Nóng lên tới 0 °C: Q<sub>1</sub> = ${so(m)} × 2100 × ${t} = ${so(Q1)} J.<br>Tan hoàn toàn: Q<sub>2</sub> = λm = 334000 × ${so(m)} = ${so(Q2)} J.<br>Q = ${so(Q1 + Q2)} J ≈ ${so(dap, 0)} kJ.`}; }},
+{id: "v11", bai: 5, muc: 3, dang: "ngan", tao: r => {
+  const M = r.p([0.4, 0.5]), t1 = r.p([28, 30, 32, 35]), d = r.p([0.05, 0.08, 0.1]), a = M * 4200 * t1, b = 334000 * d, dap = (a - b) / ((M + d) * 4200);
+  return {p: {M, t1, d}, de: `Thả ${so(d * 1000)} g nước đá ở 0 °C vào ${so(M * 1000)} g nước ở ${t1} °C. Cho nhiệt dung riêng của nước là ${CN}, nhiệt nóng chảy riêng của nước đá là ${LAM}. Bỏ qua trao đổi nhiệt với li và không khí. Khi nước đá tan hết và cân bằng nhiệt, nước có nhiệt độ bao nhiêu °C?`,
+    dap, sole: 1, dv: "°C", giai: `Nước toả ra = nước đá thu vào để tan, rồi nóng lên tới t:<br>${so(M)} × 4200 × (${t1} − t) = ${so(d)} × 334000 + ${so(d)} × 4200 × t.<br>${so(a)} − ${so(b)} = ${so((M + d) * 4200)} × t, suy ra t ≈ ${so(dap, 1)} °C.`}; }},
+{id: "v12", bai: 5, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([0.4, 0.5]), Q1 = r.p([20, 40]), dQ = r.p([60, 80, 100, 120]), Q2 = Q1 + dQ, Tn = r.p([200, 300, 400]), dap = dQ / m;
+  return {p: {m, Q1, Q2}, de: `Đồ thị biểu diễn nhiệt độ của ${so(m)} kg kim loại X theo nhiệt lượng mà nó nhận được. Nhiệt nóng chảy riêng của kim loại X là bao nhiêu kJ/kg?`,
+    hinh: doThi({duong: [{p: [[0, 30], [Q1, Tn], [Q2, Tn], [Q2 + 20, Tn + 120]], cham: 1}], xm: Q2 + 20, y0: 0, y1: 560, xl: "Nhiệt lượng (kJ)", yl: "Nhiệt độ (°C)", xt: [0, Q1, Q2], yt: [30, Tn], giong: [[Q1, Tn], [Q2, Tn]]}),
+    dap, sole: 0, dv: "kJ/kg", giai: `Kim loại nóng chảy ở đoạn nằm ngang, nhận Q = ${Q2} − ${Q1} = ${dQ} kJ.<br>λ = Q/m = ${dQ} : ${so(m)} = ${so(dap)} kJ/kg.`}; }},
+{id: "v13", bai: 6, muc: 3, dang: "ngan", tao: r => {
+  const P = r.p([1000, 1200, 1500, 1800]), t = r.p([4, 5, 8, 10]), dap = P * t * 60 / 2260;
+  return {p: {P, t}, de: `Ấm điện công suất ${P} W chứa đầy nước đang sôi. Do quên tắt, ấm tiếp tục đun thêm ${t} phút. Coi toàn bộ nhiệt lượng dùng để làm nước hoá hơi, nhiệt hoá hơi riêng của nước là ${LH}. Bao nhiêu gam nước đã hoá hơi trong thời gian này?`,
+    dap, sole: 0, dv: "g", giai: `Q = P.t = ${P} × ${t * 60} = ${P * t * 60} J.<br>m = Q/L = ${P * t * 60} : 2260000 ≈ ${so(dap / 1000, 3)} kg ≈ ${so(dap, 0)} g.`}; }},
+{id: "v14", bai: 6, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([1, 1.5, 2]), t0 = r.p([20, 25, 30]), h = r.p([0.1, 0.2, 0.3]), Q1 = m * 4200 * (100 - t0), Q2 = h * 2260000, dap = (Q1 + Q2) / 1000;
+  return {p: {m, t0, h}, de: `Đun ${so(m)} kg nước ở ${t0} °C cho tới khi sôi ở 100 °C và có ${so(h)} kg nước đã hoá hơi ở nhiệt độ này. Cho nhiệt dung riêng của nước là ${CN}, nhiệt hoá hơi riêng của nước là ${LH}. Nước đã nhận nhiệt lượng bao nhiêu kilôjun?`,
+    dap, sole: 0, dv: "kJ", giai: `Cả ${so(m)} kg nóng lên: Q<sub>1</sub> = ${so(m)} × 4200 × ${100 - t0} = ${so(Q1)} J.<br>Chỉ ${so(h)} kg hoá hơi: Q<sub>2</sub> = Lm = 2260000 × ${so(h)} = ${so(Q2)} J.<br>Q = ${so(Q1 + Q2)} J ≈ ${so(dap, 0)} kJ.`}; }},
+{id: "v15", bai: 6, muc: 3, dang: "chon", tao: r => {
+  const a = r.p([8, 10, 12]), k = 2260000 / (4200 * 80), d = Math.round(a * k);
+  return {p: {a}, de: `Đun một nồi nước từ 20 °C, sau ${a} phút thì nước sôi ở 100 °C. Bếp giữ nguyên công suất, coi nước nhận nhiệt đều và lượng nước bay hơi trước khi sôi không đáng kể. Cho c = ${CN}, L = ${LH}. Từ lúc bắt đầu sôi, khoảng bao lâu nữa thì nồi cạn?`,
+    chon: [[`${d} phút.`], [`${a} phút.`, "Hoá hơi hết cần nhiều nhiệt lượng hơn đun tới sôi, nên thời gian không bằng nhau."], [`${Math.round(d / 2)} phút.`, "Em lập lại tỉ số L/(cΔt)."], [`${d + a} phút.`, `Đó là thời gian tính từ lúc bắt đầu đun. Đề hỏi từ lúc sôi.`]],
+    giai: `Cùng công suất nên thời gian tỉ lệ với nhiệt lượng: t/${a} = Lm/(mcΔt) = 2260000 : (4200 × 80) ≈ ${so(k, 2)}.<br>t ≈ ${so(k, 2)} × ${a} ≈ ${d} phút.`}; }},
+/* ───────── VẬN DỤNG, THÊM CHO CHẶNG 10 (đúng/sai) VÀ CHẶNG 12 (nhiều lựa chọn) ───────── */
+{id: "v16", bai: 2, muc: 3, dang: "ds", tao: r => {
+  const Q1 = r.n(40, 90, 10), Q2 = r.n(100, 160, 10), A = r.n(30, 70, 10);
+  return {p: {Q1, Q2, A}, de: `Khí trong một xilanh được đun nóng qua hai giai đoạn. Giai đoạn 1: pit-tông bị giữ cố định, khí nhận nhiệt lượng ${Q1} J. Giai đoạn 2: thả pit-tông, khí nhận thêm nhiệt lượng ${Q2} J, đồng thời dãn ra và thực hiện công ${A} J.`,
+    y: [["Trong giai đoạn 1, khí không thực hiện công.", true, "Pit-tông đứng yên, thể tích khí không đổi nên A = 0."],
+      [`Trong giai đoạn 1, nội năng của khí tăng ${Q1} J.`, true, `A = 0 nên ΔU = Q = ${Q1} J.`],
+      [`Trong giai đoạn 2, nội năng của khí tăng ${Q2 - A} J.`, true, `ΔU = A + Q = −${A} + ${Q2} = ${Q2 - A} J.`],
+      ["Trong giai đoạn 1, nội năng của khí không đổi vì thể tích không đổi.", false, "Khí vẫn nhận nhiệt nên nội năng tăng."],
+      ["Khi áp dụng hệ thức ΔU = A + Q cho giai đoạn 2, A có giá trị dương.", false, "Khí thực hiện công nên A < 0."],
+      [`Sau cả hai giai đoạn, nội năng của khí tăng tổng cộng ${Q1 + Q2 + A} J.`, false, `Tổng độ tăng là ${Q1} + ${Q2 - A} = ${Q1 + Q2 - A} J. Công khí thực hiện phải trừ đi, không cộng thêm.`]]}; }},
+{id: "v17", bai: 3, muc: 3, dang: "ds", tao: r => {
+  const a = r.p([-4, -3, -2]), b = a + r.p([6, 7]), c = b + r.p([9, 10, 11]), d = c - r.p([5, 6, 7]);
+  return {p: {a, b, c, d}, de: "Nhiệt độ không khí tại một điểm trên núi cao trong một ngày mùa đông được ghi trong bảng. Lấy T (K) = t (°C) + 273.",
+    hinh: bang(["Thời điểm", "1 h", "7 h", "13 h", "19 h"], [["Nhiệt độ (°C)", ...[a, b, c, d].map(x => so(x))]]),
+    y: [[`Lúc 1 h, nhiệt độ không khí là ${273 + a} K.`, true, `T = ${so(a)} + 273 = ${273 + a} K.`],
+      [`Từ 7 h đến 13 h, nhiệt độ không khí tăng thêm ${c - b} K.`, true, `Độ tăng ở hai thang bằng nhau: ${c} − ${b} = ${c - b}.`],
+      [`Nhiệt độ cao nhất và thấp nhất trong bảng chênh nhau ${c - a} K.`, true, `${c} − (${so(a)}) = ${c - a} °C, tức ${c - a} K.`],
+      [`Từ 13 h đến 19 h, nhiệt độ không khí giảm ${273 + c - d} K.`, false, `Độ giảm là ${c} − ${d} = ${c - d} K. Không cộng 273 khi đổi độ biến thiên nhiệt độ.`],
+      ["Lúc 1 h, nhiệt độ không khí theo thang Kelvin có giá trị âm.", false, `Nhiệt độ lúc đó là ${273 + a} K. Thang Kelvin không có giá trị âm.`],
+      ["Nhiệt độ Celsius lúc 13 h gấp bao nhiêu lần lúc 7 h thì nhiệt độ Kelvin cũng gấp bấy nhiêu lần.", false, `Theo Kelvin: ${273 + c} : ${273 + b} ≈ ${so((273 + c) / (273 + b), 2)} lần, khác hẳn ${c} : ${b}.`]]}; }},
+{id: "v18", bai: 5, muc: 3, dang: "ds", tao: r => {
+  const [P, dm] = r.p([[40, 35], [50, 44], [60, 53]]), m0 = r.p([4, 5, 6]), m1 = m0 + dm, Q = P * 300;
+  return {p: {P, m0, m1}, de: `Để đo nhiệt nóng chảy riêng của nước đá, một nhóm học sinh đặt dây điện trở trong bình chứa nước đá đang tan và hứng nước chảy ra. Khi chưa bật điện, trong 5 phút hứng được ${m0} g nước. Khi bật điện với công suất ${P} W, trong 5 phút hứng được ${m1} g nước.`,
+    y: [[`Trong 5 phút, dây điện trở toả ra nhiệt lượng ${Q} J.`, true, `Q = P.t = ${P} × 300 = ${Q} J.`],
+      [`Khối lượng nước đá tan do nhận nhiệt từ dây điện trở là ${dm} g.`, true, `Phải trừ phần tan do môi trường: ${m1} − ${m0} = ${dm} g.`],
+      [`Từ số liệu, tính được nhiệt nóng chảy riêng của nước đá khoảng ${mu("3,4", 5)} J/kg.`, true, `λ = Q/m = ${Q} : ${so(dm / 1000)} ≈ ${mu("3,4", 5)} J/kg.`],
+      ["Lượng nước hứng được khi chưa bật điện là do dụng cụ bị lỗi, nên bỏ qua.", false, "Nước đá vẫn nhận nhiệt từ môi trường nên tan dần. Phần này phải đo để trừ đi."],
+      ["Nếu quên trừ phần nước đá tan do môi trường thì giá trị λ tính được lớn hơn.", false, `Khi đó m lớn hơn (${m1} g) nên λ = Q/m nhỏ hơn.`],
+      ["Khi bật điện, nhiệt độ của hỗn hợp nước và nước đá trong bình tăng dần theo thời gian.", false, "Nước đá còn đang tan thì nhiệt độ giữ ở 0 °C."]]}; }},
+{id: "v19", bai: 6, muc: 3, dang: "ds", tao: r => {
+  const P = r.p([900, 1000, 1100]), dm = P / 20, M = r.p([1400, 1500, 1600]);
+  return {p: {P, M}, de: `Để đo nhiệt hoá hơi riêng của nước, một nhóm học sinh đặt ấm điện công suất ${P} W mở nắp lên cân khi nước đang sôi, rồi đọc số chỉ của cân. Giá trị trong sách là ${LH}.`,
+    hinh: bang(["Thời gian (phút)", "0", "2", "4", "6"], [["Số chỉ cân (g)", ...[0, 1, 2, 3].map(i => M - dm * i)]]),
+    y: [[`Cứ 2 phút có ${dm} g nước hoá hơi.`, true, `Số chỉ cân giảm ${M} − ${M - dm} = ${dm} g, đó là phần nước đã thành hơi bay đi.`],
+      [`Từ số liệu, tính được nhiệt hoá hơi riêng của nước khoảng ${mu("2,4", 6)} J/kg.`, true, `L = P.t/m = ${P} × 120 : ${so(dm / 1000)} = ${mu("2,4", 6)} J/kg.`],
+      ["Kết quả đo lớn hơn giá trị trong sách, một phần vì ấm toả nhiệt ra môi trường.", true, "Ta coi toàn bộ nhiệt lượng làm nước hoá hơi, nên Q dùng để tính lớn hơn thực tế, làm L lớn hơn."],
+      ["Trong 6 phút này, nhiệt độ của nước tăng đều theo thời gian.", false, "Nước đang sôi nên nhiệt độ không đổi."],
+      ["Nếu dùng ấm có công suất gấp đôi thì nhiệt hoá hơi riêng của nước cũng gấp đôi.", false, "L là đặc trưng của chất. Công suất gấp đôi chỉ làm nước cạn nhanh gấp đôi."],
+      [`Trong 6 phút, ấm tiêu thụ điện năng ${P * 6} J.`, false, `Phải đổi phút ra giây: ${P} × 360 = ${P * 360} J.`]]}; }},
+{id: "v20", bai: 5, muc: 3, dang: "ds", tao: r => {
+  const d = r.p([50, 80, 100]), M = r.p([400, 500]), t = r.p([28, 30, 32, 35]), Qd = 334 * d, Qn = M / 1000 * 4200 * t;
+  return {p: {d, M, t}, de: `Thả ${d} g nước đá ở 0 °C vào ${M} g nước ở ${t} °C. Bỏ qua trao đổi nhiệt với bình và môi trường. Cho nhiệt dung riêng của nước là ${CN}, nhiệt nóng chảy riêng của nước đá là ${LAM}.`,
+    y: [[`Để tan hoàn toàn, nước đá cần thu nhiệt lượng ${Qd} J.`, true, `Q = λm = 334000 × ${so(d / 1000)} = ${Qd} J.`],
+      ["Khi cân bằng nhiệt, nước đá đã tan hết.", true, `Nếu nguội tới 0 °C, nước toả ra được ${so(Qn)} J, nhiều hơn ${Qd} J cần để làm tan hết nước đá.`],
+      ["Trong lúc nước đá đang tan ở 0 °C, nội năng của phần nước đá đó tăng.", true, "Nước đá nhận nhiệt, thế năng phân tử tăng nên nội năng tăng dù nhiệt độ không đổi."],
+      ["Nhiệt độ khi cân bằng là 0 °C.", false, "Nước đá tan hết mà nước ban đầu vẫn còn ấm hơn 0 °C, nên nhiệt độ cân bằng lớn hơn 0 °C."],
+      ["Nhiệt lượng nước ban đầu toả ra lớn hơn nhiệt lượng mà nước đá và phần nước tan ra từ nó thu vào.", false, "Bỏ qua trao đổi nhiệt với bên ngoài thì hai nhiệt lượng này bằng nhau."],
+      [`Nếu thay nước đá bằng ${d} g nước ở 0 °C thì nhiệt độ khi cân bằng vẫn như cũ.`, false, "Nước ở 0 °C không cần thu nhiệt để tan, nên nhiệt độ cân bằng cao hơn."]]}; }},
+{id: "v21", bai: 4, muc: 3, dang: "ds", tao: r => {
+  const [m, M, c, ten, cs] = r.p([[0.1, 0.3, 900, "nhôm", 880], [0.2, 0.25, 375, "đồng", 380], [0.2, 0.3, 450, "sắt", 460]]), Q = M * 4200 * 5;
+  return {p: {m, M}, de: `Một quả cầu kim loại khối lượng ${so(m)} kg được nung tới 100 °C rồi thả vào ${so(M)} kg nước ở 25 °C. Khi cân bằng nhiệt, nhiệt độ của nước là 30 °C. Nhiệt dung riêng của nước là ${CN}. Bỏ qua trao đổi nhiệt với bình và môi trường.`,
+    y: [[`Nước đã thu vào nhiệt lượng ${so(Q)} J.`, true, `Q = ${so(M)} × 4200 × (30 − 25) = ${so(Q)} J.`],
+      [`Nhiệt dung riêng của kim loại khoảng ${c} J/(kg.K), gần với giá trị ${cs} J/(kg.K) của ${ten}.`, true, `c = Q/(mΔt) = ${so(Q)} : (${so(m)} × 70) = ${c} J/(kg.K).`],
+      ["Độ giảm nhiệt độ của quả cầu lớn hơn độ tăng nhiệt độ của nước.", true, "Quả cầu giảm 100 − 30 = 70 °C, nước chỉ tăng 5 °C."],
+      ["Quả cầu giảm nhiệt độ nhiều hơn nên nhiệt lượng nó toả ra lớn hơn nhiệt lượng nước thu vào.", false, "Hai nhiệt lượng bằng nhau. Nước có khối lượng và nhiệt dung riêng lớn hơn nên nhiệt độ tăng ít."],
+      ["Khi cân bằng nhiệt, nội năng của quả cầu bằng nội năng của nước.", false, "Cân bằng nhiệt là nhiệt độ bằng nhau, không phải nội năng bằng nhau."],
+      ["Nếu dùng lượng nước gấp đôi thì nhiệt độ khi cân bằng cao hơn 30 °C.", false, "Nhiều nước hơn thì nước nóng lên ít hơn, nhiệt độ cân bằng thấp hơn 30 °C."]]}; }},
+{id: "v22", bai: 2, muc: 3, dang: "chon", tao: r => {
+  const m = r.p([1000, 1200, 1500]), v = r.p([54, 72, 90]), u = v / 3.6, W = m * u * u / 2, d = W / 9200, f = x => so(x, 1) + " °C.";
+  return {p: {m, v}, de: `Ô tô khối lượng ${m} kg đang chạy với tốc độ ${v} km/h thì phanh cho tới khi dừng lại. Coi toàn bộ động năng của xe chuyển thành nội năng của các đĩa phanh có tổng khối lượng 20 kg và nhiệt dung riêng 460 J/(kg.K). Nhiệt độ các đĩa phanh tăng thêm khoảng`,
+    chon: [[f(d)], [f(2 * d), "Em quên hệ số ½ trong công thức động năng."], [f(d * 12.96), "Em chưa đổi km/h ra m/s."], [f(d / u), "Em quên bình phương tốc độ trong công thức động năng."]],
+    giai: `Đổi ${v} km/h = ${so(u)} m/s. Động năng: ½ × ${m} × ${so(u)}<sup>2</sup> = ${so(W)} J.<br>Δt = Q/(mc) = ${so(W)} : (20 × 460) ≈ ${so(d, 1)} °C.`}; }},
+{id: "v23", bai: 3, muc: 3, dang: "chon", tao: r => {
+  const t = r.p([30, 35, 45, 55, 70, 85]), R = 100 + 0.4 * t;
+  return {p: {t, R}, de: `Một cảm biến nhiệt độ có điện trở phụ thuộc nhiệt độ như đồ thị. Khi cảm biến đặt trong một bình nước, điện trở của nó là ${so(R)} Ω. Lấy T (K) = t (°C) + 273. Nhiệt độ của nước là`,
+    hinh: doThi({duong: [{p: [[0, 100], [100, 140]], cham: 1}], xm: 100, y0: 90, y1: 150, xl: "Nhiệt độ (°C)", yl: "Điện trở (Ω)", xt: [0, 20, 40, 60, 80, 100], yt: [100, 110, 120, 130, 140]}),
+    chon: [[`${t + 273} K.`], [`${t} K.`, `${t} là nhiệt độ theo thang Celsius. Em quên cộng 273.`], [`${so(R + 273)} K.`, "Em lấy điện trở cộng 273. Phải tìm nhiệt độ từ đồ thị trước."], [`${273 - t} K.`, "Em lấy 273 trừ t. Phải cộng."]],
+    giai: `Đồ thị là đường thẳng, 100 °C ứng với 40 Ω, tức mỗi 1 °C điện trở tăng 0,4 Ω.<br>t = (${so(R)} − 100) : 0,4 = ${t} °C, suy ra T = ${t} + 273 = ${t + 273} K.`}; }},
+{id: "v24", bai: 4, muc: 3, dang: "chon", tao: r => {
+  const P = r.p([150, 200, 250]), s = r.p([200, 240]), m = r.p([0.4, 0.5]), Q = P * s, f = x => so(x, 0) + " J/(kg.K).";
+  return {p: {P, s, m}, de: `Đun ${so(m)} kg một chất lỏng bằng dây điện trở có công suất ${P} W. Nhiệt độ của chất lỏng theo thời gian như đồ thị. Bỏ qua hao phí, nhiệt dung riêng của chất lỏng khoảng`,
+    hinh: doThi({duong: [{p: [[0, 20], [s, 60]], cham: 1}], xm: s, y0: 0, y1: 80, xl: "Thời gian (s)", yl: "Nhiệt độ (°C)", xt: [0, s / 4, s / 2, s * 3 / 4, s], yt: [20, 40, 60]}),
+    chon: [[f(Q / (m * 40))], [f(Q / (m * 60)), "Em lấy nhiệt độ cuối 60 °C. Phải lấy độ tăng nhiệt độ."], [f(Q / 40), "Em quên chia cho khối lượng."], [f(Q / (m * 20)), "Em lấy nhiệt độ đầu 20 °C. Phải lấy độ tăng nhiệt độ."]],
+    giai: `Từ đồ thị, trong ${s} s nhiệt độ tăng 60 − 20 = 40 °C.<br>Q = P.t = ${P} × ${s} = ${Q} J.<br>c = Q/(mΔt) = ${Q} : (${so(m)} × 40) = ${so(Q / (m * 40), 0)} J/(kg.K).`}; }},
+{id: "v25", bai: 5, muc: 3, dang: "chon", tao: r => {
+  const M = r.p([200, 250, 300]), t = r.p([25, 28, 30, 35]), Q = M / 1000 * 4200 * t, f = x => so(x, 0) + " g.";
+  return {p: {M, t}, de: `Cần thả ít nhất bao nhiêu gam nước đá ở 0 °C vào li chứa ${M} g nước ở ${t} °C để nước trong li hạ xuống 0 °C? Cho nhiệt dung riêng của nước là ${CN}, nhiệt nóng chảy riêng của nước đá là ${LAM}, nhiệt hoá hơi riêng của nước là ${LH}. Bỏ qua trao đổi nhiệt với li và không khí.`,
+    chon: [[f(Q / 334)], [f(M), "Không cần khối lượng bằng nhau, vì mỗi gam nước đá khi tan thu vào rất nhiều nhiệt lượng."], [f(Q / 2260), "Em dùng nhiệt hoá hơi riêng. Nước đá tan thì dùng nhiệt nóng chảy riêng."], [f(Q / 668), "Em lấy nhầm nhiệt dung riêng của nước đá (2100 J/(kg.K)) cho nước."]],
+    giai: `Nước hạ từ ${t} °C xuống 0 °C, toả ra: ${so(M / 1000)} × 4200 × ${t} = ${so(Q)} J.<br>Nước đá thu nhiệt lượng này để tan: m = Q/λ = ${so(Q)} : 334000 ≈ ${so(Q / 334000, 3)} kg ≈ ${so(Q / 334, 0)} g.`}; }},
+{id: "v26", bai: 6, muc: 3, dang: "chon", tao: r => {
+  const M = r.p([400, 500, 600]), t0 = r.p([20, 25]), t = r.p([50, 60, 70]), Q = M / 1000 * 4200 * (t - t0), c = 4200 * (100 - t), f = x => so(x * 1000, 1) + " g.";
+  return {p: {M, t0, t}, de: `Quán cà phê sục hơi nước ở 100 °C vào ${M} g nước ở ${t0} °C để làm nước nóng lên tới ${t} °C. Hơi nước ngưng tụ hết trong nước. Cho nhiệt dung riêng của nước là ${CN}, nhiệt hoá hơi riêng của nước là ${LH}. Bỏ qua hao phí. Khối lượng hơi nước cần dùng khoảng`,
+    chon: [[f(Q / (2260000 + c))], [f(Q / 2260000), `Em quên rằng nước do hơi ngưng tụ còn nguội từ 100 °C xuống ${t} °C và toả thêm nhiệt.`], [f(Q / c), "Em quên nhiệt lượng toả ra khi hơi nước ngưng tụ."], [f(Q / (334000 + c)), "Em dùng nhiệt nóng chảy riêng của nước đá. Hơi ngưng tụ thì dùng nhiệt hoá hơi riêng."]],
+    giai: `Nước thu vào: ${so(M / 1000)} × 4200 × ${t - t0} = ${so(Q)} J.<br>Mỗi kilôgam hơi ngưng tụ rồi nguội tới ${t} °C toả ra: 2260000 + 4200 × ${100 - t} = ${2260000 + c} J.<br>m = ${so(Q)} : ${2260000 + c} ≈ ${so(Q / (2260000 + c), 4)} kg ≈ ${so(Q / (2260000 + c) * 1000, 1)} g.`}; }},
+{id: "v27", bai: 1, muc: 3, dang: "chon", tao: r => {
+  const T1 = r.p([90, 100, 110]), Td = r.p([60, 70, 80]), t1 = r.p([3, 4]), t2 = t1 + r.p([5, 6, 7]), t3 = t2 + 4, x = t1 + r.p([2, 3]);
+  return {p: {T1, Td, t1, t2, x}, de: `Một chất kết tinh đang ở thể lỏng được để nguội trong phòng. Nhiệt độ của chất theo thời gian như đồ thị. Ở phút thứ ${x}, chất đó`,
+    hinh: doThi({duong: [{p: [[0, T1], [t1, Td], [t2, Td], [t3, Td - 25]], cham: 1}], xm: t3, y0: 0, y1: 130, xl: "Thời gian (phút)", yl: "Nhiệt độ (°C)", xt: [0, t1, t2, t3], yt: [Td, T1], giong: [[t1, Td], [t2, Td]]}),
+    chon: [["gồm cả thể lỏng và thể rắn, đang toả nhiệt ra môi trường."], ["gồm cả thể lỏng và thể rắn, không trao đổi nhiệt với môi trường.", "Chất nóng hơn phòng nên vẫn toả nhiệt. Nhiệt độ không đổi vì chất đang đông đặc."], ["đã đông đặc hoàn toàn, đang toả nhiệt ra môi trường.", `Tới phút ${t2} chất mới đông đặc hết.`], ["đang nóng chảy, thu nhiệt từ môi trường.", "Chất đi từ thể lỏng sang thể rắn, đó là đông đặc và chất toả nhiệt."]],
+    giai: `Từ phút ${t1} đến phút ${t2}, nhiệt độ giữ ở ${Td} °C: chất đang đông đặc. Nhiệt lượng toả ra khi các phân tử liên kết lại bù cho phần mất ra môi trường nên nhiệt độ không đổi.`}; }}
+];
+
+/* Bộ sinh ngẫu nhiên có hạt giống: cùng hạt giống thì ra cùng câu (dùng khi lưu lượt chơi dở) */
+function xucXac(hat) {
+  let a = hat >>> 0;
+  const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const r = {f, b: () => f() < .5, p: m => m[Math.floor(f() * m.length)],
+    n: (x, y, b) => +(x + b * Math.floor(f() * (Math.round((y - x) / b) + 1))).toFixed(6),
+    x: m => { m = [...m]; for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } return m; }};
+  for (let i = 0; i < 3; i++) f();
+  return r;
+}
+
+/* Đọc đáp số học sinh nhập: nhận cả dấu phẩy và dấu chấm; sai dạng thì trả null */
+function docSo(s) {
+  s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "");
+  return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(s) ? parseFloat(s.replace(",", ".")) : null;
+}
+const dungSo = (v, dap, d) => { const tron = Math.round(dap * 10 ** d + 1e-7) / 10 ** d; return Math.abs(v - tron) < 1e-6 || Math.abs(v - dap) <= 0.5 / 10 ** d + 1e-9; };
+if (typeof module !== "undefined") module.exports = {BAI, MUC, CAU_HOI, xucXac, docSo, dungSo, so};
+
+</script>
+<script>
+/* Cảnh núi: vẽ bằng SVG trong toạ độ cố định (rộng 560, cao 1240), máy quay di chuyển bằng cách đổi viewBox. */
+const MOC = [[96, 1112], [232, 1066], [392, 1012], [262, 946], [146, 872], [286, 814], [410, 748], [304, 684], [206, 612], [296, 540], [366, 458], [272, 372], [290, 238]];
+const DO_CAO = [1500, 1675, 1850, 2025, 2200, 2350, 2500, 2650, 2800, 2887, 2974, 3060, 3147];
+const TRAM = {0: "Bản dưới chân núi", 4: "Trạm 2.200 m", 8: "Trạm 2.800 m", 12: "Đỉnh Fansipan"};
+const docCao = h => Math.round(h).toString().replace(/\B(?=(\d{3})+$)/, ".");
+/* Nhiệt độ sôi ước tính của nước theo độ cao: áp suất theo khí quyển chuẩn, rồi phương trình Antoine */
+const nhietSoi = h => { const p = 760 * (1 - 2.25577e-5 * h) ** 5.25588; return 1730.63 / (8.07131 - Math.log10(p)) - 233.426; };
+
+const DOAN = MOC.slice(0, -1).map((a, i) => {                         // đường mòn: các đoạn cong nối mốc
+  const b = MOC[i + 1], t = MOC[i - 1] || a, s = MOC[i + 2] || b, k = .16;
+  return [a, [a[0] + (b[0] - t[0]) * k, a[1] + (b[1] - t[1]) * k], [b[0] - (s[0] - a[0]) * k, b[1] - (s[1] - a[1]) * k], b];
+});
+const viTri = u => {
+  u = Math.max(0, Math.min(12, u)); const i = Math.min(11, Math.floor(u)), t = u - i, q = 1 - t, p = DOAN[i];
+  return [0, 1].map(k => q ** 3 * p[0][k] + 3 * q * q * t * p[1][k] + 3 * q * t * t * p[2][k] + t ** 3 * p[3][k]);
+};
+
+function veNui(svg) {
+  const r = xucXac(2027), c = [], W0 = -900, W1 = 1460;
+  const dai = (y, bien, buoc, mau, day = 1300) => { let d = `M${W0} ${day}`; for (let x = W0; x <= W1; x += buoc) d += `L${x} ${(y + (r.f() - .5) * bien).toFixed(0)}`; return `<path d="${d}L${W1} ${day}Z" fill="${mau}"/>`; };
+  const may = (x, y, s, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M-70 18C-84 18-86-2-68-4C-66-24-38-30-28-16C-18-36 18-34 24-12C40-22 62-12 58 4C76 4 76 18 62 18Z" fill="#fff"/></g>`;
+  const NUI = "M-170 1260L-96 1150L-40 1096L-4 1010L40 962L62 880L104 812L112 742L150 690L158 610L196 548L204 476L232 424L240 352L262 306L276 250L290 228L306 252L316 300L342 344L350 410L384 462L396 530L430 586L442 660L478 712L492 790L528 842L544 930L590 990L620 1070L690 1150L760 1260Z";
+  // cây thông, bụi đỗ quyên, đá: chỉ đặt trong lòng núi, tránh đường mòn
+  const xaDuong = (x, y, d) => { for (let u = 0; u <= 12; u += .1) { const [a, b] = viTri(u); if (Math.hypot(a - x, (b - y) * 1.2) < d) return false; } return true; };
+  const bien = y => { const p = NUI.match(/-?\d+ \d+/g).map(s => s.split(" ").map(Number)); let lo = -170, hi = 760; for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) { const x = a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]); if (b[1] < a[1]) lo = x; else hi = x; } } return [lo, hi]; };
+  const rai = (y0, y1, n, d, ve) => { const m = []; for (let i = 0; i < n * 6 && m.length < n; i++) { const y = y0 + r.f() * (y1 - y0), [lo, hi] = bien(y), x = lo + 14 + r.f() * (hi - lo - 28); if (xaDuong(x, y - 8, d)) m.push([x, y]); } return m.sort((a, b) => a[1] - b[1]).map(([x, y]) => ve(x.toFixed(0), y.toFixed(0), r.f())).join(""); };
+  const thong = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.75 + k * .5).toFixed(2)})"><path d="M-2 0h4v-7h-4z" fill="#5a4632"/><path d="M0-40L10-20H5L13-6H-13L-5-20H-10Z" fill="${k > .5 ? "#1b5748" : "#236a55"}"/><path d="M0-40L10-20H5L13-6H0Z" fill="#103f38" opacity=".35"/></g>`;
+  const quyen = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.7 + k * .5).toFixed(2)})"><path d="M-13 0C-17-10-7-17 0-14C8-18 18-9 13 0Z" fill="#2c6b62"/>${[[-7, -7], [0, -11], [7, -7], [2, -4], [-3, -3]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.6" fill="${k > .4 ? "#e0436c" : "#f28aa5"}"/>`).join("")}</g>`;
+  const da = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${(.6 + k * .7).toFixed(2)})" d="M-14 0L-9-10L2-14L12-6L15 0Z" fill="${k > .5 ? "#8fa3b3" : "#6d8496"}"/>`;
+  const leu = (x, y, m) => `<g transform="translate(${x} ${y})"><path d="M-26 0L0-32L26 0Z" fill="${m}"/><path d="M0-32L26 0H8Z" fill="#10303f" opacity=".22"/><path d="M-7 0L0-20L7 0Z" fill="#10303f"/><path d="M0-32V-38" stroke="#10303f" stroke-width="2"/></g>`;
+  const nha = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 0V-14H20V0Z" fill="#7a5636"/><path d="M-28-12L-14-32H14L28-12Z" fill="#4a3424"/><path d="M-5 0V-10H5V0Z" fill="#ffdf8e"/></g>`;
+  const duong = "M" + MOC[0].join(" ") + DOAN.map(d => "C" + d.slice(1).map(p => p.map(n => n.toFixed(1)).join(" ")).join(" ")).join("");
+  // ruộng bậc thang
+  let ruong = ""; for (let i = 0; i < 13; i++) { const y = 1010 + i * 21, m = ["#f1c04d", "#dcbf46", "#b9c351", "#e9b13b"][i % 4]; let d = `M${W0} 1300`; for (let x = W0; x <= W1; x += 40) d += `L${x} ${(y + Math.sin(x / 74 + i * .55) * 11 + Math.sin(x / 31 + i) * 3.5).toFixed(1)}`; ruong += `<path d="${d}L${W1} 1300Z" fill="${m}" stroke="#8d8a2c" stroke-width="1.6"/>`; }
+  c.push(`<defs><linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174f7a"/><stop offset=".22" stop-color="#2f7ea6"/><stop offset=".5" stop-color="#8fcad3"/><stop offset=".74" stop-color="#ffe2a6"/><stop offset="1" stop-color="#f6b75f"/></linearGradient><clipPath id="cNui"><path d="${NUI}"/></clipPath></defs>
+  <rect x="${W0}" y="-700" width="${W1 - W0}" height="2100" fill="#174f7a"/><rect x="${W0}" y="0" width="${W1 - W0}" height="1240" fill="url(#gTroi)"/>
+  <circle cx="470" cy="760" r="46" fill="#fff3cf"/>`);
+  c.push(dai(720, 150, 90, "#7fb6c0"), dai(860, 130, 80, "#5c9ba6"), `<g class="may m1">${may(-10, 640, 1.1, .85)}${may(560, 590, 1.3, .8)}${may(-330, 560, 1.5, .8)}${may(900, 700, 1.6, .8)}</g>`, dai(960, 90, 70, "#3f8288"));
+  c.push(`<path d="${NUI}" fill="#8197a8"/><g clip-path="url(#cNui)">
+    <path d="M-200 470L150 452L215 474L262 440L300 470L345 436L400 470L800 460V1300H-200Z" fill="#4d8f84"/>
+    <path d="M-200 700L90 676L160 706L228 672L300 712L372 674L440 706L800 690V1300H-200Z" fill="#2c7160"/>
+    <path d="M290 228L276 300L300 372L282 470L316 560L296 660L338 760L322 880L372 980L360 1300H800V228Z" fill="#0e3346" opacity=".2"/>
+    <path d="M290 228L262 306L240 352L250 372L268 344L278 366L288 318L300 344L318 306L306 252Z" fill="#f4f8f6"/>
+    <path d="M196 548L232 520L250 560L214 640L180 650ZM104 812L150 770L176 820L130 900L80 890ZM360 520L396 530L420 600L380 584Z" fill="#fff" opacity=".1"/></g>`);
+  c.push(rai(300, 470, 12, 26, da), rai(480, 690, 34, 24, quyen), rai(700, 985, 60, 26, thong), ruong, nha(40, 1126, 1), nha(148, 1172, .85), nha(440, 1150, .9), nha(-60, 1160, .9), nha(620, 1140, .9));
+  c.push(`<path d="${duong}" fill="none" stroke="#10303f" stroke-opacity=".28" stroke-width="11" stroke-linecap="round"/><path d="${duong}" fill="none" stroke="#fff6dc" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>`);
+  c.push(leu(182, 868, "#f28c38"), leu(170, 608, "#2f7ea6"));
+  c.push(MOC.map(([x, y], i) => i === 12 ? "" : `<g class="moc" id="moc${i}" transform="translate(${x} ${y})"><circle r="${i % 4 ? 8 : 11}" /><text y="${i % 4 ? 4 : 4.5}" text-anchor="middle">${i || ""}</text></g>`).join(""));
+  // chóp kim loại trên đỉnh và lá cờ (cờ chỉ hiện khi lên tới đỉnh)
+  c.push(`<g transform="translate(290 238)"><path d="M-17 0L6-34L20 0Z" fill="#dfe8ec"/><path d="M6-34L20 0H4Z" fill="#9fb2bd"/><path d="M-17 0L6-34L20 0Z" fill="none" stroke="#10303f" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <g id="co" transform="translate(322 240)"><path d="M0 0V-58" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path class="vai" d="M1-57H36V-33H1Z" fill="#da251d"/><path class="vai" d="M18.500-53.500l2.100 6.300h6.700l-5.400 3.900 2.100 6.400-5.500-4-5.500 4 2.100-6.400-5.400-3.900h6.700z" fill="#ff0"/></g>`);
+  c.push(`<g id="nguoi"><ellipse cx="0" cy="1" rx="15" ry="3.500" fill="#10303f" opacity=".25"/><g id="xoay"><g id="huong">
+    <path class="chan c1" d="M-2-17L-7-1H-1" /><path class="chan c2" d="M3-17L6-1H12"/>
+    <rect x="-17" y="-39" width="13" height="21" rx="5" fill="#e9b13b" stroke="#10303f" stroke-width="1.500"/>
+    <path d="M-7-38C-7-42 8-42 9-37L10-16H-7Z" fill="#d8345f" stroke="#10303f" stroke-width="1.500"/><path d="M-4-39V-18" stroke="#8d1f3f" stroke-width="2.500"/>
+    <g class="tay"><path d="M4-34L14-26" stroke="#d8345f" stroke-width="5.500" stroke-linecap="round"/><path d="M15-30L18 0" stroke="#5a4632" stroke-width="2.200" stroke-linecap="round"/><circle cx="15" cy="-26" r="2.800" fill="#f3c9a0"/></g>
+    <circle cx="2" cy="-48" r="9" fill="#f3c9a0" stroke="#10303f" stroke-width="1.500"/><path d="M-8-49C-8-62 12-62 12-49L13-47H-8Z" fill="#1d5c4e" stroke="#10303f" stroke-width="1.500" stroke-linejoin="round"/><circle cx="2" cy="-60" r="3.200" fill="#fff6dc"/>
+    <circle cx="7" cy="-45" r="1.300" fill="#10303f"/><path class="mieng" d="M5-41.500Q7.500-39.800 9.500-42" fill="none" stroke="#10303f" stroke-width="1.200" stroke-linecap="round"/></g></g></g>`);
+  c.push(`<g class="may m2">${may(30, 700, .8, .9)}${may(540, 780, .9, .9)}${may(470, 420, .6, .85)}${may(84, 330, .7, .85)}</g><g id="hat"></g>`);
+  svg.innerHTML = c.join("");
+}
+
+/* Máy quay và người leo núi */
+const Canh = {
+  svg: null, u: 0, cam: [290, 620, 600], dangLeo: 0,
+  dung(svg) { this.svg = svg; veNui(svg); this.dat(0); new ResizeObserver(() => this.quay()).observe(svg); },
+  tiLe() { const b = this.svg.getBoundingClientRect(); return b.height ? b.width / b.height : 1; },
+  quay(x, y, w) { if (x !== undefined) this.cam = [x, y, w]; const [cx, cy, cw] = this.cam, k = this.tiLe(), h = cw / k; this.svg.setAttribute("viewBox", `${(cx - cw / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${cw.toFixed(1)} ${h.toFixed(1)}`); },
+  toanCanh() { const k = this.tiLe(); return k < .62 ? [286, 548, 1370 * k] : [286, 610, 1290 * k]; },
+  gan(u) { const [x, y] = viTri(u), k = this.tiLe(), w = k > 1 ? Math.max(330, 235 * k) : 400; return [x * .72 + 290 * .28, y - (w / k) * (.14), w]; },
+  dat(u, to = 1) { this.u = u; const [x, y] = viTri(u); this.svg.querySelector("#nguoi").setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${to})`); },
+  toMoc(n) { this.svg.querySelectorAll(".moc").forEach((m, i) => m.classList.toggle("qua", i < n)); this.svg.classList.toggle("toi", n === 12); },
+  chay(ms, ve) { if (matchMedia("(prefers-reduced-motion:reduce)").matches) ms = 1; const ma = ++this.dangLeo, t0 = performance.now(); return new Promise(ok => { const f = t => { if (ma !== this.dangLeo) return ok(false); const k = Math.max(0, Math.min(1, (t - t0) / ms)); ve(k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, k); k < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); }); },
+  bay(dich, ms = 900) { const a = [...this.cam]; return this.chay(ms, e => this.quay(...a.map((v, i) => v + (dich[i] - v) * e))); },
+  async di(toi) {                                                      // toi > u: leo lên; toi < u: trượt xuống
+    const tu = this.u, len = toi > tu, n = this.svg.querySelector("#nguoi"), a = [...this.cam], b = this.gan(toi);
+    if (toi === tu) { n.classList.add("lac"); await this.chay(500, () => 0); n.classList.remove("lac"); return; }
+    const huong = viTri(toi)[0] >= viTri(tu)[0] ? 1 : -1;
+    this.svg.querySelector("#huong").setAttribute("transform", `scale(${len ? huong : -huong} 1)`);
+    n.classList.add(len ? "di" : "truot");
+    const xong = await this.chay(Math.abs(toi - tu) > 1 ? 1800 : len ? 1300 : 850, e => { this.dat(tu + (toi - tu) * e); this.quay(...a.map((v, i) => v + (b[i] - v) * e)); });
+    n.classList.remove("di", "truot");
+    if (!xong) return; this.dat(toi);
+  },
+  hoa() { const g = this.svg.querySelector("#hat"), r = xucXac(Date.now()), [x, y] = viTri(12); g.innerHTML = Array.from({length: 46}, () => `<path class="canh" style="--x:${(r.f() * 260 - 130).toFixed(0)}px;--y:${(120 + r.f() * 130).toFixed(0)}px;--q:${(r.f() * 720).toFixed(0)}deg;animation-delay:${(r.f() * 1.4).toFixed(2)}s" d="M${(x + r.f() * 240 - 120).toFixed(0)} ${(y - 130 + r.f() * 50).toFixed(0)}q5-7 10 0q-5 7-10 0Z" fill="${r.p(["#e0436c", "#f28aa5", "#fff", "#f1c04d"])}"/>`).join(""); }
+};
+
+</script>
+<script>
+/* Luật chơi, giao diện và lưu tiến độ (chỉ trong máy người chơi, không gửi đi đâu) */
+{
+const $ = s => document.querySelector(s), KHOA = "leo-nui-vat-li:nhiet12:v1", THEO = Object.fromEntries(CAU_HOI.map(q => [q.id, q]));
+const doc = () => { try { return JSON.parse(localStorage.getItem(KHOA)) || {}; } catch { return {}; } };
+let kho = Object.assign({luot: null, cao: 0, dinh: 0, gap: {}, tieng: true}, window.claude?.hot?.data?.kho || doc());
+const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(kho)); } catch { /* máy chặn lưu: vẫn chơi bình thường */ } };
+window.claude?.hot?.snapshot?.(() => ({kho}));
+let L = null, cau = null, chon = null, tt = "";                       // L: lượt chơi; cau: câu đang hiện; chon: phần học sinh chọn
+const hat = () => Math.floor(Math.random() * 2 ** 31);
+
+/* ── Âm thanh tự tạo ── */
+let ac;
+const not = (f, t, d, k = "triangle", v = .12) => { const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.type = k; o.frequency.setValueAtTime(f, s); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .015); g.gain.exponentialRampToValueAtTime(.001, s + d); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + d + .05); return o; };
+const TIENG = {
+  dung: () => [392, 494, 587, 784].forEach((f, i) => not(f, i * .11, .22)),
+  sai: () => { const o = not(330, 0, .6, "sine", .16); o.frequency.exponentialRampToValueAtTime(110, ac.currentTime + .55); },
+  giu: () => [440, 440].forEach((f, i) => not(f, i * .16, .16, "sine")),
+  tram: () => [523, 659, 784, 1047].forEach((f, i) => not(f, .5 + i * .13, .4)),
+  dinh: () => [523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => { not(f, .3 + i * .17, .42); not(f / 2, .3 + i * .17, .42, "sine", .08); }),
+  het: () => [392, 330, 262].forEach((f, i) => not(f, i * .24, .5, "sine"))
+};
+const keu = t => { if (!kho.tieng) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); TIENG[t](); } catch { /* không có âm thanh cũng không sao */ } };
+
+/* ── Chọn câu ── */
+const KIEU = {1: ["chon", "chon", "chon", "chon"], 2: ["chon", "ds", "chon", "chon"], 3: ["ngan", "ds", "ngan", "chon"]};
+function chonCau() {
+  const cuoi = L.chang === 11, den = L.cho.filter(c => cuoi || c.han <= L.so);
+  if (den.length) return {id: den[0].id, hat: hat(), lai: true};
+  const muc = Math.min(3, Math.floor(L.chang / 4) + 1), kieu = KIEU[muc][L.chang % 4], cho = new Set(L.cho.map(c => c.id));
+  let ds = CAU_HOI.filter(q => q.muc === muc && !L.qua.includes(q.id) && !cho.has(q.id));
+  if (!ds.length) ds = CAU_HOI.filter(q => q.muc === muc && !cho.has(q.id));
+  const demBai = b => L.qua.filter(id => THEO[id].bai === b).length;
+  const diem = q => (q.dang === kieu ? 0 : 6) + demBai(q.bai) * 3 + Math.min(4, kho.gap[q.id] || 0) * 1.6 + Math.random();
+  return {id: ds.map(q => [diem(q), q.id]).sort((a, b) => a[0] - b[0])[0][1], hat: hat(), lai: false};
+}
+function dungCau(c) {
+  const q = THEO[c.id], r = xucXac(c.hat), b = q.tao(r);
+  if (q.dang === "chon") b.chon = r.x(b.chon.map(([t, g], i) => ({t, g, dung: i === 0})));
+  if (q.dang === "ds") b.y = r.x(b.y).slice(0, 4).map(([t, k, g]) => ({t, k, g}));
+  return {...b, ...c, q};
+}
+
+/* ── Màn hình ── */
+const TIM = '<path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/>';
+function hud(cao = DO_CAO[L.chang]) {
+  $("#cao").innerHTML = docCao(cao) + "<small> m</small>"; $("#chang").textContent = L.chang === 12 ? "Đỉnh núi" : `Chặng ${L.chang + 1} trên 12`;
+  $("#soi").textContent = `Nước sôi ở ${Math.round(nhietSoi(cao))} °C`;
+  $("#tim").innerHTML = [0, 1, 2].map(i => `<svg viewBox="0 0 24 24" class="${i < L.mang ? "" : "het"}">${TIM}</svg>`).join(""); $("#tim").setAttribute("aria-label", `Còn ${L.mang} mạng`);
+}
+const nhan = () => `<div class="nhan"><b class="m${cau.q.muc}">${MUC[cau.q.muc]}</b>${cau.lai ? "<i>Gặp lại câu đã sai</i>" : ""}<span>Bài ${cau.q.bai}. ${BAI[cau.q.bai].ten}</span></div>`;
+const goi = {ngan: d => `<p class="lam">${["Làm tròn kết quả đến hàng đơn vị.", "Làm tròn kết quả đến chữ số hàng phần mười. Dùng dấu phẩy hoặc dấu chấm đều được."][d]}</p>`};
+
+function veCau(kq) {
+  const q = cau.q, xong = !!kq; let h = "";
+  if (q.dang === "chon") h = `<div class="pa">${cau.chon.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="${chon === i}" class="${xong ? c.dung ? "ok" : chon === i ? "no" : "" : ""}" ${xong ? "disabled" : ""}><span>${"ABCD"[i]}</span><span>${c.t}</span></button>`).join("")}</div>`;
+  if (q.dang === "ds") h = `<p class="lam">Chọn Đúng hoặc Sai cho từng ý.</p>${cau.y.map((y, i) => `<div class="y"><span>${"abcd"[i]}) ${y.t}</span>${xong ? `<b>${y.k ? "Đúng" : "Sai"}</b><small><b class="${chon[i] === y.k ? "ok" : "no"}">${chon[i] === y.k ? "Em chọn đúng." : `Em chọn ${chon[i] ? "Đúng" : "Sai"}, chưa đúng.`}</b> ${y.g}</small>` : `<span class="cap" role="group" aria-label="Ý ${"abcd"[i]}">${[true, false].map(v => `<button type="button" data-y="${i}" data-v="${v}" aria-pressed="${chon[i] === v}">${v ? "Đúng" : "Sai"}</button>`).join("")}</span>`}</div>`).join("")}`;
+  if (q.dang === "ngan") h = goi.ngan(cau.sole);
+  $("#go").innerHTML = q.dang !== "ngan" ? "" : `<p class="loi" id="loi" role="alert"></p><div class="nhap"><input id="o" inputmode="none" autocomplete="off" aria-label="Đáp số" placeholder="Đáp số" value="${chon}" ${xong ? `disabled class="${kq.dung ? "ok" : "no"}"` : ""} maxlength="9"><span>${cau.dv}</span></div>${xong ? "" : `<div class="phim">${["1", "2", "3", "4", "5", "⌫", "6", "7", "8", "9", "0", ","].map(k => `<button type="button" data-k="${k}" ${k === "⌫" ? 'aria-label="Xoá một kí tự"' : k === "," ? 'aria-label="Dấu phẩy"' : ""}>${k}</button>`).join("")}</div>`}`;
+  document.body.classList.toggle("go", q.dang === "ngan" && !xong);
+  $("#cuon").innerHTML = (kq?.html || "") + nhan() + `<p class="de">${cau.de}</p>` + (cau.hinh || "") + h;
+  $("#cuon").scrollTop = 0;
+}
+function hoiCau() {
+  document.body.className = "choi"; $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false;
+  if (!L.cau) { L.cau = chonCau(); L.so++; luu(); }
+  cau = dungCau(L.cau); chon = {chon: null, ds: [null, null, null, null], ngan: ""}[cau.q.dang]; tt = "hoi";
+  hud(); veCau(); nut("Trả lời", true);
+  requestAnimationFrame(() => Canh.bay(Canh.gan(L.chang), 500));
+}
+const nut = (t, khoa) => { $("#nut").textContent = t; $("#nut").disabled = khoa; };
+const duocTra = () => cau.q.dang === "chon" ? chon !== null : cau.q.dang === "ds" ? !chon.includes(null) : chon !== "";
+
+/* ── Chấm và di chuyển ── */
+async function tra() {
+  const d = cau.q.dang; let so4 = null, dung;
+  if (d === "ngan") {
+    const v = docSo(chon);
+    if (v === null) { $("#loi").textContent = "Đáp số chưa đúng dạng số. Ví dụ: 12,5. Em sửa lại nhé, chưa bị trừ mạng."; return; }
+    dung = dungSo(v, cau.dap, cau.sole);
+  } else if (d === "chon") dung = cau.chon[chon].dung;
+  else { so4 = cau.y.filter((y, i) => y.k === chon[i]).length; dung = so4 === 4; }
+  const id = cau.id, bai = cau.q.bai, tu = L.chang, giu = so4 === 3;
+  kho.gap[id] = (kho.gap[id] || 0) + 1; if (!L.qua.includes(id)) L.qua.push(id);
+  const b = L.bai[bai] ||= [0, 0]; b[1]++; if (dung) b[0]++;
+  L.cho = L.cho.filter(c => c.id !== id); if (!dung) L.cho.push({id, han: L.so + 2});
+  let y2 = "", hoi = false;
+  if (dung) {
+    if (cau.lai) { L.go++; if (L.mang < 3) { L.mang++; hoi = true; } }
+    if (tu === 11 && L.cho.length) y2 = `Còn ${L.cho.length} câu từng sai phải làm lại rồi mới lên đỉnh được.`; else L.chang++;
+  } else if (!giu) { L.mang--; if (tu % 4) L.chang--; }
+  if (!dung) { const s = L.sai.findIndex(s => s.id === id); if (s >= 0) L.sai.splice(s, 1); L.sai.push({id, hat: cau.hat}); }
+  if (dung && L.chang === 12) L.thang = true;
+  if (L.mang <= 0) L.het = true;
+  kho.cao = Math.max(kho.cao, DO_CAO[L.chang]); if (L.thang) kho.dinh++;
+  L.cau = null; luu();
+
+  const len = L.chang > tu, tram = len && L.chang % 4 === 0 && L.chang < 12;
+  const tieu = dung ? (L.thang ? "Đúng rồi, em lên tới đỉnh!" : tram ? `Đúng rồi, em tới ${TRAM[L.chang].toLowerCase()}!` : len ? "Đúng rồi, lên một chặng!" : "Đúng rồi!") : giu ? "Đúng 3 trên 4 ý, em đứng yên tại chỗ" : L.chang < tu ? "Chưa đúng, tụt xuống một chặng" : "Chưa đúng, mất một mạng";
+  const phu = [so4 !== null && !dung && !giu ? `Em đúng ${so4} trên 4 ý.` : "", giu ? "Không mất mạng. Câu này sẽ quay lại." : !dung && L.mang > 0 ? (L.chang === tu ? "Trạm nghỉ giữ em lại nên không bị tụt. " : "") + `Còn ${L.mang} mạng. Câu này sẽ quay lại, làm đúng thì hồi 1 mạng.` : "", hoi ? "Làm đúng câu từng sai nên em được hồi 1 mạng." : "", tram ? "Từ đây có sai cũng không tụt xuống dưới trạm này." : "", y2].filter(Boolean).join(" ");
+  const saiChon = d === "chon" && !dung ? `<p><b>Em chọn:</b> ${cau.chon[chon].t.replace(/\.$/, "")}. ${cau.chon[chon].g}</p>` : d === "ngan" && !dung ? `<p><b>Đáp số:</b> ${VN(cau.dap, cau.sole)} ${cau.dv}</p>` : "";
+  const html = `<section class="kq ${dung ? "" : giu ? "giu" : "sai"}" role="status"><h2>${tieu}</h2>${phu ? `<p class="gi">${phu}</p>` : ""}${saiChon}${cau.giai ? `<p><b>Lời giải.</b> ${cau.giai}</p>` : ""}</section>`;
+  tt = "di"; veCau({dung, html}); document.body.classList.add("xong");
+  hud(DO_CAO[L.chang]); nut(L.thang || L.het ? "Xem kết quả" : "Leo tiếp", true);
+  keu(dung ? "dung" : giu ? "giu" : "sai"); if (tram) keu("tram"); if (L.thang) keu("dinh");
+  await new Promise(r => requestAnimationFrame(r));
+  await Canh.di(L.chang); Canh.toMoc(L.chang); if (L.thang) Canh.hoa();
+  if (L.het) keu("het");
+  tt = "xem"; nut($("#nut").textContent, false);
+}
+const VN = (x, d) => so(x, d);
+
+/* ── Màn kết ── */
+function ket() {
+  tt = "ket"; document.body.className = "choi xong"; $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false; hud();
+  const tong = Object.values(L.bai).reduce((a, [d, t]) => [a[0] + d, a[1] + t], [0, 0]), bai = Object.entries(L.bai).map(([b, [d, t]]) => ({b, d, t, k: d / t})).sort((a, b) => a.k - b.k || b.t - a.t);
+  const yeu = bai.filter(x => x.k < .7);
+  $("#go").innerHTML = ""; $("#cuon").innerHTML = `<div id="ket"><h2>${L.thang ? "Em đã lên đỉnh Fansipan" : `Hết mạng ở ${docCao(DO_CAO[L.chang])} m`}</h2>
+  <p class="lon">${L.thang ? (L.sai.length ? "Những câu từng sai em đều đã gỡ được trước khi lên đỉnh." : "Em không sai câu nào. Lượt sau câu hỏi và số liệu sẽ khác.") : `Xem lại phần cần ôn bên dưới rồi leo tiếp nhé.`}</p>
+  <div class="ba"><div><b>${tong[0]}/${tong[1]}</b>câu đúng</div><div><b>${docCao(DO_CAO[L.chang])}</b>mét</div><div><b>${L.go}</b>câu sai đã gỡ</div></div>
+  <h3>${yeu.length ? "Phần cần ôn đứng đầu danh sách" : "Kết quả theo từng bài"}</h3>${bai.map(x => `<div class="bb ${x.k < .7 ? "yeu" : ""}"><span>Bài ${x.b}. ${BAI[x.b].ten}</span><b>${x.d}/${x.t}</b><u><i style="width:${Math.max(3, x.k * 100)}%"></i></u>${x.k < .7 ? `<p>${BAI[x.b].nho}</p>` : ""}</div>`).join("")}
+  ${L.sai.length ? `<h3>Những câu em đã sai</h3>${L.sai.map(s => { const c = dungCau(s); return `<details><summary>${c.de}</summary><div>${c.hinh || ""}${c.q.dang === "ds" ? c.y.map(y => `<p><b>${y.k ? "Đúng" : "Sai"}:</b> ${y.t} ${y.g}</p>`).join("") : `<p><b>Đáp án:</b> ${c.q.dang === "chon" ? c.chon.find(x => x.dung).t : VN(c.dap, c.sole) + " " + c.dv}</p><p>${c.giai}</p>`}</div></details>`; }).join("")}` : ""}
+  ${L.het && L.chang >= 4 ? '<button type="button" class="nut phu" data-lam="lai">Leo lại từ chân núi</button>' : ""}<button type="button" class="nut phu" data-lam="ve">Về màn hình đầu</button></div>`;
+  $("#cuon").scrollTop = 0; const san = L.chang - L.chang % 4;
+  nut(L.het && L.chang >= 4 ? `Leo tiếp từ ${TRAM[san].toLowerCase()}` : "Leo lượt mới", false);
+}
+const moi = () => ({chang: 0, mang: 3, so: 0, cho: [], qua: [], bai: {}, sai: [], go: 0, cau: null, het: false, thang: false});
+function batDau(l) { kho.luot = L = l; luu(); Canh.svg.querySelector("#hat").innerHTML = ""; Canh.dat(L.chang); Canh.toMoc(L.chang); hoiCau(); }
+function veDau() {
+  tt = "dau"; document.body.className = ""; $("#dau").hidden = false; $("#hud").hidden = $("#bang").hidden = true;
+  const l = kho.luot, do_ = l && !l.het && !l.thang && l.so > 0;
+  $("#tiep").hidden = !do_; if (do_) $("#tiep").textContent = `Leo tiếp từ ${docCao(DO_CAO[l.chang])} m`;
+  $("#moi").textContent = do_ ? "Leo lượt mới" : "Bắt đầu leo"; $("#moi").className = do_ ? "nut phu" : "nut";
+  $("#kyluc").hidden = !kho.cao; $("#kyluc").textContent = `Cao nhất: ${docCao(kho.cao)} m${kho.dinh ? `. Đã lên đỉnh ${kho.dinh} lần` : ""}`;
+  Canh.dat(do_ ? l.chang : 10, 1.7); Canh.toMoc(do_ ? l.chang : 0);
+  requestAnimationFrame(() => Canh.quay(...Canh.toanCanh()));
+}
+const tiengHinh = () => { $("#tieng").innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${kho.tieng ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`; $("#tieng").setAttribute("aria-label", kho.tieng ? "Tắt âm thanh" : "Bật âm thanh"); };
+
+/* ── Sự kiện ── */
+const go = k => { if (tt !== "hoi" || cau.q.dang !== "ngan") return; $("#loi").textContent = ""; chon = k === "⌫" ? chon.slice(0, -1) : chon.length < 9 ? chon + k : chon; $("#o").value = chon; nut("Trả lời", !duocTra()); };
+$("#cuon").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lam === "lai") return batDau(moi()); if (b.dataset.lam === "ve") return veDau();
+  if (tt !== "hoi") return;
+  if (b.dataset.i) { chon = +b.dataset.i; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  if (b.dataset.y) { chon[+b.dataset.y] = b.dataset.v === "true"; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  nut("Trả lời", !duocTra());
+});
+$("#go").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) go(b.dataset.k); });
+$("#go").addEventListener("input", e => { if (e.target.id === "o") { chon = e.target.value; $("#loi").textContent = ""; nut("Trả lời", !duocTra()); } });
+$("#go").addEventListener("keydown", e => { if (e.target.id === "o" && e.key === "Enter" && duocTra()) tra(); });
+$("#nut").onclick = () => {
+  if (tt === "hoi" && duocTra()) return tra();
+  if (tt === "xem") return L.thang || L.het ? ket() : (document.body.classList.remove("xong"), hoiCau());
+  if (tt === "ket") { if (L.het && L.chang >= 4) { const san = L.chang - L.chang % 4; return batDau({...moi(), chang: san, qua: L.qua, cho: L.cho.map(c => ({...c, han: 2}))}); } return batDau(moi()); }
+};
+$("#moi").onclick = () => { if (!$("#tiep").hidden) $("#hoi").hidden = false; else batDau(moi()); };
+$("#tiep").onclick = () => batDau(kho.luot);
+$("#boOk").onclick = () => { $("#hoi").hidden = true; batDau(moi()); }; $("#boKhong").onclick = () => $("#hoi").hidden = true;
+$("#ve").onclick = () => { if (tt !== "di") veDau(); };
+$("#tieng").onclick = () => { kho.tieng = !kho.tieng; luu(); tiengHinh(); if (kho.tieng) keu("giu"); };
+
+Canh.dung($("#nui")); tiengHinh(); veDau();
+new ResizeObserver(() => { if (tt === "dau") Canh.quay(...Canh.toanCanh()); }).observe($("#nui"));
+window.__leoNui = {trangThai: () => ({tt, L, cau, kho}), datLuot: l => batDau({...moi(), ...l})};    // dùng cho bài kiểm tra tự động
+}
+
+</script>
+</body>
+</html>
