@@ -1,4 +1,5 @@
-/* Bộ câu hỏi "Leo núi Vật lí" - Vật lí 12, Chương I. Vật lí nhiệt (Bài 1 đến Bài 6, theo SGK Kết nối tri thức).
+/* Bộ câu hỏi "Leo núi Vật lí" - Vật lí 12, theo SGK Kết nối tri thức. Tệp này: phần dùng chung và Chương I. Vật lí nhiệt (Bài 1 đến Bài 6).
+   Các chương sau: cau-hoi-khi.js (Bài 8 đến 12), cau-hoi-tu.js (Bài 14 đến 19), cau-hoi-hat-nhan.js (Bài 21 đến 24).
    Mỗi câu có hàm tao(r) trả về một bản của câu hỏi; r là bộ sinh số ngẫu nhiên nên câu có số liệu sẽ đổi số mỗi lần gặp.
    dang: "chon"  = nhiều lựa chọn: chon[0] LUÔN là phương án đúng (trò chơi tự xáo thứ tự);
                    mỗi phương án là [nội dung, vì sao sai].
@@ -11,8 +12,25 @@ const BAI = {
   3: {ten: "Nhiệt độ. Thang nhiệt độ", nho: "T (K) = t (°C) + 273, nhưng độ biến thiên thì ΔT = Δt."},
   4: {ten: "Nhiệt dung riêng", nho: "Q = mcΔt. Cùng m, cùng Q thì c càng lớn, nhiệt độ tăng càng ít."},
   5: {ten: "Nhiệt nóng chảy riêng", nho: "Q = λm, chỉ dùng khi vật đang ở nhiệt độ nóng chảy."},
-  6: {ten: "Nhiệt hoá hơi riêng", nho: "Q = Lm, chỉ dùng cho phần nước đã hoá hơi ở nhiệt độ sôi."}
+  6: {ten: "Nhiệt hoá hơi riêng", nho: "Q = Lm, chỉ dùng cho phần nước đã hoá hơi ở nhiệt độ sôi."},
+  8: {ten: "Mô hình động học phân tử chất khí", nho: "Phân tử khí ở rất xa nhau, chuyển động hỗn loạn và chỉ tương tác khi va chạm."},
+  9: {ten: "Định luật Boyle", nho: "Nhiệt độ không đổi thì pV không đổi: V giảm bao nhiêu lần, p tăng bấy nhiêu lần."},
+  10: {ten: "Định luật Charles", nho: "Áp suất không đổi thì V/T không đổi. Luôn đổi nhiệt độ sang kelvin trước."},
+  11: {ten: "Phương trình trạng thái", nho: "pV/T không đổi với một lượng khí xác định. Khi lượng khí thay đổi, dùng pV = nRT."},
+  12: {ten: "Áp suất và động năng phân tử khí", nho: "Động năng tịnh tiến trung bình W = 1,5kT, chỉ phụ thuộc nhiệt độ."},
+  14: {ten: "Từ trường", nho: "Ngoài nam châm, đường sức đi ra từ cực Bắc, vào cực Nam. Đường sức dày thì từ trường mạnh."},
+  15: {ten: "Lực từ. Cảm ứng từ", nho: "F = BIL.sinθ, θ là góc giữa dây và đường sức từ. Chiều lực theo quy tắc bàn tay trái."},
+  16: {ten: "Từ thông. Cảm ứng điện từ", nho: "Φ = BS.cosα, α là góc giữa đường sức và pháp tuyến. Chỉ khi Φ biến thiên mới có suất điện động."},
+  17: {ten: "Máy phát điện xoay chiều", nho: "Giá trị hiệu dụng bằng giá trị cực đại chia √2. Tần số f = 1/T."},
+  18: {ten: "Ứng dụng cảm ứng điện từ", nho: "Máy biến áp: U₁/U₂ = N₁/N₂. Tăng điện áp n lần thì hao phí trên đường dây giảm n² lần."},
+  19: {ten: "Điện từ trường. Sóng điện từ", nho: "Sóng điện từ là sóng ngang, truyền được trong chân không với tốc độ 3.10⁸ m/s, λ = c/f."},
+  21: {ten: "Cấu trúc hạt nhân", nho: "Hạt nhân có Z proton và A − Z neutron. Đồng vị có cùng Z, khác A."},
+  22: {ten: "Phản ứng hạt nhân. Năng lượng liên kết", nho: "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền. 1u ứng với 931,5 MeV."},
+  23: {ten: "Hiện tượng phóng xạ", nho: "Sau mỗi chu kì bán rã, số hạt nhân còn lại giảm một nửa."},
+  24: {ten: "Công nghiệp hạt nhân", nho: "An toàn phóng xạ: giảm thời gian, tăng khoảng cách, dùng vật che chắn."}
 };
+const CHUONG = {1: "Vật lí nhiệt", 2: "Khí lí tưởng", 3: "Từ trường", 4: "Vật lí hạt nhân"};
+const chuongCua = b => b < 8 ? 1 : b < 14 ? 2 : b < 21 ? 3 : 4;
 const MUC = {1: "Nhận biết", 2: "Thông hiểu", 3: "Vận dụng"};
 
 const so = (x, d) => {                      // viết số kiểu Việt Nam: dấu phẩy thập phân, dấu trừ dài
@@ -23,19 +41,22 @@ const mu = (a, n) => `${a}.10<sup>${n}</sup>`;
 const LAM = mu("3,34", 5) + " J/kg", LH = mu("2,26", 6) + " J/kg", CN = "4200 J/(kg.K)";
 
 /* Đồ thị SVG: cỡ chữ 14 trên khung rộng 340 nên đọc được trên điện thoại */
-function doThi({duong, xm, y0, y1, xl, yl, xt, yt, giong = []}) {
+function doThi({duong, xm, y0, y1, xl, yl, xt, yt, giong = [], net = [], diem = [], khong}) {
   const L = 48, R = 318, T = 30, B = 188, X = v => L + v / xm * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
   const f = n => n.toFixed(1);
   return `<svg class="dothi" viewBox="0 0 340 236" role="img" aria-label="Đồ thị ${yl} theo ${xl}">
   ${xt.map(v => `<path class="luoi" d="M${f(X(v))} ${T}V${B}"/><text x="${f(X(v))}" y="${B + 18}" text-anchor="middle">${so(v)}</text>`).join("")}
   ${yt.map(v => `<path class="luoi" d="M${L} ${f(Y(v))}H${R}"/><text x="${L - 7}" y="${f(Y(v) + 5)}" text-anchor="end">${so(v)}</text>`).join("")}
   ${giong.map(([x, y]) => `<path class="giong" d="M${f(X(x))} ${B}V${f(Y(y))}H${L}"/>`).join("")}
+  ${khong ? `<path class="truc" d="M${L} ${f(Y(0))}H${R}"/>` : ""}${net.map(d => `<path class="keo" d="M${d.map(([x, y]) => f(X(x)) + " " + f(Y(y))).join("L")}"/>`).join("")}
   <path class="truc" d="M${L} ${T - 14}V${B}H${R + 14}M${L - 4} ${T - 8}l4 -8l4 8M${R + 8} ${B - 4}l8 4l-8 4"/>
   ${duong.map((d, i) => `<path class="net n${i}" d="M${d.p.map(([x, y]) => f(X(x)) + " " + f(Y(y))).join("L")}"/>` +
     (d.cham ? d.p.map(([x, y]) => `<circle class="cham" cx="${f(X(x))}" cy="${f(Y(y))}" r="3.5"/>`).join("") : "") +
     (d.ten ? `<text class="ten" x="${f(X(d.o[0]))}" y="${f(Y(d.o[1]))}">${d.ten}</text>` : "")).join("")}
+  ${diem.map(([x, y]) => `<circle class="cham" cx="${f(X(x))}" cy="${f(Y(y))}" r="3.5"/>`).join("")}
   <text x="${L + 8}" y="16">${yl}</text><text x="${R + 16}" y="${B + 40}" text-anchor="end">${xl}</text></svg>`;
 }
+const cong = (g, a, b, n = 48) => Array.from({length: n + 1}, (_, i) => { const x = a + (b - a) * i / n; return [x, g(x)]; });   // điểm của đường cong y = g(x)
 const bang = (dau, hang) => `<table class="bang"><thead><tr>${dau.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${hang.map(h => `<tr>${h.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 const CAU_HOI = [
@@ -390,4 +411,4 @@ function docSo(s) {
   return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(s) ? parseFloat(s.replace(",", ".")) : null;
 }
 const dungSo = (v, dap, d) => { const tron = Math.round(dap * 10 ** d + 1e-7) / 10 ** d; return Math.abs(v - tron) < 1e-6 || Math.abs(v - dap) <= 0.5 / 10 ** d + 1e-9; };
-if (typeof module !== "undefined") module.exports = {BAI, MUC, CAU_HOI, xucXac, docSo, dungSo, so};
+if (typeof module !== "undefined") module.exports = {BAI, MUC, CHUONG, chuongCua, CAU_HOI, xucXac, docSo, dungSo, so, mu, bang, doThi, cong, CN, LAM, LH};

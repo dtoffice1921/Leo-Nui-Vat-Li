@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Leo núi Vật lí</title>
-<meta name="claude:search" content="Trò chơi ôn tập Vật lí 12, chương Vật lí nhiệt, chơi trên điện thoại. Người chơi trả lời câu hỏi để leo 12 chặng lên đỉnh Fansipan, sai thì tụt xuống và xem lời giải, câu sai sẽ gặp lại. Hình núi vẽ phẳng nhiều màu, có nhân vật đeo ba lô, 3 mạng và bảng kết quả theo từng bài. Educational physics quiz climbing game in Vietnamese.">
+<meta name="claude:search" content="Trò chơi ôn tập Vật lí 12 trên điện thoại: chọn một trong 7 ngọn núi. 4 núi cho 4 chương (Vật lí nhiệt, Khí lí tưởng, Từ trường, Vật lí hạt nhân), núi đôi học kì 1, núi đôi học kì 2 và núi tốt nghiệp Phan Xi Păng 28 chặng. Trả lời đúng thì leo, sai thì tụt và xem lời giải, câu sai gặp lại. Educational physics quiz climbing game in Vietnamese.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#174f7a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +50,27 @@ h1{margin:0;font:400 clamp(38px,12.5vw,64px)/1.12 Bungee,Lexend,sans-serif;color
 .nut.phu{background:#dfeaea;color:var(--muc);box-shadow:0 4px 0 #b4c8ca;margin-top:12px;font-weight:600}
 .kyluc{margin:10px 0 0;font-size:14px;color:var(--nhat);text-align:center}
 
+.lui{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:0 0 6px -4px;padding:0 14px 0 8px;border:0;border-radius:12px;background:#10303fcc;color:#fff;font-weight:600;font-size:15px}
+.lui svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#tenNui{font-size:clamp(34px,10.5vw,60px)}
+
+/* Màn chọn núi: một bức tranh phong cảnh, mỗi hàng núi đứng trên một dải đất */
+#chonnui{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;background:linear-gradient(#174f7a,#3f8fb0 220px,#8fcad3 420px)}
+#chonnui header{padding:max(16px,env(safe-area-inset-top)) 18px 0}
+#chonnui h1{font-size:clamp(30px,9.4vw,52px)}#chonnui .chu{margin:2px 0 0;color:#fff;font-weight:500;font-size:16px;text-shadow:0 1px 3px #10303fcc}
+#nuiDs{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(78px,1fr) auto)}
+.ngon{--dat:#2b6b7d;--sau:transparent;display:grid;grid-row:span 2;grid-template-rows:subgrid;border:0;padding:0;color:#fff;background:var(--sau);text-align:center;margin:-1px 0 0}#nui-hk1,#nui-nhiet,#nui-khi{margin-right:-1px}
+.hinh{position:relative;display:block}.hinh svg{position:absolute;inset:2px 4px -9px;width:calc(100% - 8px);height:calc(100% + 7px);overflow:visible;transition:transform .18s;transform-origin:50% 100%}
+.bang2{position:relative;background:var(--dat);padding:7px 6px 11px;display:block;line-height:1.3;font-size:13.500px}
+.bang2::before{content:"";position:absolute;inset:-8px 0 auto;height:9px;background:var(--dat);border-radius:50% 50% 0 0/100% 100% 0 0}
+.bang2>*{position:relative}.bang2 b{display:block;font-weight:700;font-size:17px;line-height:1.25}.bang2>span{display:block;text-wrap:balance}.bang2 i{display:inline-block;margin-top:3px;font-style:normal;font-size:12.500px;opacity:.95}
+.bang2 i.co{background:var(--lua);color:var(--muc);font-weight:600;border-radius:7px;padding:1px 8px;opacity:1}
+#nui-totnghiep{grid-column:1/-1}#nui-totnghiep b{font-size:20px}
+#nui-hk1,#nui-hk2{--dat:#1f6a63;--sau:#2b6b7d}#nui-nhiet,#nui-tu{--dat:#22583f;--sau:#1f6a63}#nui-khi,#nui-hatnhan{--dat:#173f3a;--sau:#22583f}
+#nui-khi .bang2,#nui-hatnhan .bang2{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.ngon:active svg{transform:scale(1.050)}.ngon:focus-visible{outline-offset:-4px;outline-color:var(--lua)}
+@media(hover:hover){.ngon:hover svg{transform:scale(1.040)}}
+
 /* Khi chơi */
 .choi #app{grid-template-rows:clamp(190px,34dvh,340px) minmax(0,1fr)}
 .choi.go #app{grid-template-rows:clamp(130px,23dvh,240px) minmax(0,1fr)}
@@ -57,12 +78,13 @@ h1{margin:0;font:400 clamp(38px,12.5vw,64px)/1.12 Bungee,Lexend,sans-serif;color
 #hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
 #hud>*{pointer-events:auto}
 .bien{background:#10303fdb;color:#fff;border-radius:12px;padding:7px 12px 8px;line-height:1.3;font-size:13px}
-.bien{white-space:nowrap}.bien b{display:block;font:400 21px/1.15 Bungee,Lexend,sans-serif}.bien small{font:600 16px Lexend,sans-serif}
+.bien{white-space:nowrap;flex:none}.bien b{display:block;font:400 21px/1.15 Bungee,Lexend,sans-serif}.bien small{font:600 16px Lexend,sans-serif}
 .phai{display:flex;gap:6px;align-items:center}
 .tim{display:flex;gap:3px;background:#10303fdb;border-radius:12px;padding:0 9px;height:44px;align-items:center}
 .tim svg{width:22px;height:22px;fill:#ff6d8f;transition:fill .3s,transform .3s}.tim svg.het{fill:#5e7782;transform:scale(.8)}
 .tron{width:44px;height:44px;border:0;border-radius:12px;background:#10303fdb;display:grid;place-items:center;padding:0}
 .tron svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:410px){.phai.nhieu{display:grid;grid-template-columns:auto auto;justify-content:end}.nhieu .tim{grid-column:1/-1;order:3;height:30px;justify-self:end}.nhieu .tim svg{width:18px;height:18px}}
 #bang{background:var(--may);display:flex;flex-direction:column;border-radius:18px 18px 0 0;margin-top:-14px;position:relative;box-shadow:0 -3px 16px #10303f40;overflow:hidden}
 #cuon{flex:1;overflow-y:auto;padding:16px 16px 14px;overscroll-behavior:contain}
 #chan{padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--vien);background:var(--may)}
@@ -72,6 +94,7 @@ h1{margin:0;font:400 clamp(38px,12.5vw,64px)/1.12 Bungee,Lexend,sans-serif;color
 .de{margin:0 0 12px;font-size:17px;line-height:1.5;text-wrap:pretty}
 .lam{color:var(--nhat);font-size:14px;margin:0 0 10px}
 sup,sub{font-size:.72em;line-height:0}
+.hn{display:inline-grid;justify-items:end;vertical-align:middle;font-size:.68em;line-height:1.08;margin:-2px 1px -2px 2px;position:relative;top:-.08em}.hn sup,.hn sub{font-size:1em;line-height:inherit;vertical-align:baseline;position:static}
 .pa{display:grid;gap:9px}
 .pa button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--vien);border-radius:13px;padding:10px 12px;min-height:52px;line-height:1.4}
 .pa button>span:first-child{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e3eded;font-weight:700;font-size:15px}
@@ -99,7 +122,7 @@ sup,sub{font-size:.72em;line-height:0}
 .dothi{display:block;width:100%;max-width:440px;margin:0 auto 12px;font:14px Lexend,sans-serif}
 .dothi text{fill:var(--muc)}.dothi .ten{font-weight:700;font-size:17px}
 .dothi .luoi{stroke:#d3dfe0;fill:none}.dothi .giong{stroke:#7b949d;stroke-dasharray:4 4;fill:none}.dothi .truc{stroke:var(--muc);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
-.dothi .net{fill:none;stroke:var(--hoa);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}.dothi .n1{stroke:#1f6488}.dothi .cham{fill:var(--hoa)}
+.dothi .net{fill:none;stroke:var(--hoa);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}.dothi .n1{stroke:#1f6488}.dothi .cham{fill:var(--hoa)}.dothi .keo{fill:none;stroke:#7b949d;stroke-width:2;stroke-dasharray:3 5}.dothi .kh{fill:none;stroke:#6b8791;stroke-width:1.600}.dothi .kh+.cham{fill:#4a6470}
 .bang{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
 .bang th,.bang td{padding:8px 6px;border:1px solid var(--vien);text-align:center}.bang thead th{background:#dcebec;font-weight:600;font-size:14px;line-height:1.3}.bang tbody th{text-align:left;font-weight:500;padding-left:10px}
 
@@ -121,6 +144,9 @@ details{border-top:1px solid var(--vien);padding:4px 0}summary{padding:10px 0;fo
   #bang{border-radius:0;margin:0;box-shadow:-3px 0 16px #10303f40}
   #cuon{padding:26px 28px}#chan{padding:14px 28px 22px}
   #dau{padding:40px 48px}h1{font-size:72px;max-width:480px}
+  #chonnui h1{max-width:none}#chonnui header{padding:24px 40px 0}.bang2{font-size:15px}.bang2 b{font-size:20px}
+  #nuiDs{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(100px,1fr) auto)}#nui-hk1,#nui-hk2{grid-column:span 2}#nui-tu,#nui-hatnhan{order:1}#nui-khi{order:0}#nui-nhiet{order:-1}#nui-hk1,#nui-hk2{order:-2}#nui-totnghiep{order:-3}
+  #nui-nhiet,#nui-tu,#nui-khi,#nui-hatnhan{--dat:#173f3a;--sau:#1f6a63;padding:0}#nui-totnghiep b{font-size:24px}#nui-tu{margin-right:-1px}#nui-nhiet .bang2,#nui-tu .bang2{padding-bottom:14px}
 }
 @media(max-height:620px) and (max-width:859px){.choi #app,.choi.go #app,.choi.xong #app{grid-template-rows:130px minmax(0,1fr)}.bien b{font-size:17px}.phim button{min-height:44px}}
 
@@ -129,13 +155,17 @@ details{border-top:1px solid var(--vien);padding:4px 0}summary{padding:10px 0;fo
 <body>
 <main id="app">
   <section id="canh">
-    <svg id="nui" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Núi Fansipan với đường mòn 12 chặng và người leo núi"></svg>
-    <div id="dau">
-      <div><h1>Leo núi Vật lí</h1><p class="chu">Ôn chương Vật lí nhiệt, lớp 12</p></div>
+    <svg id="nui" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ngọn núi đang leo"></svg>
+    <div id="chonnui">
+      <header><h1>Leo núi Vật lí</h1><p class="chu">Vật lí 12. Em chọn núi nào?</p></header>
+      <div id="nuiDs"></div>
+    </div>
+    <div id="dau" hidden>
+      <div><button type="button" class="lui" id="vechon"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg>Chọn núi khác</button><h1 id="tenNui"></h1><p class="chu" id="monNui"></p></div>
       <div class="the">
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="M3 20L10 7l4 7 2-3 5 9z" fill="#1d5c4e"/></svg>Trả lời đúng thì leo một chặng. Có 12 chặng, càng lên càng khó.</li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#c92a54"/></svg>Trả lời sai thì tụt xuống và mất 1 trong 3 mạng.</li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 20L10 7l4 7 2-3 5 9z" fill="#1d5c4e"/></svg><span id="luat1"></span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z" fill="#c92a54"/></svg><span id="luat2"></span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.300M5 4v4.500h4.500" fill="none" stroke="#1f6488" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Câu sai sẽ gặp lại. Làm đúng thì hồi 1 mạng.</li>
           <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500" fill="#e9b13b"/><path d="M8 7h8M8 12h2M14 12h2M8 16.500h2M14 16.500h2" stroke="#10303f" stroke-width="2" stroke-linecap="round"/></svg>Không tính giờ. Em chuẩn bị giấy nháp và máy tính.</li>
         </ul>
@@ -145,15 +175,16 @@ details{border-top:1px solid var(--vien);padding:4px 0}summary{padding:10px 0;fo
       </div>
     </div>
     <div id="hud" hidden>
-      <div class="bien"><span id="chang"></span><b id="cao"></b><span id="soi"></span></div>
-      <div class="phai"><div class="tim" id="tim" role="img"></div><button type="button" class="tron" id="tieng"></button><button type="button" class="tron" id="ve" aria-label="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button></div>
+      <div class="bien"><span id="ten"></span><b id="cao"></b><span id="soi"></span></div>
+      <div class="phai"><div class="tim" id="tim" role="img"></div><button type="button" class="tron" id="tieng"></button><button type="button" class="tron" id="ve" aria-label="Về màn hình chọn núi"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500"/></svg></button></div>
     </div>
   </section>
   <section id="bang" hidden><div id="cuon"></div><div id="chan"><div id="go"></div><button type="button" class="nut" id="nut">Trả lời</button></div></section>
 </main>
 <div id="hoi" hidden role="dialog" aria-modal="true" aria-labelledby="hoiChu"><div class="the"><p id="hoiChu">Em đang có một lượt leo dở. Leo lượt mới thì lượt đó sẽ mất.</p><button type="button" class="nut" id="boKhong">Giữ lượt cũ</button><button type="button" class="nut phu" id="boOk">Leo lượt mới</button></div></div>
 <script>
-/* Bộ câu hỏi "Leo núi Vật lí" - Vật lí 12, Chương I. Vật lí nhiệt (Bài 1 đến Bài 6, theo SGK Kết nối tri thức).
+/* Bộ câu hỏi "Leo núi Vật lí" - Vật lí 12, theo SGK Kết nối tri thức. Tệp này: phần dùng chung và Chương I. Vật lí nhiệt (Bài 1 đến Bài 6).
+   Các chương sau: cau-hoi-khi.js (Bài 8 đến 12), cau-hoi-tu.js (Bài 14 đến 19), cau-hoi-hat-nhan.js (Bài 21 đến 24).
    Mỗi câu có hàm tao(r) trả về một bản của câu hỏi; r là bộ sinh số ngẫu nhiên nên câu có số liệu sẽ đổi số mỗi lần gặp.
    dang: "chon"  = nhiều lựa chọn: chon[0] LUÔN là phương án đúng (trò chơi tự xáo thứ tự);
                    mỗi phương án là [nội dung, vì sao sai].
@@ -166,8 +197,25 @@ const BAI = {
   3: {ten: "Nhiệt độ. Thang nhiệt độ", nho: "T (K) = t (°C) + 273, nhưng độ biến thiên thì ΔT = Δt."},
   4: {ten: "Nhiệt dung riêng", nho: "Q = mcΔt. Cùng m, cùng Q thì c càng lớn, nhiệt độ tăng càng ít."},
   5: {ten: "Nhiệt nóng chảy riêng", nho: "Q = λm, chỉ dùng khi vật đang ở nhiệt độ nóng chảy."},
-  6: {ten: "Nhiệt hoá hơi riêng", nho: "Q = Lm, chỉ dùng cho phần nước đã hoá hơi ở nhiệt độ sôi."}
+  6: {ten: "Nhiệt hoá hơi riêng", nho: "Q = Lm, chỉ dùng cho phần nước đã hoá hơi ở nhiệt độ sôi."},
+  8: {ten: "Mô hình động học phân tử chất khí", nho: "Phân tử khí ở rất xa nhau, chuyển động hỗn loạn và chỉ tương tác khi va chạm."},
+  9: {ten: "Định luật Boyle", nho: "Nhiệt độ không đổi thì pV không đổi: V giảm bao nhiêu lần, p tăng bấy nhiêu lần."},
+  10: {ten: "Định luật Charles", nho: "Áp suất không đổi thì V/T không đổi. Luôn đổi nhiệt độ sang kelvin trước."},
+  11: {ten: "Phương trình trạng thái", nho: "pV/T không đổi với một lượng khí xác định. Khi lượng khí thay đổi, dùng pV = nRT."},
+  12: {ten: "Áp suất và động năng phân tử khí", nho: "Động năng tịnh tiến trung bình W = 1,5kT, chỉ phụ thuộc nhiệt độ."},
+  14: {ten: "Từ trường", nho: "Ngoài nam châm, đường sức đi ra từ cực Bắc, vào cực Nam. Đường sức dày thì từ trường mạnh."},
+  15: {ten: "Lực từ. Cảm ứng từ", nho: "F = BIL.sinθ, θ là góc giữa dây và đường sức từ. Chiều lực theo quy tắc bàn tay trái."},
+  16: {ten: "Từ thông. Cảm ứng điện từ", nho: "Φ = BS.cosα, α là góc giữa đường sức và pháp tuyến. Chỉ khi Φ biến thiên mới có suất điện động."},
+  17: {ten: "Máy phát điện xoay chiều", nho: "Giá trị hiệu dụng bằng giá trị cực đại chia √2. Tần số f = 1/T."},
+  18: {ten: "Ứng dụng cảm ứng điện từ", nho: "Máy biến áp: U₁/U₂ = N₁/N₂. Tăng điện áp n lần thì hao phí trên đường dây giảm n² lần."},
+  19: {ten: "Điện từ trường. Sóng điện từ", nho: "Sóng điện từ là sóng ngang, truyền được trong chân không với tốc độ 3.10⁸ m/s, λ = c/f."},
+  21: {ten: "Cấu trúc hạt nhân", nho: "Hạt nhân có Z proton và A − Z neutron. Đồng vị có cùng Z, khác A."},
+  22: {ten: "Phản ứng hạt nhân. Năng lượng liên kết", nho: "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền. 1u ứng với 931,5 MeV."},
+  23: {ten: "Hiện tượng phóng xạ", nho: "Sau mỗi chu kì bán rã, số hạt nhân còn lại giảm một nửa."},
+  24: {ten: "Công nghiệp hạt nhân", nho: "An toàn phóng xạ: giảm thời gian, tăng khoảng cách, dùng vật che chắn."}
 };
+const CHUONG = {1: "Vật lí nhiệt", 2: "Khí lí tưởng", 3: "Từ trường", 4: "Vật lí hạt nhân"};
+const chuongCua = b => b < 8 ? 1 : b < 14 ? 2 : b < 21 ? 3 : 4;
 const MUC = {1: "Nhận biết", 2: "Thông hiểu", 3: "Vận dụng"};
 
 const so = (x, d) => {                      // viết số kiểu Việt Nam: dấu phẩy thập phân, dấu trừ dài
@@ -178,19 +226,22 @@ const mu = (a, n) => `${a}.10<sup>${n}</sup>`;
 const LAM = mu("3,34", 5) + " J/kg", LH = mu("2,26", 6) + " J/kg", CN = "4200 J/(kg.K)";
 
 /* Đồ thị SVG: cỡ chữ 14 trên khung rộng 340 nên đọc được trên điện thoại */
-function doThi({duong, xm, y0, y1, xl, yl, xt, yt, giong = []}) {
+function doThi({duong, xm, y0, y1, xl, yl, xt, yt, giong = [], net = [], diem = [], khong}) {
   const L = 48, R = 318, T = 30, B = 188, X = v => L + v / xm * (R - L), Y = v => B - (v - y0) / (y1 - y0) * (B - T);
   const f = n => n.toFixed(1);
   return `<svg class="dothi" viewBox="0 0 340 236" role="img" aria-label="Đồ thị ${yl} theo ${xl}">
   ${xt.map(v => `<path class="luoi" d="M${f(X(v))} ${T}V${B}"/><text x="${f(X(v))}" y="${B + 18}" text-anchor="middle">${so(v)}</text>`).join("")}
   ${yt.map(v => `<path class="luoi" d="M${L} ${f(Y(v))}H${R}"/><text x="${L - 7}" y="${f(Y(v) + 5)}" text-anchor="end">${so(v)}</text>`).join("")}
   ${giong.map(([x, y]) => `<path class="giong" d="M${f(X(x))} ${B}V${f(Y(y))}H${L}"/>`).join("")}
+  ${khong ? `<path class="truc" d="M${L} ${f(Y(0))}H${R}"/>` : ""}${net.map(d => `<path class="keo" d="M${d.map(([x, y]) => f(X(x)) + " " + f(Y(y))).join("L")}"/>`).join("")}
   <path class="truc" d="M${L} ${T - 14}V${B}H${R + 14}M${L - 4} ${T - 8}l4 -8l4 8M${R + 8} ${B - 4}l8 4l-8 4"/>
   ${duong.map((d, i) => `<path class="net n${i}" d="M${d.p.map(([x, y]) => f(X(x)) + " " + f(Y(y))).join("L")}"/>` +
     (d.cham ? d.p.map(([x, y]) => `<circle class="cham" cx="${f(X(x))}" cy="${f(Y(y))}" r="3.5"/>`).join("") : "") +
     (d.ten ? `<text class="ten" x="${f(X(d.o[0]))}" y="${f(Y(d.o[1]))}">${d.ten}</text>` : "")).join("")}
+  ${diem.map(([x, y]) => `<circle class="cham" cx="${f(X(x))}" cy="${f(Y(y))}" r="3.5"/>`).join("")}
   <text x="${L + 8}" y="16">${yl}</text><text x="${R + 16}" y="${B + 40}" text-anchor="end">${xl}</text></svg>`;
 }
+const cong = (g, a, b, n = 48) => Array.from({length: n + 1}, (_, i) => { const x = a + (b - a) * i / n; return [x, g(x)]; });   // điểm của đường cong y = g(x)
 const bang = (dau, hang) => `<table class="bang"><thead><tr>${dau.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${hang.map(h => `<tr>${h.map((c, i) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 const CAU_HOI = [
@@ -545,61 +596,962 @@ function docSo(s) {
   return /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/.test(s) ? parseFloat(s.replace(",", ".")) : null;
 }
 const dungSo = (v, dap, d) => { const tron = Math.round(dap * 10 ** d + 1e-7) / 10 ** d; return Math.abs(v - tron) < 1e-6 || Math.abs(v - dap) <= 0.5 / 10 ** d + 1e-9; };
-if (typeof module !== "undefined") module.exports = {BAI, MUC, CAU_HOI, xucXac, docSo, dungSo, so};
+if (typeof module !== "undefined") module.exports = {BAI, MUC, CHUONG, chuongCua, CAU_HOI, xucXac, docSo, dungSo, so, mu, bang, doThi, cong, CN, LAM, LH};
+
+/* Bộ câu hỏi Chương II. Khí lí tưởng (Bài 8 đến Bài 12). Cách viết câu: xem đầu tệp cau-hoi.js.
+   Dùng chung các hàm so, mu, bang, doThi, cong của cau-hoi.js. */
+const RK = "R = 8,31 J/(mol.K)", KB = "k = " + mu("1,38", "−23") + " J/K", NA = mu("6,02", 23);
+CAU_HOI.push(
+/* ───────── NHẬN BIẾT ───────── */
+{id: "kn01", bai: 8, muc: 1, dang: "chon", tao: () => ({
+  de: "Quan sát khói trong không khí bằng kính hiển vi, ta thấy các hạt khói chuyển động hỗn loạn không ngừng. Nguyên nhân là",
+  chon: [["các phân tử không khí chuyển động hỗn loạn va chạm vào hạt khói từ mọi phía."], ["các hạt khói tự có năng lượng để chuyển động.", "Hạt khói bị các phân tử không khí đẩy, không tự chuyển động."], ["trọng lực kéo các hạt khói về mọi phía.", "Trọng lực chỉ hướng xuống dưới."], ["các hạt khói hút và đẩy lẫn nhau.", "Các hạt khói ở rất xa nhau, tương tác giữa chúng không gây ra chuyển động này."]],
+  giai: "Đây là chuyển động Brown. Hạt khói bị các phân tử không khí va chạm không cân bằng từ mọi phía nên chuyển động hỗn loạn."})},
+{id: "kn02", bai: 8, muc: 1, dang: "chon", tao: () => ({
+  de: "Theo mô hình khí lí tưởng, các phân tử khí tương tác với nhau",
+  chon: [["chỉ khi va chạm."], ["bằng lực hút ở mọi khoảng cách.", "Mô hình khí lí tưởng bỏ qua lực hút giữa các phân tử khi chúng chưa va chạm."], ["bằng lực đẩy ở mọi khoảng cách.", "Mô hình khí lí tưởng bỏ qua lực đẩy giữa các phân tử khi chúng chưa va chạm."], ["mạnh hơn trong chất lỏng.", "Phân tử khí ở rất xa nhau nên lực tương tác rất yếu."]],
+  giai: "Trong mô hình khí lí tưởng, các phân tử được coi là chất điểm và chỉ tương tác khi va chạm. Các va chạm là va chạm đàn hồi."})},
+{id: "kn03", bai: 8, muc: 1, dang: "chon", tao: () => ({
+  de: "Chất khí gây áp suất lên thành bình chứa vì các phân tử khí",
+  chon: [["chuyển động hỗn loạn và va chạm vào thành bình."], ["hút thành bình.", "Áp suất đẩy thành bình ra ngoài, không phải do lực hút."], ["có trọng lượng đè lên đáy bình.", "Áp suất khí tác dụng lên mọi thành bình, kể cả nắp bình. Trọng lượng của khí rất nhỏ."], ["dao động quanh vị trí cân bằng cố định.", "Đó là phân tử chất rắn."]],
+  giai: "Mỗi va chạm tác dụng lên thành bình một lực. Rất nhiều va chạm liên tục tạo ra áp suất của khí."})},
+{id: "kn04", bai: 9, muc: 1, dang: "chon", tao: () => ({
+  de: "Định luật Boyle áp dụng cho một lượng khí xác định khi đại lượng nào được giữ không đổi?",
+  chon: [["Nhiệt độ."], ["Áp suất.", "Áp suất không đổi là điều kiện của định luật Charles."], ["Thể tích.", "Trong định luật Boyle, thể tích thay đổi."], ["Khối lượng riêng.", "Khi nén khí, khối lượng riêng tăng."]],
+  giai: "Định luật Boyle: khi nhiệt độ của một lượng khí xác định không đổi thì áp suất tỉ lệ nghịch với thể tích, pV = hằng số."})},
+{id: "kn05", bai: 9, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong hệ toạ độ p – V, đường đẳng nhiệt của khí lí tưởng là",
+  chon: [["một nhánh của đường hypebol."], ["đường thẳng song song với trục V.", "Đó là đường đẳng áp, vì p không đổi."], ["đường thẳng song song với trục p.", "Đó là đường đẳng tích, vì V không đổi."], ["đường thẳng kéo dài đi qua gốc toạ độ.", "Khi đó p tỉ lệ thuận với V. Quá trình đẳng nhiệt thì p tỉ lệ nghịch với V."]],
+  giai: "pV = hằng số, suy ra p = hằng số/V. Đồ thị của hàm này là một nhánh hypebol."})},
+{id: "kn06", bai: 9, muc: 1, dang: "chon", tao: r => {
+  const k = r.p([2, 3, 4, 5]);
+  return {p: {k}, de: `Nén một lượng khí xác định ở nhiệt độ không đổi sao cho thể tích giảm ${k} lần. Áp suất của khí`,
+    chon: [[`tăng ${k} lần.`], [`giảm ${k} lần.`, "p tỉ lệ nghịch với V: V giảm thì p tăng."], ["không đổi.", "Nhiệt độ không đổi chứ không phải áp suất không đổi."], [`tăng ${k * k} lần.`, "p tỉ lệ nghịch với V, không phải với V bình phương."]],
+    giai: `pV = hằng số nên V giảm ${k} lần thì p tăng ${k} lần.`}; }},
+{id: "kn07", bai: 10, muc: 1, dang: "chon", tao: () => ({
+  de: "Khi áp suất của một lượng khí xác định được giữ không đổi, thể tích của khí",
+  chon: [["tỉ lệ thuận với nhiệt độ tuyệt đối."], ["tỉ lệ thuận với nhiệt độ Celsius.", "V tỉ lệ thuận với T (K). Ở 0 °C khí vẫn có thể tích khác không."], ["tỉ lệ nghịch với nhiệt độ tuyệt đối.", "Khí nóng lên thì nở ra, không co lại."], ["không phụ thuộc vào nhiệt độ.", "Khí nở ra rõ rệt khi nóng lên."]],
+  giai: "Đây là định luật Charles: V/T = hằng số khi p không đổi."})},
+{id: "kn08", bai: 10, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong hệ toạ độ V – T (T là nhiệt độ tuyệt đối), đường đẳng áp là",
+  chon: [["đường thẳng có đường kéo dài đi qua gốc toạ độ."], ["một nhánh của đường hypebol.", "Hypebol là đường đẳng nhiệt trong hệ p – V."], ["đường thẳng song song với trục T.", "Khi đó V không đổi, là đường đẳng tích."], ["đường thẳng cắt trục T tại 273 K.", "V tỉ lệ thuận với T nên đường kéo dài đi qua điểm T = 0, V = 0."]],
+  giai: "V/T = hằng số nên V tỉ lệ thuận với T, đồ thị là đường thẳng kéo dài qua gốc toạ độ."})},
+{id: "kn09", bai: 11, muc: 1, dang: "chon", tao: () => ({
+  de: "Với một lượng khí lí tưởng xác định, hệ thức nào sau đây đúng cho mọi quá trình biến đổi trạng thái?",
+  chon: [["pV/T = hằng số."], ["pT/V = hằng số.", "p và V nằm cùng ở tử số, T ở mẫu số."], ["VT/p = hằng số.", "p và V nằm cùng ở tử số, T ở mẫu số."], ["pV = hằng số.", "Hệ thức này chỉ đúng khi nhiệt độ không đổi."]],
+  giai: "Phương trình trạng thái của khí lí tưởng: pV/T = hằng số với một lượng khí xác định."})},
+{id: "kn10", bai: 11, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong phương trình Clapeyron pV = nRT, đại lượng n là",
+  chon: [["số mol khí."], ["số phân tử khí.", "Số phân tử là N = n.N<sub>A</sub>."], ["mật độ phân tử khí.", "Mật độ phân tử là số phân tử trong một đơn vị thể tích."], ["khối lượng mol của khí.", "Khối lượng mol kí hiệu là M, và n = m/M."]],
+  giai: "n là số mol khí, R là hằng số khí lí tưởng, T là nhiệt độ tuyệt đối."})},
+{id: "kn11", bai: 11, muc: 1, dang: "chon", tao: () => ({
+  de: "Trạng thái của một lượng khí xác định được mô tả bằng ba thông số nào?",
+  chon: [["Áp suất, thể tích, nhiệt độ tuyệt đối."], ["Áp suất, thể tích, khối lượng.", "Với một lượng khí xác định, khối lượng không đổi nên không phải thông số trạng thái."], ["Áp suất, nhiệt độ tuyệt đối, khối lượng mol.", "Khối lượng mol là đặc trưng của loại khí."], ["Thể tích, nhiệt độ tuyệt đối, tốc độ phân tử.", "Tốc độ các phân tử khác nhau và luôn thay đổi, không dùng làm thông số trạng thái."]],
+  giai: "Ba thông số trạng thái của một lượng khí là áp suất p, thể tích V và nhiệt độ tuyệt đối T."})},
+{id: "kn12", bai: 12, muc: 1, dang: "chon", tao: () => ({
+  de: "Động năng tịnh tiến trung bình của phân tử khí lí tưởng",
+  chon: [["tỉ lệ thuận với nhiệt độ tuyệt đối của khí."], ["tỉ lệ thuận với nhiệt độ Celsius của khí.", "Phải dùng nhiệt độ tuyệt đối T (K)."], ["tỉ lệ nghịch với nhiệt độ tuyệt đối của khí.", "Khí càng nóng, phân tử chuyển động càng nhanh."], ["chỉ phụ thuộc vào áp suất của khí.", "W = 1,5kT, chỉ phụ thuộc nhiệt độ."]],
+  giai: "Động năng tịnh tiến trung bình của phân tử là 3/2 lần kT, với k là hằng số Boltzmann."})},
+{id: "kn13", bai: 12, muc: 1, dang: "chon", tao: () => ({
+  de: "Áp suất khí lí tưởng lên thành bình <b>không</b> phụ thuộc trực tiếp vào",
+  chon: [["hình dạng của bình."], ["mật độ phân tử khí.", "Mật độ càng lớn, số va chạm vào thành bình càng nhiều nên áp suất càng lớn."], ["khối lượng của mỗi phân tử.", "Khối lượng phân tử có trong biểu thức của áp suất."], ["trung bình của bình phương tốc độ phân tử.", "Đại lượng này có trong biểu thức của áp suất."]],
+  giai: "Áp suất bằng 1/3 tích của mật độ phân tử, khối lượng một phân tử và trung bình của bình phương tốc độ phân tử. Hình dạng bình không có trong biểu thức."})},
+{id: "kn14", bai: 12, muc: 1, dang: "chon", tao: () => ({
+  de: "Gọi R là hằng số khí lí tưởng, N<sub>A</sub> là số Avogadro. Hằng số Boltzmann được tính bằng",
+  chon: [["k = R/N<sub>A</sub>."], ["k = R.N<sub>A</sub>.", "k rất nhỏ (cỡ 10<sup>−23</sup> J/K), còn tích R.N<sub>A</sub> rất lớn."], ["k = N<sub>A</sub>/R.", "Tỉ số này rất lớn, còn k cỡ 10<sup>−23</sup> J/K."], ["k = R + N<sub>A</sub>.", "Hai đại lượng khác đơn vị nên không cộng được."]],
+  giai: `k = R/N<sub>A</sub> = 8,31 : (${NA}) ≈ ${mu("1,38", "−23")} J/K.`})},
+
+/* ───────── THÔNG HIỂU ───────── */
+{id: "kh01", bai: 8, muc: 2, dang: "chon", tao: () => ({
+  de: "Bịt kín đầu một xilanh rồi đẩy pit-tông: nếu trong xilanh là không khí thì nén được dễ dàng, nếu là nước thì gần như không nén được. Lí do là",
+  chon: [["khoảng cách giữa các phân tử khí lớn hơn nhiều so với giữa các phân tử nước."], ["phân tử khí mềm hơn phân tử nước.", "Khi nén khí, các phân tử lại gần nhau hơn, bản thân phân tử không bị ép nhỏ."], ["phân tử khí không chuyển động, còn phân tử nước có chuyển động.", "Phân tử của mọi chất đều chuyển động không ngừng."], ["khối lượng phân tử khí nhỏ hơn khối lượng phân tử nước.", "Phân tử nitrogen và oxygen nặng hơn phân tử nước."]],
+  giai: "Ở thể khí, các phân tử ở rất xa nhau nên dễ dồn chúng lại gần. Ở thể lỏng, các phân tử đã ở sát nhau."})},
+{id: "kh02", bai: 8, muc: 2, dang: "chon", tao: r => {
+  const [ten, M] = r.p([["oxygen (O<sub>2</sub>)", 32], ["nitrogen (N<sub>2</sub>)", 28], ["helium (He)", 4], ["carbon dioxide (CO<sub>2</sub>)", 44]]), n = r.p([0.25, 0.5, 1.5, 2.5]), m = n * M;
+  return {p: {M, n}, de: `Bình chứa ${so(m)} g khí ${ten}, có khối lượng mol ${M} g/mol. Số mol khí trong bình là`,
+    chon: [[so(n) + " mol."], [so(n / 2) + " mol.", "Em chia thêm cho 2. Số mol phân tử chỉ cần lấy m chia M."], [so(2 * n) + " mol.", "Khối lượng mol đề cho đã tính cho cả phân tử, không chia hay nhân thêm 2."], [so(m) + " mol.", "Con số này là khối lượng khí tính bằng gam."]],
+    giai: `n = m/M = ${so(m)} : ${M} = ${so(n)} mol.`}; }},
+{id: "kh03", bai: 9, muc: 2, dang: "chon", tao: r => {
+  const k = r.b(), a = k ? 1 : 2, b = k ? 2 : 1;
+  return {de: "Hai đường đẳng nhiệt của cùng một lượng khí, ứng với nhiệt độ T<sub>1</sub> và T<sub>2</sub>, được vẽ trên cùng hệ toạ độ. So sánh hai nhiệt độ này.",
+    hinh: doThi({duong: [{p: cong(v => 600 / v, 6.4, 20), ten: "T" + "₁₂"[a - 1], o: [6.8, 92]}, {p: cong(v => 300 / v, 3.2, 20), ten: "T" + "₁₂"[b - 1], o: [1.4, 80]}], xm: 20, y0: 0, y1: 110, xl: "V (lít)", yl: "p (kPa)", xt: [0, 5, 10, 15, 20], yt: [20, 40, 60, 80, 100]}),
+    chon: [[`T<sub>${a}</sub> > T<sub>${b}</sub>`], [`T<sub>${a}</sub> < T<sub>${b}</sub>`, "Kẻ đường thẳng đứng ở cùng một thể tích: đường nằm trên có áp suất lớn hơn, tức nhiệt độ cao hơn."], [`T<sub>${a}</sub> = T<sub>${b}</sub>`, "Nếu cùng nhiệt độ thì hai đường trùng nhau, vì là cùng một lượng khí."], ["Không so sánh được, vì chưa biết loại khí", "Cùng một lượng khí thì chỉ cần so sánh tích pV."]],
+    giai: `Ở cùng thể tích, đường T<sub>${a}</sub> có áp suất lớn hơn. Tích pV lớn hơn nên T<sub>${a}</sub> cao hơn. Đường đẳng nhiệt càng xa gốc toạ độ thì nhiệt độ càng cao.`}; }},
+{id: "kh04", bai: 9, muc: 2, dang: "chon", tao: () => ({
+  de: "Nén chậm khí trong xilanh để nhiệt độ không đổi. Áp suất khí tăng là do",
+  chon: [["mật độ phân tử khí tăng nên số va chạm vào thành bình trong mỗi giây tăng."], ["các phân tử khí chuyển động nhanh hơn.", "Nhiệt độ không đổi nên tốc độ trung bình của phân tử không đổi."], ["số phân tử khí trong xilanh tăng.", "Xilanh kín nên số phân tử không đổi."], ["khối lượng mỗi phân tử khí tăng.", "Khối lượng phân tử không đổi khi nén."]],
+  giai: "Cùng số phân tử nhưng thể tích nhỏ hơn nên mật độ phân tử lớn hơn, phân tử va chạm vào thành bình dày đặc hơn và áp suất tăng."})},
+{id: "kh05", bai: 10, muc: 2, dang: "chon", tao: r => {
+  const [t1, t2] = r.p([[27, 327], [27, 177], [27, 102], [127, 327], [47, 367], [127, 227]]), k = (t2 + 273) / (t1 + 273);
+  return {p: {t1, t2}, de: `Đun nóng một lượng khí ở áp suất không đổi từ ${t1} °C đến ${t2} °C. Lấy T (K) = t (°C) + 273. Thể tích của khí tăng lên`,
+    chon: [[`${so(k)} lần.`], [`${so(t2 / t1, 1)} lần.`, "Em lấy tỉ số nhiệt độ Celsius. Phải đổi sang kelvin trước."], [`${so(t2 - t1)} lần.`, "Đó là độ tăng nhiệt độ, không phải tỉ số thể tích."], [`${so(k * k, 2)} lần.`, "V tỉ lệ thuận với T, không phải với T bình phương."]],
+    giai: `T<sub>1</sub> = ${t1 + 273} K, T<sub>2</sub> = ${t2 + 273} K.<br>V<sub>2</sub>/V<sub>1</sub> = T<sub>2</sub>/T<sub>1</sub> = ${t2 + 273} : ${t1 + 273} = ${so(k)}.`}; }},
+{id: "kh06", bai: 10, muc: 2, dang: "chon", tao: () => ({
+  de: "Một quả bóng bay buộc kín được mang từ phòng lạnh ra ngoài nắng. Coi áp suất khí trong bóng không đổi. Quả bóng phồng to hơn vì",
+  chon: [["nhiệt độ tuyệt đối của khí tăng nên thể tích khí tăng."], ["số phân tử khí trong bóng tăng.", "Bóng buộc kín nên số phân tử không tăng."], ["kích thước mỗi phân tử khí tăng.", "Khoảng cách giữa các phân tử tăng, bản thân phân tử không to lên."], ["khối lượng riêng của khí trong bóng tăng.", "Cùng khối lượng mà thể tích tăng thì khối lượng riêng giảm."]],
+  giai: "Theo định luật Charles, khi p không đổi thì V tỉ lệ thuận với T. Khí nóng lên nên nở ra."})},
+{id: "kh07", bai: 11, muc: 2, dang: "chon", tao: () => ({
+  de: "Đậy kín một chai nhựa rỗng còn ấm rồi cho vào tủ lạnh, lát sau thấy chai bị móp vào. Nguyên nhân là",
+  chon: [["nhiệt độ giảm làm áp suất khí trong chai nhỏ hơn áp suất không khí bên ngoài."], ["không khí trong chai thoát ra ngoài qua thành chai.", "Chai đậy kín, lượng khí coi như không đổi."], ["áp suất không khí trong tủ lạnh lớn hơn nhiều so với trong phòng.", "Tủ lạnh không kín khí tuyệt đối nên áp suất trong tủ xấp xỉ áp suất trong phòng."], ["nhựa co lại nhiều hơn không khí khi lạnh.", "Chất khí co lại khi lạnh nhiều hơn chất rắn rất nhiều."]],
+  giai: "Lượng khí trong chai không đổi. Nhiệt độ giảm thì áp suất giảm, áp suất bên ngoài lớn hơn nên ép chai móp vào."})},
+{id: "kh08", bai: 11, muc: 2, dang: "chon", tao: r => {
+  const D = {t: "đẳng nhiệt", p: "đẳng áp", v: "đẳng tích"}, c = r.p([
+    {q: "v", xl: "T (K)", yl: "p (kPa)", d: [[200, 80], [400, 160]], n: [[0, 0], [200, 80]], xm: 500, y1: 200, xt: [0, 100, 200, 300, 400, 500], yt: [40, 80, 120, 160], g: "p tỉ lệ thuận với T (đường kéo dài qua gốc toạ độ) nên V không đổi."},
+    {q: "p", xl: "T (K)", yl: "V (lít)", d: [[200, 4], [400, 8]], n: [[0, 0], [200, 4]], xm: 500, y1: 10, xt: [0, 100, 200, 300, 400, 500], yt: [2, 4, 6, 8], g: "V tỉ lệ thuận với T (đường kéo dài qua gốc toạ độ) nên p không đổi."},
+    {q: "p", xl: "V (lít)", yl: "p (kPa)", d: [[2, 120], [6, 120]], xm: 8, y1: 200, xt: [0, 2, 4, 6, 8], yt: [40, 80, 120, 160], g: "Đồ thị nằm ngang: p giữ nguyên 120 kPa khi V thay đổi."},
+    {q: "v", xl: "V (lít)", yl: "p (kPa)", d: [[4, 40], [4, 160]], xm: 8, y1: 200, xt: [0, 2, 4, 6, 8], yt: [40, 80, 120, 160], g: "Đồ thị thẳng đứng: V giữ nguyên 4 lít khi p thay đổi."},
+    {q: "t", xl: "T (K)", yl: "p (kPa)", d: [[300, 40], [300, 160]], xm: 500, y1: 200, xt: [0, 100, 200, 300, 400, 500], yt: [40, 80, 120, 160], g: "Đồ thị thẳng đứng: T giữ nguyên 300 K khi p thay đổi."}]);
+  const sai = {t: "Quá trình đẳng nhiệt có T không đổi.", p: "Quá trình đẳng áp có p không đổi.", v: "Quá trình đẳng tích có V không đổi."};
+  return {p: {q: c.q}, de: "Một lượng khí xác định biến đổi trạng thái theo đoạn thẳng nét liền trong đồ thị. Đó là quá trình",
+    hinh: doThi({duong: [{p: c.d, cham: 1}], net: c.n ? [c.n] : [], xm: c.xm, y0: 0, y1: c.y1, xl: c.xl, yl: c.yl, xt: c.xt, yt: c.yt}),
+    chon: [[D[c.q] + "."], ...Object.keys(D).filter(x => x !== c.q).map(x => [D[x] + ".", sai[x] + " Em xem lại đại lượng ghi trên hai trục."]), ["có cả p, V, T đều thay đổi.", "Có một thông số không đổi trong quá trình này."]],
+    giai: c.g}; }},
+{id: "kh09", bai: 12, muc: 2, dang: "chon", tao: () => ({
+  de: "Hai bình chứa khí helium và khí oxygen ở cùng nhiệt độ. Phân tử oxygen nặng gấp 8 lần phân tử helium. Phát biểu nào đúng?",
+  chon: [["Động năng tịnh tiến trung bình của hai loại phân tử bằng nhau."], ["Động năng tịnh tiến trung bình của phân tử oxygen lớn gấp 8 lần.", "Động năng trung bình chỉ phụ thuộc nhiệt độ, không phụ thuộc loại khí."], ["Trung bình của bình phương tốc độ của hai loại phân tử bằng nhau.", "Cùng động năng thì phân tử nặng hơn chuyển động chậm hơn."], ["Phân tử oxygen có trung bình của bình phương tốc độ lớn hơn.", "Phân tử nặng hơn thì chuyển động chậm hơn khi cùng nhiệt độ."]],
+  giai: "W = 1,5kT chỉ phụ thuộc T nên bằng nhau. Phân tử helium nhẹ hơn nên chuyển động nhanh hơn."})},
+{id: "kh10", bai: 12, muc: 2, dang: "chon", tao: r => {
+  const [T1, k] = r.p([[200, 2], [250, 2], [300, 2], [150, 3], [200, 3], [200, 2.5], [160, 2.5]]), T2 = T1 * k;
+  return {p: {T1, T2}, de: `Nhiệt độ của một khối khí lí tưởng tăng từ ${T1} K lên ${T2} K. Động năng tịnh tiến trung bình của phân tử khí`,
+    chon: [[`tăng ${so(k)} lần.`], [`tăng ${so(k * k)} lần.`, "Động năng tỉ lệ thuận với T, không phải với T bình phương."], [`tăng ${so(1.5 * k)} lần.`, "Hệ số 3/2 có ở cả hai trạng thái nên giản ước khi lập tỉ số."], ["không đổi.", "Động năng trung bình của phân tử tăng theo nhiệt độ."]],
+    giai: `W tỉ lệ thuận với T nên W<sub>2</sub>/W<sub>1</sub> = ${T2} : ${T1} = ${so(k)}.`}; }},
+{id: "kh11", bai: 8, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét mô hình động học phân tử chất khí và chuyển động Brown.",
+  y: [["Các phân tử khí chuyển động hỗn loạn, không ngừng.", true, "Đây là một giả thuyết của mô hình động học phân tử chất khí."],
+    ["Khi nhiệt độ không khí tăng, các hạt khói lơ lửng chuyển động hỗn loạn mạnh hơn.", true, "Phân tử không khí chuyển động nhanh hơn nên va chạm vào hạt khói mạnh hơn."],
+    ["Trong mô hình khí lí tưởng, giữa hai va chạm liên tiếp phân tử chuyển động thẳng đều.", true, "Vì bỏ qua lực tương tác khi các phân tử không va chạm."],
+    ["Hạt phấn hoa trong thí nghiệm của Brown chính là một phân tử.", false, "Hạt phấn hoa lớn hơn phân tử rất nhiều. Nó chỉ bị các phân tử nước va chạm vào."],
+    ["Tổng thể tích của bản thân các phân tử khí gần bằng thể tích bình chứa.", false, "Kích thước phân tử rất nhỏ so với khoảng cách giữa chúng, nên tổng thể tích của chúng rất nhỏ so với bình."],
+    ["Các phân tử khí trong bình có tốc độ bằng nhau.", false, "Tốc độ các phân tử khác nhau và thay đổi sau mỗi va chạm, nên ta nói tới giá trị trung bình."]]})},
+{id: "kh12", bai: 9, muc: 2, dang: "ds", tao: r => {
+  const C = r.p([1200, 1800, 2400, 3000]), V = [12, 15, 20, 24], p = V.map(v => C / v);
+  return {p: {C}, de: "Học sinh khảo sát quá trình biến đổi của một lượng khí trong xilanh kín ở nhiệt độ không đổi và ghi số liệu vào bảng.",
+    hinh: bang(["Thể tích (cm<sup>3</sup>)", ...V.map(String)], [["Áp suất (kPa)", ...p.map(x => so(x))]]),
+    y: [["Số liệu phù hợp với định luật Boyle.", true, `Tích pV ở các lần đo đều bằng ${C} kPa.cm<sup>3</sup>.`],
+      [`Khi thể tích là 30 cm<sup>3</sup>, áp suất khí là ${so(C / 30)} kPa.`, true, `p = ${C} : 30 = ${so(C / 30)} kPa.`],
+      ["Cần đẩy pit-tông thật chậm để nhiệt độ của khí không đổi.", true, "Đẩy nhanh làm khí nóng lên vì chưa kịp trao đổi nhiệt với bên ngoài."],
+      ["Đồ thị biểu diễn p theo V là đường thẳng đi qua gốc toạ độ.", false, "p tỉ lệ nghịch với V nên đồ thị là một nhánh hypebol."],
+      ["Khi thể tích tăng từ 12 cm<sup>3</sup> lên 24 cm<sup>3</sup>, áp suất tăng 2 lần.", false, `Áp suất giảm 2 lần, từ ${so(p[0])} kPa xuống ${so(p[3])} kPa.`],
+      ["Trong quá trình nén, mật độ phân tử khí không đổi vì xilanh kín.", false, "Số phân tử không đổi nhưng thể tích giảm nên mật độ phân tử tăng."]]}; }},
+{id: "kh13", bai: 10, muc: 2, dang: "ds", tao: r => {
+  const a = r.p([0.15, 0.2, 0.25]), t = [7, 27, 47, 67], V = t.map(x => (x + 273) * a);
+  return {p: {a}, de: "Học sinh đo thể tích của một lượng khí trong xilanh có pit-tông dịch chuyển tự do ở các nhiệt độ khác nhau. Lấy T (K) = t (°C) + 273.",
+    hinh: bang(["Nhiệt độ (°C)", ...t.map(String)], [["Thể tích (cm<sup>3</sup>)", ...V.map(x => so(x))]]),
+    y: [["Số liệu phù hợp với định luật Charles.", true, `Tỉ số V/T ở các lần đo đều bằng ${so(a)} cm<sup>3</sup>/K.`],
+      ["Pit-tông dịch chuyển tự do nên áp suất khí trong xilanh coi như không đổi.", true, "Áp suất khí luôn cân bằng với áp suất bên ngoài."],
+      [`Ở 87 °C, thể tích khí là ${so(360 * a)} cm<sup>3</sup>.`, true, `V = ${so(a)} × (87 + 273) = ${so(360 * a)} cm<sup>3</sup>.`],
+      ["Thể tích khí tỉ lệ thuận với nhiệt độ đo bằng °C.", false, "V tỉ lệ thuận với T (K). Tỉ số V/t theo °C ở các lần đo không bằng nhau."],
+      ["Khi nhiệt độ tăng từ 27 °C lên 54 °C, thể tích khí tăng gấp đôi.", false, "Phải dùng kelvin: từ 300 K lên 327 K, thể tích chỉ tăng 1,09 lần."],
+      ["Khối lượng riêng của khí tăng khi nhiệt độ tăng.", false, "Khối lượng không đổi, thể tích tăng nên khối lượng riêng giảm."]]}; }},
+{id: "kh14", bai: 11, muc: 2, dang: "ds", tao: () => ({
+  de: "Một bình thép kín có dung tích không đổi chứa khí lí tưởng. Người ta nung nóng bình.",
+  y: [["Áp suất khí trong bình tăng.", true, "Thể tích không đổi thì p tỉ lệ thuận với T."],
+    ["Số mol khí trong bình không đổi.", true, "Bình kín nên không có khí ra hay vào."],
+    ["Trong hệ toạ độ p – T, đồ thị của quá trình là đoạn thẳng có đường kéo dài đi qua gốc toạ độ.", true, "p/T = hằng số khi thể tích không đổi."],
+    ["Khối lượng riêng của khí trong bình giảm.", false, "Khối lượng và thể tích đều không đổi nên khối lượng riêng không đổi."],
+    ["Khi nhiệt độ tăng từ 50 °C lên 100 °C, áp suất tăng gấp đôi.", false, "Phải dùng kelvin: từ 323 K lên 373 K, áp suất chỉ tăng khoảng 1,15 lần."],
+    ["Khoảng cách trung bình giữa các phân tử khí tăng.", false, "Số phân tử và thể tích không đổi nên khoảng cách trung bình không đổi."]]})},
+{id: "kh15", bai: 12, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét áp suất và động năng phân tử của khí lí tưởng.",
+  y: [["Nhiệt độ tuyệt đối tăng gấp đôi thì động năng tịnh tiến trung bình của phân tử tăng gấp đôi.", true, "Động năng tịnh tiến trung bình bằng 1,5kT, tỉ lệ thuận với T."],
+    ["Ở cùng nhiệt độ, phân tử hydrogen chuyển động nhanh hơn phân tử oxygen tính trung bình.", true, "Cùng động năng trung bình, phân tử nhẹ hơn có tốc độ lớn hơn."],
+    ["Giữ thể tích và lượng khí không đổi, tăng nhiệt độ thì mỗi va chạm vào thành bình mạnh hơn.", true, "Phân tử chuyển động nhanh hơn nên lực tác dụng khi va chạm lớn hơn."],
+    ["Nhiệt độ tuyệt đối tăng gấp đôi thì tốc độ của phân tử tăng gấp đôi.", false, "Bình phương tốc độ mới tăng gấp đôi, tốc độ tăng khoảng 1,41 lần."],
+    ["Ở cùng nhiệt độ, khí có phân tử nặng hơn thì động năng tịnh tiến trung bình lớn hơn.", false, "Động năng trung bình chỉ phụ thuộc nhiệt độ."],
+    ["Ở 0 °C, các phân tử khí đứng yên.", false, "0 °C là 273 K, phân tử vẫn chuyển động với tốc độ hàng trăm mét mỗi giây."]]})},
+
+/* ───────── VẬN DỤNG: trả lời ngắn ───────── */
+{id: "kv01", bai: 8, muc: 3, dang: "ngan", tao: r => {
+  const [ten, M, m] = r.p([["oxygen", 32, 16], ["oxygen", 32, 24], ["oxygen", 32, 40], ["nitrogen", 28, 7], ["nitrogen", 28, 21], ["nitrogen", 28, 35], ["carbon dioxide", 44, 11], ["carbon dioxide", 44, 33], ["carbon dioxide", 44, 55]]), n = m / M, dap = n * 6.02;
+  return {p: {M, m}, de: `Bình chứa ${m} g khí ${ten} có khối lượng mol ${M} g/mol. Lấy N<sub>A</sub> = ${NA} mol<sup>−1</sup>. Số phân tử khí trong bình là x.10<sup>23</sup>. Tìm x.`,
+    dap, sole: 2, dv: "", giai: `Số mol: n = ${m} : ${M} = ${so(n)} mol.<br>Số phân tử: N = n.N<sub>A</sub> = ${so(n)} × ${NA} ≈ ${so(dap, 2)}.10<sup>23</sup>.`}; }},
+{id: "kv02", bai: 9, muc: 3, dang: "ngan", tao: r => {
+  const [V, v] = r.p([[2, 0.1], [2.4, 0.12], [3, 0.15], [2, 0.08], [2.5, 0.1]]), n = r.p([15, 20, 25, 30, 35]), dap = 1 + n * v / V;
+  return {p: {V, v, n}, de: `Một săm xe có dung tích không đổi ${so(V)} lít, chứa sẵn không khí ở áp suất 1,0 atm. Mỗi lần bơm đẩy vào săm ${so(v)} lít không khí ở áp suất 1,0 atm. Coi nhiệt độ không đổi. Sau ${n} lần bơm, áp suất khí trong săm là bao nhiêu atm?`,
+    dap, sole: 1, dv: "atm", giai: `Gộp tất cả khí ở 1,0 atm: V<sub>1</sub> = ${so(V)} + ${n} × ${so(v)} = ${so(V + n * v)} lít.<br>Khí bị nén vào săm ${so(V)} lít: p = 1,0 × ${so(V + n * v)} : ${so(V)} ≈ ${so(dap, 1)} atm.`}; }},
+{id: "kv03", bai: 9, muc: 3, dang: "ngan", tao: r => {
+  const h = r.p([4, 5, 6, 8, 12, 15]), V = r.p([2, 3, 4, 5]), dap = V * (1 + h / 10);
+  return {p: {h, V}, de: `Một bọt khí có thể tích ${V} mm<sup>3</sup> ở độ sâu ${h} m nổi lên mặt hồ. Áp suất khí quyển là ${mu("1,0", 5)} Pa, khối lượng riêng của nước là 1000 kg/m<sup>3</sup>, g = 10 m/s<sup>2</sup>. Coi nhiệt độ không đổi. Khi tới sát mặt hồ, bọt khí có thể tích bao nhiêu mm<sup>3</sup>?`,
+    dap, sole: 1, dv: "mm³", giai: `Áp suất ở độ sâu ${h} m: p = ${mu("1,0", 5)} + 1000 × 10 × ${h} = ${mu(so(1 + h / 10), 5)} Pa.<br>Đẳng nhiệt: V' = ${V} × ${so(1 + h / 10)} : 1,0 = ${so(dap)} mm<sup>3</sup>.`}; }},
+{id: "kv04", bai: 10, muc: 3, dang: "ngan", tao: r => {
+  const V = r.p([3, 4, 5, 6]), t1 = r.p([27, 30, 32]), t2 = r.p([2, 4, 6, 10]), dap = V * (t2 + 273) / (t1 + 273);
+  return {p: {V, t1, t2}, de: `Quả bóng bay có thể tích ${V} lít ở ${t1} °C được cho vào tủ lạnh ở ${t2} °C. Coi áp suất khí trong bóng không đổi và lượng khí không đổi. Lấy T (K) = t (°C) + 273. Khi khí trong bóng đã lạnh tới ${t2} °C, bóng có thể tích bao nhiêu lít?`,
+    dap, sole: 2, dv: "lít", giai: `V<sub>2</sub> = V<sub>1</sub>.T<sub>2</sub>/T<sub>1</sub> = ${V} × ${t2 + 273} : ${t1 + 273} ≈ ${so(dap, 2)} lít.`}; }},
+{id: "kv05", bai: 11, muc: 3, dang: "ngan", tao: r => {
+  const p = r.p([220, 230, 240, 250]), t1 = r.p([25, 27, 30]), t2 = r.p([45, 50, 55, 60]), dap = p * (t2 + 273) / (t1 + 273);
+  return {p: {p, t1, t2}, de: `Trước khi chạy, khí trong lốp ô tô có nhiệt độ ${t1} °C và áp suất ${p} kPa. Sau khi chạy đường dài, nhiệt độ khí trong lốp là ${t2} °C. Coi thể tích lốp không đổi, T (K) = t (°C) + 273. Áp suất khí trong lốp lúc này là bao nhiêu kPa?`,
+    dap, sole: 0, dv: "kPa", giai: `Thể tích không đổi: p<sub>2</sub> = p<sub>1</sub>.T<sub>2</sub>/T<sub>1</sub> = ${p} × ${t2 + 273} : ${t1 + 273} ≈ ${so(dap, 0)} kPa.`}; }},
+{id: "kv06", bai: 11, muc: 3, dang: "ngan", tao: r => {
+  const t = r.p([27, 47, 57]), k = r.p([8, 9, 10]), p = r.p([15, 16, 18, 20]), dap = (t + 273) * p / k;
+  return {p: {t, k, p}, de: `Trong kì nén của một động cơ, hỗn hợp khí ban đầu có áp suất ${mu("1,0", 5)} Pa và nhiệt độ ${t} °C bị nén tới thể tích nhỏ hơn ${k} lần, áp suất tăng tới ${mu(p, 5)} Pa. Lấy T (K) = t (°C) + 273. Nhiệt độ của khí cuối kì nén là bao nhiêu kelvin?`,
+    dap, sole: 0, dv: "K", giai: `T<sub>1</sub> = ${t + 273} K. Từ pV/T = hằng số:<br>T<sub>2</sub> = T<sub>1</sub> × (p<sub>2</sub>/p<sub>1</sub>) × (V<sub>2</sub>/V<sub>1</sub>) = ${t + 273} × ${p} : ${k} ≈ ${so(dap, 0)} K.`}; }},
+{id: "kv07", bai: 11, muc: 3, dang: "ngan", tao: r => {
+  const V = r.p([10, 20, 40]), p = r.p([100, 120, 150]), t = r.p([25, 27, 30]), n = p * 100 * V / (8.31 * (t + 273)), dap = n * 0.032;
+  return {p: {V, p, t}, de: `Một bình oxygen y tế có dung tích ${V} lít, áp suất khí trong bình là ${mu(p, 5)} Pa ở ${t} °C. Khối lượng mol của oxygen là 32 g/mol, ${RK}, T (K) = t (°C) + 273. Khối lượng oxygen trong bình là bao nhiêu kilôgam?`,
+    dap, sole: 1, dv: "kg", giai: `Đổi ${V} lít = ${so(V / 1000)} m<sup>3</sup>, T = ${t + 273} K.<br>n = pV/(RT) = ${mu(p, 5)} × ${so(V / 1000)} : (8,31 × ${t + 273}) ≈ ${so(n, 1)} mol.<br>m = n.M ≈ ${so(n, 1)} × 0,032 ≈ ${so(dap, 1)} kg.`}; }},
+{id: "kv08", bai: 12, muc: 3, dang: "ngan", tao: r => {
+  const t = r.p([7, 17, 27, 37, 47, 77, 127, 177]), dap = 1.5 * 1.38 * (t + 273) / 100;
+  return {p: {t}, de: `Cho ${KB}, T (K) = t (°C) + 273. Động năng tịnh tiến trung bình của phân tử khí ở ${t} °C là x.10<sup>−21</sup> J. Tìm x.`,
+    dap, sole: 2, dv: "", giai: `T = ${t + 273} K.<br>W = 1,5kT = 1,5 × ${mu("1,38", "−23")} × ${t + 273} ≈ ${so(dap, 2)}.10<sup>−21</sup> J.`}; }},
+{id: "kv09", bai: 12, muc: 3, dang: "ngan", tao: r => {
+  const [ten, d] = r.p([["không khí", 1.2], ["không khí", 1.29], ["oxygen", 1.43], ["nitrogen", 1.25], ["carbon dioxide", 1.98]]), p = r.p([1, 1.01]), dap = Math.sqrt(3 * p * 1e5 / d);
+  return {p: {d, p}, de: `Ở áp suất ${mu(so(p, 2), 5)} Pa, khí ${ten} có khối lượng riêng ${so(d)} kg/m<sup>3</sup>. Căn bậc hai của trung bình bình phương tốc độ phân tử khí là bao nhiêu m/s?`,
+    dap, sole: 0, dv: "m/s", giai: `Áp suất p bằng 1/3 tích của khối lượng riêng và trung bình bình phương tốc độ, nên trung bình bình phương tốc độ là 3p/ρ.<br>v = √(3 × ${mu(so(p, 2), 5)} : ${so(d)}) ≈ ${so(dap, 0)} m/s.`}; }},
+
+/* ───────── VẬN DỤNG: đúng/sai ───────── */
+{id: "kv10", bai: 11, muc: 3, dang: "ds", tao: r => {
+  const k = r.p([1.5, 2, 3]), V = r.p([2, 4, 6]);
+  return {p: {k, V}, de: `Một lượng khí lí tưởng ở trạng thái (1) có p<sub>1</sub> = 100 kPa, V<sub>1</sub> = ${V} lít, T<sub>1</sub> = 300 K. Khí được đun nóng đẳng tích tới trạng thái (2) có T<sub>2</sub> = ${300 * k} K, sau đó dãn đẳng nhiệt tới trạng thái (3) có áp suất 100 kPa.`,
+    y: [[`Áp suất ở trạng thái (2) là ${so(100 * k)} kPa.`, true, `Đẳng tích: p<sub>2</sub> = 100 × ${300 * k} : 300 = ${so(100 * k)} kPa.`],
+      [`Thể tích ở trạng thái (3) là ${so(V * k)} lít.`, true, `Đẳng nhiệt: V<sub>3</sub> = ${so(100 * k)} × ${V} : 100 = ${so(V * k)} lít.`],
+      [`Nhiệt độ ở trạng thái (3) là ${300 * k} K.`, true, "Quá trình từ (2) sang (3) là đẳng nhiệt nên T<sub>3</sub> = T<sub>2</sub>."],
+      ["Trong quá trình từ (1) sang (2), khí thực hiện công.", false, "Thể tích không đổi nên khí không thực hiện công."],
+      ["Trong quá trình từ (2) sang (3), mật độ phân tử khí tăng.", false, "Thể tích tăng mà số phân tử không đổi nên mật độ giảm."],
+      ["Nối thẳng (1) và (3) trên đồ thị p – V, ta được đường đẳng nhiệt.", false, `Hai trạng thái này có cùng áp suất nhưng nhiệt độ khác nhau (300 K và ${300 * k} K).`]]}; }},
+{id: "kv11", bai: 9, muc: 3, dang: "ds", tao: r => {
+  const C = r.p([240, 360, 480]);
+  return {p: {C}, de: "Đồ thị biểu diễn áp suất theo thể tích của một lượng khí xác định trong quá trình đẳng nhiệt.",
+    hinh: doThi({duong: [{p: cong(v => C / v, 2, 12)}], diem: [[2, C / 2], [4, C / 4], [6, C / 6]], xm: 12, y0: 0, y1: C / 2 * 1.1, xl: "V (lít)", yl: "p (kPa)", xt: [0, 2, 4, 6, 8, 10, 12], yt: [C / 6, C / 4, C / 2], giong: [[2, C / 2], [4, C / 4], [6, C / 6]]}),
+    y: [[`Khi thể tích khí là 8 lít, áp suất khí là ${so(C / 8)} kPa.`, true, `pV = ${C} kPa.lít nên p = ${C} : 8 = ${so(C / 8)} kPa.`],
+      [`Muốn áp suất là ${so(C / 3)} kPa thì thể tích khí phải là 3 lít.`, true, `V = ${C} : ${so(C / 3)} = 3 lít.`],
+      ["Từ V = 2 lít đến V = 6 lít, mật độ phân tử khí giảm 3 lần.", true, "Số phân tử không đổi, thể tích tăng 3 lần."],
+      ["Từ V = 2 lít đến V = 4 lít, động năng trung bình của phân tử khí giảm 2 lần.", false, "Nhiệt độ không đổi nên động năng trung bình của phân tử không đổi."],
+      ["Áp suất của khí tỉ lệ thuận với thể tích.", false, "Đồ thị là nhánh hypebol: p tỉ lệ nghịch với V."],
+      ["Nếu làm lại với cùng lượng khí ở nhiệt độ cao hơn thì đường đẳng nhiệt nằm gần gốc toạ độ hơn.", false, "Nhiệt độ cao hơn thì tích pV lớn hơn, đường đẳng nhiệt nằm xa gốc toạ độ hơn."]]}; }},
+{id: "kv12", bai: 10, muc: 3, dang: "ds", tao: r => {
+  const t = r.p([87, 102, 127]), V = r.p([1500, 2000, 2500]), T = t + 273, d = 360 / T;
+  return {p: {t, V}, de: `Khinh khí cầu có dung tích không đổi ${V} m<sup>3</sup>, miệng hở ở phía dưới nên áp suất khí bên trong luôn bằng bên ngoài. Không khí bên ngoài ở 27 °C có khối lượng riêng 1,2 kg/m<sup>3</sup>. Đốt nóng để không khí bên trong đạt ${t} °C. Lấy T (K) = t (°C) + 273.`,
+    y: [["Khi được đốt nóng, một phần không khí thoát ra ngoài qua miệng khí cầu.", true, "Áp suất không đổi, khí nở ra mà dung tích không đổi nên phần dư thoát ra."],
+      [`Khối lượng riêng của không khí nóng bên trong là ${so(d)} kg/m<sup>3</sup>.`, true, `Cùng áp suất, khối lượng riêng tỉ lệ nghịch với T: 1,2 × 300 : ${T} = ${so(d)} kg/m<sup>3</sup>.`],
+      [`Khối lượng không khí đã thoát ra là ${so(V * (1.2 - d))} kg.`, true, `${V} × (1,2 − ${so(d)}) = ${so(V * (1.2 - d))} kg.`],
+      ["Áp suất không khí bên trong tăng vì nhiệt độ tăng.", false, "Miệng khí cầu hở nên áp suất bên trong bằng áp suất bên ngoài."],
+      ["Khối lượng không khí bên trong khí cầu không đổi.", false, "Một phần không khí đã thoát ra ngoài."],
+      ["Muốn khí cầu nâng được nhiều hơn thì phải làm nguội không khí bên trong.", false, "Phải đốt nóng thêm để khối lượng riêng của không khí bên trong nhỏ hơn nữa."]]}; }},
+{id: "kv13", bai: 12, muc: 3, dang: "ds", tao: r => {
+  const n = r.p([0.5, 2, 3]), T = r.p([300, 400]), W = 1.5 * 1.38 * T / 100;
+  return {p: {n, T}, de: `Bình kín chứa ${so(n)} mol khí helium ở nhiệt độ ${T} K. Lấy ${KB}, N<sub>A</sub> = ${NA} mol<sup>−1</sup>. Coi khí là khí lí tưởng.`,
+    y: [[`Số nguyên tử helium trong bình là ${mu(so(n * 6.02), 23)}.`, true, `N = ${so(n)} × ${NA} = ${mu(so(n * 6.02), 23)}.`],
+      [`Động năng tịnh tiến trung bình của một nguyên tử helium là ${mu(so(W), "−21")} J.`, true, `W = 1,5kT = 1,5 × ${mu("1,38", "−23")} × ${T} = ${mu(so(W), "−21")} J.`],
+      [`Muốn động năng trung bình này tăng gấp đôi, phải tăng nhiệt độ lên ${2 * T} K.`, true, "Động năng tịnh tiến trung bình tỉ lệ thuận với T."],
+      ["Nếu thay helium bằng cùng số mol khí neon ở cùng nhiệt độ thì áp suất khí trong bình lớn hơn.", false, "p = nRT/V không phụ thuộc loại khí nên áp suất không đổi."],
+      ["Bơm thêm helium cùng nhiệt độ vào bình thì động năng trung bình của mỗi nguyên tử tăng.", false, "Nhiệt độ không đổi nên động năng trung bình không đổi. Áp suất mới tăng."],
+      ["Mọi nguyên tử helium trong bình đều có động năng bằng giá trị trung bình.", false, "Tốc độ các nguyên tử khác nhau, đó chỉ là giá trị trung bình."]]}; }},
+{id: "kv14", bai: 11, muc: 3, dang: "ds", tao: r => {
+  const p1 = r.p([100, 120, 150]), k = r.p([0.4, 0.5, 0.6]), m = r.p([4, 5, 8]), p2 = p1 * k;
+  return {p: {p1, k, m}, de: `Một bình khí nén của thợ hàn có dung tích không đổi, chứa ${m} kg oxygen ở áp suất ${so(p1)} atm. Sau một thời gian sử dụng, áp suất còn ${so(p2)} atm. Coi nhiệt độ bình không đổi và khí là khí lí tưởng.`,
+    y: [[`Khối lượng oxygen còn lại trong bình là ${so(m * k)} kg.`, true, `Cùng V và T, khối lượng khí tỉ lệ thuận với áp suất: ${m} × ${so(p2)} : ${so(p1)} = ${so(m * k)} kg.`],
+      [`Đã dùng ${so((1 - k) * 100)}% lượng oxygen ban đầu.`, true, `Phần đã dùng: 1 − ${so(p2)} : ${so(p1)} = ${so(1 - k)}, tức ${so((1 - k) * 100)}%.`],
+      ["Mật độ phân tử khí trong bình đã giảm.", true, "Số phân tử giảm mà dung tích không đổi."],
+      ["Có thể áp dụng định luật Boyle cho lượng khí trong bình trước và sau khi dùng.", false, "Định luật Boyle chỉ áp dụng cho một lượng khí xác định. Ở đây lượng khí đã thay đổi."],
+      ["Động năng trung bình của phân tử oxygen trong bình đã giảm.", false, "Nhiệt độ không đổi nên động năng trung bình của phân tử không đổi."],
+      [`Thể tích khí trong bình chỉ còn ${so(k * 100)}% dung tích bình.`, false, "Khí luôn chiếm toàn bộ dung tích bình."]]}; }},
+
+/* ───────── VẬN DỤNG: nhiều lựa chọn ───────── */
+{id: "kv15", bai: 9, muc: 3, dang: "chon", tao: r => {
+  const k = r.p([1.5, 2, 2.5, 3]);
+  return {p: {k}, de: `Một quả bóng nhỏ chứa khí được kéo từ mặt hồ xuống sâu. Áp suất khí quyển là ${mu("1,0", 5)} Pa, khối lượng riêng của nước là 1000 kg/m<sup>3</sup>, g = 10 m/s<sup>2</sup>. Coi nhiệt độ không đổi, bỏ qua lực căng của vỏ bóng. Ở độ sâu nào thể tích bóng giảm ${so(k)} lần so với ở mặt hồ?`,
+    chon: [[`${so(10 * (k - 1))} m.`], [`${so(10 * k)} m.`, "Em quên áp suất khí quyển đã có sẵn ở mặt hồ."], [`${so(10 * (k + 1))} m.`, "Em cộng thêm áp suất khí quyển. Phải trừ đi."], [`${so(100 * (k - 1))} m.`, "Mỗi 10 m nước gây áp suất 1000 × 10 × 10 = 10<sup>5</sup> Pa."]],
+    giai: `Thể tích giảm ${so(k)} lần thì áp suất tăng ${so(k)} lần: p = ${mu(so(k), 5)} Pa.<br>Phần do nước: ρgh = ${mu(so(k - 1), 5)} Pa, suy ra h = ${so(10 * (k - 1))} m.`}; }},
+{id: "kv16", bai: 10, muc: 3, dang: "chon", tao: r => {
+  const x = r.p([10, 20, 30, 40]), T = 300 * (1 + x / 100);
+  return {p: {x}, de: `Một lượng khí ở 27 °C được đun nóng ở áp suất không đổi cho tới khi thể tích tăng thêm ${x}%. Lấy T (K) = t (°C) + 273. Nhiệt độ của khí lúc này là`,
+    chon: [[`${so(T - 273)} °C.`], [`${so(27 * (1 + x / 100), 1)} °C.`, "Em tăng nhiệt độ Celsius theo phần trăm. Phải tính với kelvin."], [`${so(T)} °C.`, "Đó là nhiệt độ tính bằng kelvin, em quên đổi về °C."], [`${27 + x} °C.`, "Phần trăm thể tích không cộng trực tiếp vào nhiệt độ được."]],
+    giai: `T<sub>1</sub> = 300 K. V tăng thêm ${x}% nên T<sub>2</sub> = 300 × ${so(1 + x / 100)} = ${so(T)} K.<br>t<sub>2</sub> = ${so(T)} − 273 = ${so(T - 273)} °C.`}; }},
+{id: "kv17", bai: 10, muc: 3, dang: "chon", tao: r => {
+  const k = r.b(), a = k ? 1 : 2, b = k ? 2 : 1;
+  return {de: "Hai đường đẳng áp của cùng một lượng khí, ứng với áp suất p<sub>1</sub> và p<sub>2</sub>, được vẽ trong hệ toạ độ V – T. Kết luận nào đúng?",
+    hinh: doThi({duong: [{p: [[150, 6], [400, 16]], ten: "p" + "₁₂"[a - 1], o: [408, 16]}, {p: [[150, 3], [400, 8]], ten: "p" + "₁₂"[b - 1], o: [408, 8]}], net: [[[0, 0], [150, 6]], [[0, 0], [150, 3]]], xm: 450, y0: 0, y1: 18, xl: "T (K)", yl: "V (lít)", xt: [0, 100, 200, 300, 400], yt: [4, 8, 12, 16]}),
+    chon: [[`p<sub>${b}</sub> = 2p<sub>${a}</sub>`], [`p<sub>${a}</sub> = 2p<sub>${b}</sub>`, "Ở cùng nhiệt độ, thể tích lớn hơn thì áp suất nhỏ hơn."], [`p<sub>1</sub> = p<sub>2</sub>`, "Cùng lượng khí và cùng áp suất thì hai đường phải trùng nhau."], [`p<sub>${b}</sub> = 4p<sub>${a}</sub>`, "Ở cùng nhiệt độ, thể tích gấp 2 lần thì áp suất nhỏ hơn 2 lần, không phải 4 lần."]],
+    giai: `Ở 400 K, đường p<sub>${a}</sub> có V = 16 lít, đường p<sub>${b}</sub> có V = 8 lít. Cùng nhiệt độ thì pV không đổi, nên p<sub>${b}</sub> lớn gấp 2 lần p<sub>${a}</sub>.`}; }},
+{id: "kv18", bai: 12, muc: 3, dang: "chon", tao: r => {
+  const [A, Ma, B, Mb] = r.p([["hydrogen", 2, "oxygen", 32], ["helium", 4, "oxygen", 32], ["helium", 4, "methane", 16], ["hydrogen", 2, "helium", 4], ["hydrogen", 2, "nitrogen", 28]]), k = Math.sqrt(Mb / Ma);
+  return {p: {Ma, Mb}, de: `Khí ${A} (M = ${Ma} g/mol) và khí ${B} (M = ${Mb} g/mol) ở cùng nhiệt độ. Căn bậc hai của trung bình bình phương tốc độ của phân tử ${A} lớn hơn của phân tử ${B} khoảng`,
+    chon: [[`${so(k, 2)} lần.`], [`${so(k * k, 2)} lần.`, "Đó là tỉ số của bình phương tốc độ. Em cần lấy căn bậc hai."], [`${so(k * k * k * k, 2)} lần.`, "Em bình phương tỉ số khối lượng. Phải lấy căn bậc hai."], ["1,00 lần.", "Hai loại phân tử có cùng động năng trung bình, nhưng khối lượng khác nhau nên tốc độ khác nhau."]],
+    giai: `Cùng nhiệt độ thì cùng động năng trung bình, nên bình phương tốc độ tỉ lệ nghịch với khối lượng.<br>Tỉ số tốc độ: √(${Mb} : ${Ma}) ≈ ${so(k, 2)}.`}; }},
+{id: "kv19", bai: 11, muc: 3, dang: "chon", tao: r => {
+  const t1 = r.p([7, 12, 17]), t2 = r.p([32, 35, 37, 42]), x = (1 - (t1 + 273) / (t2 + 273)) * 100, f = v => so(v, 1) + "%.";
+  return {p: {t1, t2}, de: `Một phòng học không kín, sáng sớm có nhiệt độ ${t1} °C, tới trưa là ${t2} °C. Áp suất không khí trong phòng không đổi. Lấy T (K) = t (°C) + 273. Phần không khí đã thoát ra khỏi phòng chiếm bao nhiêu phần trăm lượng không khí ban đầu?`,
+    chon: [[f(x)], [f((1 - t1 / t2) * 100), "Em dùng nhiệt độ Celsius. Phải đổi sang kelvin."], [f(100 - x), "Đó là phần không khí còn lại trong phòng."], ["0,0%.", "Phòng không kín và áp suất không đổi, nên khi nóng lên một phần khí phải thoát ra."]],
+    giai: `p và V không đổi nên số mol tỉ lệ nghịch với T.<br>Phần còn lại: ${t1 + 273} : ${t2 + 273} ≈ ${so(1 - x / 100, 3)}. Phần thoát ra ≈ ${so(x, 1)}%.`}; }}
+);
+
+/* Bộ câu hỏi Chương III. Từ trường (Bài 14 đến Bài 19). Cách viết câu: xem đầu tệp cau-hoi.js. */
+/* Hình đoạn dây mang dòng điện trong từ trường đều vuông góc với mặt phẳng hình. ra: từ trường hướng ra ngoài; d: chiều dòng điện [x, y], y hướng lên */
+function hinhLucTu(ra, d) {
+  const o = [], X = 170, Y = 96, [a, b] = [d[0] * (d[0] ? 100 : 0), -d[1] * 66];
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const x = 45 + i * 50, y = 24 + j * 48;
+    o.push(`<circle class="kh" cx="${x}" cy="${y}" r="8"/>` + (ra ? `<circle class="cham" cx="${x}" cy="${y}" r="2.6"/>` : `<path class="kh" d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10"/>`)); }
+  const u = d[0], v = -d[1], mx = X + a * .45, my = Y + b * .45;
+  return `<svg class="dothi" viewBox="0 0 340 192" role="img" aria-label="Đoạn dây dẫn trong từ trường đều">${o.join("")}
+  <path class="net n0" d="M${X - a} ${Y - b}L${X + a} ${Y + b}"/><path class="net n0" d="M${mx - 11 * u - 8 * v} ${my - 11 * v - 8 * u}L${mx} ${my}L${mx - 11 * u + 8 * v} ${my - 11 * v + 8 * u}"/>
+  <text class="ten" x="${d[0] ? mx - 4 : mx + 11}" y="${d[0] ? my - 14 : 101}">I</text></svg>`;
+}
+const G98 = "g = 9,8 m/s<sup>2</sup>", TOC = "c = " + mu(3, 8) + " m/s";
+CAU_HOI.push(
+/* ───────── NHẬN BIẾT ───────── */
+{id: "tn01", bai: 14, muc: 1, dang: "chon", tao: () => ({
+  de: "Từ trường <b>không</b> tồn tại xung quanh",
+  chon: [["một điện tích đứng yên."], ["một thanh nam châm.", "Xung quanh nam châm luôn có từ trường."], ["một dây dẫn có dòng điện chạy qua.", "Dòng điện sinh ra từ trường, thí nghiệm Oersted cho thấy điều này."], ["một chùm electron đang chuyển động.", "Hạt mang điện chuyển động sinh ra từ trường, giống như dòng điện."]],
+  giai: "Từ trường tồn tại xung quanh nam châm, dòng điện và điện tích chuyển động. Điện tích đứng yên chỉ sinh ra điện trường."})},
+{id: "tn02", bai: 14, muc: 1, dang: "chon", tao: () => ({
+  de: "Từ trường biểu hiện cụ thể qua việc tác dụng lực lên",
+  chon: [["nam châm hoặc dòng điện đặt trong nó."], ["mọi vật có khối lượng đặt trong nó.", "Đó là trường hấp dẫn."], ["điện tích đứng yên đặt trong nó.", "Từ trường không tác dụng lực lên điện tích đứng yên."], ["mọi thanh kim loại đặt trong nó.", "Nhôm, đồng hầu như không bị nam châm hút."]],
+  giai: "Từ trường là dạng vật chất tồn tại xung quanh nam châm hoặc dòng điện, biểu hiện là lực từ tác dụng lên nam châm hay dòng điện khác đặt trong nó."})},
+{id: "tn03", bai: 14, muc: 1, dang: "chon", tao: () => ({
+  de: "Đường sức từ của dòng điện chạy trong dây dẫn thẳng dài là",
+  chon: [["các đường tròn đồng tâm nằm trong mặt phẳng vuông góc với dây."], ["các đường thẳng song song với dây.", "Đường sức thẳng song song có ở bên trong ống dây dài mang dòng điện."], ["các đường thẳng toả ra từ dây.", "Đường sức từ là đường cong khép kín, không xuất phát từ dây."], ["các đường cong nối hai đầu dây.", "Dây dẫn thẳng không có hai cực như nam châm."]],
+  giai: "Rải mạt sắt quanh dây, ta thấy các đường tròn có tâm nằm trên dây. Chiều của đường sức theo quy tắc nắm tay phải."})},
+{id: "tn04", bai: 14, muc: 1, dang: "chon", tao: () => ({
+  de: "Ở bên ngoài một thanh nam châm, các đường sức từ có chiều",
+  chon: [["đi ra từ cực Bắc, đi vào cực Nam."], ["đi ra từ cực Nam, đi vào cực Bắc.", "Em nhớ ngược. Chiều này là ở bên trong nam châm."], ["đi ra từ cả hai cực.", "Mỗi đường sức ra ở một cực và vào ở cực kia."], ["đi vào cả hai cực.", "Mỗi đường sức ra ở một cực và vào ở cực kia."]],
+  giai: "Quy ước: chiều đường sức là chiều từ cực Nam sang cực Bắc của kim nam châm đặt cân bằng tại đó. Vì vậy bên ngoài nam châm, đường sức ra ở cực Bắc, vào ở cực Nam."})},
+{id: "tn05", bai: 15, muc: 1, dang: "chon", tao: () => ({
+  de: "Dùng quy tắc bàn tay trái để xác định lực từ tác dụng lên đoạn dây dẫn: đường sức từ hướng vào lòng bàn tay, chiều từ cổ tay đến các ngón tay là chiều dòng điện. Ngón tay cái choãi ra 90° chỉ chiều của",
+  chon: [["lực từ."], ["cảm ứng từ.", "Cảm ứng từ hướng vào lòng bàn tay."], ["dòng điện.", "Chiều dòng điện là chiều từ cổ tay đến các ngón tay."], ["pháp tuyến của lòng bàn tay.", "Ngón cái nằm trong mặt phẳng bàn tay nên vuông góc với pháp tuyến."]],
+  giai: "Quy tắc bàn tay trái: lòng bàn tay hứng đường sức, bốn ngón theo dòng điện, ngón cái chỉ chiều lực từ."})},
+{id: "tn06", bai: 15, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong hệ SI, đơn vị của cảm ứng từ là",
+  chon: [["tesla (T)."], ["weber (Wb).", "Weber là đơn vị của từ thông."], ["newton (N).", "Newton là đơn vị của lực."], ["vôn (V).", "Vôn là đơn vị của suất điện động và hiệu điện thế."]],
+  giai: "Từ B = F/(IL), ta có 1 T = 1 N/(A.m)."})},
+{id: "tn07", bai: 15, muc: 1, dang: "chon", tao: () => ({
+  de: "Lực từ tác dụng lên đoạn dây dẫn mang dòng điện đặt trong từ trường đều có phương",
+  chon: [["vuông góc với cả đoạn dây và cảm ứng từ."], ["trùng với phương của đoạn dây.", "Lực từ luôn vuông góc với đoạn dây."], ["trùng với phương của cảm ứng từ.", "Lực từ luôn vuông góc với cảm ứng từ."], ["thẳng đứng.", "Phương của lực từ phụ thuộc cách đặt dây và từ trường, không nhất thiết thẳng đứng."]],
+  giai: "Lực từ vuông góc với mặt phẳng chứa đoạn dây và cảm ứng từ. Chiều của lực theo quy tắc bàn tay trái."})},
+{id: "tn08", bai: 16, muc: 1, dang: "chon", tao: () => ({
+  de: "Đại lượng nào sau đây có đơn vị là weber (Wb)?",
+  chon: [["Từ thông."], ["Cảm ứng từ.", "Đơn vị của cảm ứng từ là tesla (T)."], ["Suất điện động cảm ứng.", "Đơn vị của suất điện động là vôn (V)."], ["Lực từ.", "Đơn vị của lực là newton (N)."]],
+  giai: "Φ = BS.cosα nên 1 Wb = 1 T.m<sup>2</sup>."})},
+{id: "tn09", bai: 16, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong một mạch kín xuất hiện dòng điện cảm ứng khi",
+  chon: [["từ thông qua mạch biến thiên."], ["từ thông qua mạch rất lớn và không đổi.", "Từ thông dù lớn nhưng không đổi thì không có dòng điện cảm ứng."], ["mạch được đặt trong từ trường đều.", "Nếu từ thông không đổi thì không có dòng điện cảm ứng."], ["mạch có điện trở rất nhỏ.", "Điện trở chỉ ảnh hưởng tới độ lớn dòng điện khi đã có suất điện động."]],
+  giai: "Hiện tượng cảm ứng điện từ chỉ xảy ra khi từ thông qua mạch kín biến thiên."})},
+{id: "tn10", bai: 16, muc: 1, dang: "chon", tao: () => ({
+  de: "Theo định luật Lenz, dòng điện cảm ứng trong mạch kín có chiều sao cho từ trường của nó",
+  chon: [["chống lại sự biến thiên của từ thông đã sinh ra nó."], ["luôn cùng chiều với từ trường ban đầu.", "Chỉ cùng chiều khi từ thông ban đầu đang giảm."], ["luôn ngược chiều với từ trường ban đầu.", "Chỉ ngược chiều khi từ thông ban đầu đang tăng."], ["làm từ thông qua mạch tăng nhanh hơn.", "Như vậy là hỗ trợ sự biến thiên, trái với định luật Lenz."]],
+  giai: "Từ thông tăng thì từ trường cảm ứng ngược chiều từ trường ban đầu. Từ thông giảm thì cùng chiều."})},
+{id: "tn11", bai: 17, muc: 1, dang: "chon", tao: () => ({
+  de: "Máy phát điện xoay chiều hoạt động dựa trên",
+  chon: [["hiện tượng cảm ứng điện từ."], ["tác dụng nhiệt của dòng điện.", "Tác dụng nhiệt dùng trong bàn là, bếp điện."], ["lực từ tác dụng lên khung dây có dòng điện.", "Đây là nguyên tắc của động cơ điện."], ["hiện tượng nhiễm điện do cọ xát.", "Máy phát điện xoay chiều không dùng cách này."]],
+  giai: "Khung dây quay trong từ trường (hoặc nam châm quay cạnh cuộn dây) làm từ thông biến thiên, sinh ra suất điện động xoay chiều."})},
+{id: "tn12", bai: 17, muc: 1, dang: "chon", tao: r => {
+  const I = r.p([1, 2, 3, 4, 5]), f = r.p([50, 60]), s = I === 1 ? "√2" : I + "√2";
+  return {p: {I}, de: `Dòng điện xoay chiều có biểu thức i = ${s}cos(${2 * f}πt) (A), t tính bằng giây. Cường độ dòng điện hiệu dụng là`,
+    chon: [[`${I} A.`], [`${s} A.`, "Đó là cường độ dòng điện cực đại."], [`${2 * I} A.`, "Phải chia giá trị cực đại cho √2, không phải nhân."], [`${2 * f}π A.`, "Đó là tần số góc, đơn vị rad/s."]],
+    giai: `I = I<sub>0</sub>/√2 = ${s} : √2 = ${I} A.`}; }},
+{id: "tn13", bai: 18, muc: 1, dang: "chon", tao: () => ({
+  de: "Máy biến áp là thiết bị dùng để",
+  chon: [["thay đổi điện áp xoay chiều mà không làm thay đổi tần số."], ["thay đổi điện áp của dòng điện không đổi.", "Dòng điện không đổi không tạo ra từ thông biến thiên trong lõi thép."], ["biến đổi dòng điện xoay chiều thành dòng điện một chiều.", "Đó là bộ chỉnh lưu."], ["tăng công suất của dòng điện xoay chiều.", "Công suất ra không thể lớn hơn công suất vào."]],
+  giai: "Dòng điện xoay chiều ở cuộn sơ cấp tạo từ thông biến thiên trong lõi thép, gây ra suất điện động cùng tần số ở cuộn thứ cấp."})},
+{id: "tn14", bai: 19, muc: 1, dang: "chon", tao: () => ({
+  de: "Sóng điện từ",
+  chon: [["là sóng ngang và truyền được trong chân không."], ["là sóng dọc và truyền được trong chân không.", "Điện trường và từ trường vuông góc với phương truyền nên đây là sóng ngang."], ["là sóng ngang và không truyền được trong chân không.", "Ánh sáng Mặt Trời là sóng điện từ, truyền qua chân không tới Trái Đất."], ["chỉ truyền được trong chất rắn, lỏng, khí như sóng âm.", "Sóng cơ mới cần môi trường vật chất."]],
+  giai: "Sóng điện từ là điện từ trường lan truyền trong không gian, là sóng ngang, truyền trong chân không với tốc độ 3.10<sup>8</sup> m/s."})},
+
+/* ───────── THÔNG HIỂU ───────── */
+{id: "th01", bai: 14, muc: 2, dang: "chon", tao: r => {
+  const c = r.b(), H = "hút nhau.", D = "đẩy nhau.";
+  return {de: `Hai dây dẫn thẳng dài đặt song song gần nhau, có dòng điện chạy <b>${c ? "cùng chiều" : "ngược chiều"}</b>. Hai dây`,
+    chon: [[c ? H : D], [c ? D : H, "Hai dòng điện song song cùng chiều thì hút nhau, ngược chiều thì đẩy nhau."], ["không tương tác với nhau.", "Mỗi dòng điện sinh ra từ trường, từ trường này tác dụng lực lên dòng điện kia."], ["cùng bị kéo dọc theo chiều dòng điện.", "Lực từ luôn vuông góc với dây dẫn."]],
+    giai: `Dây này nằm trong từ trường của dây kia. Dùng quy tắc nắm tay phải rồi quy tắc bàn tay trái, ta thấy hai dòng điện ${c ? "cùng chiều hút nhau" : "ngược chiều đẩy nhau"}.`}; }},
+{id: "th02", bai: 14, muc: 2, dang: "chon", tao: () => ({
+  de: "Quan sát từ phổ của một thanh nam châm, ta thấy mạt sắt dày đặc nhất ở hai đầu thanh. Điều này cho biết",
+  chon: [["từ trường ở gần hai cực mạnh hơn ở các chỗ khác."], ["từ trường ở gần hai cực yếu hơn ở các chỗ khác.", "Đường sức càng dày thì từ trường càng mạnh."], ["hai đầu thanh nam châm là hai cực cùng tên.", "Mỗi thanh nam châm luôn có một cực Bắc và một cực Nam."], ["chỉ hai đầu thanh nam châm có từ trường.", "Từ trường có ở khắp xung quanh nam châm, chỉ mạnh yếu khác nhau."]],
+  giai: "Mạt sắt sắp xếp theo đường sức từ. Nơi đường sức dày, từ trường mạnh. Nơi đường sức thưa, từ trường yếu."})},
+{id: "th03", bai: 15, muc: 2, dang: "chon", tao: r => {
+  const ra = r.b(), d = r.p([[1, 0], [-1, 0], [0, 1], [0, -1]]), z = ra ? 1 : -1, F = [d[1] * z, -d[0] * z];
+  const T = ([x, y]) => x > 0 ? "Hướng sang phải." : x < 0 ? "Hướng sang trái." : y > 0 ? "Hướng lên trên." : "Hướng xuống dưới.";
+  return {p: {ra, d}, de: `Đoạn dây dẫn mang dòng điện I đặt trong từ trường đều có đường sức vuông góc với mặt phẳng hình vẽ, hướng <b>${ra ? "từ trong ra ngoài" : "từ ngoài vào trong"}</b> (${ra ? "kí hiệu dấu chấm" : "kí hiệu dấu nhân"}). Lực từ tác dụng lên đoạn dây có hướng nào trên hình?`,
+    hinh: hinhLucTu(ra, d),
+    chon: [[T(F)], [T([-F[0], -F[1]]), "Em đặt ngược lòng bàn tay, hoặc dùng nhầm tay phải."], [T(d), "Lực từ luôn vuông góc với đoạn dây."], [T([-d[0], -d[1]]), "Lực từ luôn vuông góc với đoạn dây."]],
+    giai: `Bàn tay trái: ${ra ? "lòng bàn tay úp xuống mặt hình để hứng đường sức đi từ trong ra" : "lòng bàn tay ngửa về phía mình để hứng đường sức đi từ ngoài vào"}, bốn ngón theo chiều dòng điện, ngón cái choãi ra chỉ chiều lực từ.`}; }},
+{id: "th04", bai: 15, muc: 2, dang: "chon", tao: () => ({
+  de: "Đoạn dây dẫn mang dòng điện đặt trong từ trường đều nhưng <b>không</b> chịu lực từ. Đoạn dây khi đó",
+  chon: [["song song với các đường sức từ."], ["vuông góc với các đường sức từ.", "Khi vuông góc, lực từ lớn nhất."], ["hợp với các đường sức từ góc 45°.", "sin45° khác không nên vẫn có lực từ."], ["có chiều dài quá ngắn.", "Dây ngắn thì lực nhỏ, nhưng vẫn khác không."]],
+  giai: "F = BIL.sinθ. Dây song song với đường sức thì θ = 0° hoặc 180°, sinθ = 0 nên F = 0."})},
+{id: "th05", bai: 16, muc: 2, dang: "chon", tao: r => {
+  const B = r.p([0.2, 0.4, 0.5, 0.8]), S = r.p([20, 40, 50, 60]), P = B * S / 10;
+  return {p: {B, S}, de: `Khung dây phẳng một vòng có diện tích ${S} cm<sup>2</sup> đặt trong từ trường đều B = ${so(B)} T. Các đường sức từ hợp với <b>mặt phẳng khung</b> góc 30°. Từ thông qua khung có độ lớn`,
+    chon: [[`${so(P / 2)} mWb.`], [`${so(P * Math.sqrt(3) / 2, 2)} mWb.`, "Em lấy cos30°. Góc α trong công thức là góc giữa đường sức và pháp tuyến, bằng 60°."], [`${so(P)} mWb.`, "Đó là từ thông khi đường sức vuông góc với mặt phẳng khung."], ["0 mWb.", "Từ thông chỉ bằng không khi đường sức song song với mặt phẳng khung."]],
+    giai: `Góc giữa đường sức và pháp tuyến: α = 90° − 30° = 60°.<br>Φ = BS.cosα = ${so(B)} × ${mu(S, "−4")} × 0,5 = ${mu(so(P / 2), "−3")} Wb = ${so(P / 2)} mWb.`}; }},
+{id: "th06", bai: 16, muc: 2, dang: "chon", tao: r => {
+  const g = r.b();
+  return {de: `Một nam châm được đưa <b>${g ? "lại gần" : "ra xa"}</b> một vòng dây kim loại kín treo tự do. Trong lúc nam châm chuyển động, vòng dây`,
+    chon: [[g ? "bị nam châm đẩy ra." : "bị nam châm hút lại."], [g ? "bị nam châm hút lại." : "bị nam châm đẩy ra.", "Theo định luật Lenz, lực tương tác phải chống lại chuyển động của nam châm."], ["không chịu lực của nam châm vì đồng hay nhôm không nhiễm từ.", "Vòng dây kín có dòng điện cảm ứng nên chịu lực từ."], ["chịu lực hay không tuỳ cực nào của nam châm hướng về vòng dây.", "Đổi cực thì dòng điện cảm ứng đổi chiều theo, nên kết quả vẫn như cũ."]],
+    giai: `Từ thông qua vòng dây ${g ? "tăng" : "giảm"}. Dòng điện cảm ứng chống lại sự biến thiên đó, nên vòng dây ${g ? "đẩy nam châm đang lại gần" : "hút nam châm đang ra xa"}.`}; }},
+{id: "th07", bai: 17, muc: 2, dang: "chon", tao: r => {
+  const T = r.p([10, 20, 25, 40, 50]), U = r.p([100, 200]), f = x => so(1000 / x) + " Hz.";
+  return {p: {T}, de: "Đồ thị biểu diễn điện áp xoay chiều u theo thời gian t (tính bằng mili giây). Tần số của điện áp là",
+    hinh: doThi({duong: [{p: cong(t => U * Math.sin(2 * Math.PI * t / T), 0, 2 * T, 80)}], khong: 1, xm: 2 * T, y0: -U * 1.2, y1: U * 1.2, xl: "t (ms)", yl: "u (V)", xt: [0, T / 2, T, 1.5 * T, 2 * T], yt: [-U, 0, U]}),
+    chon: [[f(T)], [f(T / 2), "Em lấy nửa chu kì. Một chu kì gồm một phần dương và một phần âm."], [f(2 * T), "Trên đồ thị có hai chu kì, em lấy cả hai."], [so(T) + " Hz.", "Đó là chu kì tính bằng ms. Tần số f = 1/T."]],
+    giai: `Đồ thị lặp lại sau ${so(T)} ms nên T = ${so(T / 1000)} s.<br>f = 1/T = 1 : ${so(T / 1000)} = ${so(1000 / T)} Hz.`}; }},
+{id: "th08", bai: 17, muc: 2, dang: "chon", tao: r => {
+  const U = r.p([110, 120, 220, 230]);
+  return {p: {U}, de: `Vôn kế xoay chiều mắc vào ổ điện chỉ ${U} V. Điện áp cực đại ở ổ điện khoảng`,
+    chon: [[`${so(U * Math.SQRT2, 0)} V.`], [`${U} V.`, "Vôn kế xoay chiều chỉ giá trị hiệu dụng, không phải cực đại."], [`${so(U / Math.SQRT2, 0)} V.`, "Em chia cho √2. Giá trị cực đại phải lớn hơn giá trị hiệu dụng."], [`${2 * U} V.`, "Hệ số là √2, không phải 2."]],
+    giai: `Vôn kế chỉ giá trị hiệu dụng. U<sub>0</sub> = U√2 = ${U} × 1,414 ≈ ${so(U * Math.SQRT2, 0)} V.`}; }},
+{id: "th09", bai: 18, muc: 2, dang: "chon", tao: r => {
+  const k = r.p([2, 4, 5, 10, 20]);
+  return {p: {k}, de: `Giữ nguyên công suất truyền đi và đường dây. Nếu tăng điện áp hiệu dụng ở đầu đường dây lên ${k} lần thì công suất hao phí do toả nhiệt trên đường dây`,
+    chon: [[`giảm ${k * k} lần.`], [`giảm ${k} lần.`, "Cường độ dòng điện giảm theo n lần, còn hao phí tỉ lệ với bình phương cường độ."], [`tăng ${k} lần.`, "Tăng điện áp làm giảm cường độ dòng điện nên hao phí giảm."], [`tăng ${k * k} lần.`, "Tăng điện áp làm giảm cường độ dòng điện nên hao phí giảm."]],
+    giai: `P không đổi, U tăng ${k} lần thì I giảm ${k} lần. Hao phí I<sup>2</sup>R giảm ${k}<sup>2</sup> = ${k * k} lần.`}; }},
+{id: "th10", bai: 19, muc: 2, dang: "chon", tao: r => {
+  const D = ["Sóng vô tuyến", "Tia hồng ngoại", "Ánh sáng nhìn thấy", "Tia tử ngoại", "Tia X", "Tia gamma"], bo = r.n(0, 2, 1), L = D.slice(bo, bo + 4), dai = r.b(), dung = dai ? L[0] : L[3];
+  return {p: {dung}, de: `Trong các sóng điện từ sau, sóng nào có <b>${dai ? "bước sóng lớn nhất" : "tần số lớn nhất"}</b> trong chân không?`,
+    chon: [[dung + "."], ...L.filter(x => x !== dung).map(x => [x + ".", `${dung} đứng ở ${dai ? "đầu" : "cuối"} dãy này khi xếp theo tần số tăng dần.`])],
+    giai: "Thứ tự tần số tăng dần (bước sóng giảm dần): sóng vô tuyến, hồng ngoại, ánh sáng nhìn thấy, tử ngoại, tia X, tia gamma."}; }},
+{id: "th11", bai: 14, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét các đường sức từ và từ trường của nam châm, dòng điện.",
+  y: [["Qua mỗi điểm trong từ trường chỉ vẽ được một đường sức từ.", true, "Vì tại mỗi điểm, kim nam châm chỉ có một hướng cân bằng xác định."],
+    ["Bên trong ống dây dài mang dòng điện, các đường sức song song và cách đều nhau.", true, "Từ trường trong lòng ống dây dài là từ trường đều."],
+    ["Đổi chiều dòng điện trong dây dẫn thẳng thì chiều đường sức từ quanh dây cũng đổi.", true, "Theo quy tắc nắm tay phải, ngón cái đổi chiều thì các ngón còn lại đổi chiều."],
+    ["Đường sức từ của thanh nam châm bắt đầu ở cực Bắc và kết thúc ở cực Nam.", false, "Đường sức từ khép kín, đi tiếp bên trong nam châm từ cực Nam về cực Bắc."],
+    ["Bẻ đôi một thanh nam châm, ta được một mảnh chỉ có cực Bắc và một mảnh chỉ có cực Nam.", false, "Mỗi mảnh vẫn là một nam châm có đủ hai cực."],
+    ["Các đường sức từ có thể cắt nhau ở nơi từ trường mạnh.", false, "Nếu cắt nhau thì tại điểm đó từ trường có hai hướng, điều này không xảy ra."]]})},
+{id: "th12", bai: 15, muc: 2, dang: "ds", tao: r => {
+  const a = r.p([2, 3, 4]), I = [1, 2, 3, 4], L = r.p([5, 10]), B = a / L * 100;
+  return {p: {a, L}, de: `Học sinh đo lực từ tác dụng lên đoạn dây dài ${L} cm đặt vuông góc với đường sức của từ trường đều, thay đổi cường độ dòng điện và ghi số liệu vào bảng.`,
+    hinh: bang(["Cường độ (A)", ...I.map(String)], [["Lực từ (mN)", ...I.map(x => so(a * x))]]),
+    y: [["Lực từ tỉ lệ thuận với cường độ dòng điện.", true, `Tỉ số F/I ở các lần đo đều bằng ${a} mN/A.`],
+      [`Khi cường độ dòng điện là 6 A, lực từ là ${6 * a} mN.`, true, `F = ${a} × 6 = ${6 * a} mN.`],
+      [`Cảm ứng từ của từ trường là ${so(B)} mT.`, true, `B = F/(IL) = ${a} : (1 × ${so(L / 100)}) = ${so(B)} mT.`],
+      ["Đồ thị biểu diễn F theo I là đường cong.", false, "F tỉ lệ thuận với I nên đồ thị là đường thẳng đi qua gốc toạ độ."],
+      ["Tăng cường độ dòng điện thì cảm ứng từ của từ trường này tăng.", false, "Cảm ứng từ do nam châm tạo ra, không phụ thuộc dòng điện trong đoạn dây thử."],
+      ["Xoay đoạn dây cho song song với đường sức thì lực từ lớn nhất.", false, "Khi song song, lực từ bằng không. Lực lớn nhất khi vuông góc."]]}; }},
+{id: "th13", bai: 16, muc: 2, dang: "ds", tao: () => ({
+  de: "Nối hai đầu một ống dây với điện kế nhạy. Đưa cực Bắc của thanh nam châm vào lòng ống dây rồi giữ yên, sau đó rút ra.",
+  y: [["Khi nam châm đang đi vào ống dây, kim điện kế lệch.", true, "Từ thông qua ống dây biến thiên nên có dòng điện cảm ứng."],
+    ["Khi rút nam châm ra, kim điện kế lệch ngược chiều so với khi đưa vào.", true, "Từ thông giảm thay vì tăng nên dòng điện cảm ứng đổi chiều."],
+    ["Đưa nam châm vào nhanh hơn thì kim điện kế lệch nhiều hơn.", true, "Từ thông biến thiên càng nhanh thì suất điện động cảm ứng càng lớn."],
+    ["Khi nam châm nằm yên trong ống dây, kim điện kế lệch nhiều nhất.", false, "Từ thông không đổi nên không có dòng điện cảm ứng, kim chỉ số 0."],
+    ["Nếu giữ yên nam châm và cho ống dây chuyển động thì kim điện kế không lệch.", false, "Chỉ cần nam châm và ống dây chuyển động tương đối thì từ thông vẫn biến thiên."],
+    ["Dùng ống dây có nhiều vòng hơn thì suất điện động cảm ứng nhỏ hơn.", false, "Suất điện động cảm ứng tỉ lệ thuận với số vòng dây."]]})},
+{id: "th14", bai: 17, muc: 2, dang: "ds", tao: r => {
+  const U = r.p([110, 120, 220]), f = r.p([50, 60]);
+  return {p: {U, f}, de: `Điện áp xoay chiều giữa hai đầu một bóng đèn sợi đốt có biểu thức u = ${U}√2cos(${2 * f}πt) (V), t tính bằng giây.`,
+    y: [[`Vôn kế xoay chiều mắc vào hai đầu đèn chỉ ${U} V.`, true, `Vôn kế chỉ giá trị hiệu dụng: ${U}√2 : √2 = ${U} V.`],
+      [`Tần số của điện áp là ${f} Hz.`, true, `f = ω/(2π) = ${2 * f}π : 2π = ${f} Hz.`],
+      [`Trong mỗi giây, điện áp đổi chiều ${2 * f} lần.`, true, `Mỗi chu kì đổi chiều 2 lần, mỗi giây có ${f} chu kì.`],
+      [`Điện áp cực đại là ${U} V.`, false, `Điện áp cực đại là ${U}√2 ≈ ${so(U * Math.SQRT2, 0)} V.`],
+      [`Tại thời điểm t = 0, điện áp bằng không.`, false, `Tại t = 0, cos0 = 1 nên điện áp đạt cực đại.`],
+      [`Muốn đèn sáng như vậy bằng nguồn điện không đổi thì cần nguồn ${so(U * Math.SQRT2, 0)} V.`, false, `Chỉ cần nguồn không đổi ${U} V, đúng bằng giá trị hiệu dụng.`]]}; }},
+{id: "th15", bai: 19, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét điện từ trường và sóng điện từ.",
+  y: [["Nơi có từ trường biến thiên theo thời gian thì xuất hiện điện trường xoáy.", true, "Điện trường xoáy có đường sức là những đường cong kín."],
+    ["Sóng Wi-Fi, ánh sáng và tia X truyền trong chân không với cùng tốc độ.", true, "Mọi sóng điện từ truyền trong chân không với tốc độ 3.10<sup>8</sup> m/s."],
+    ["Trong sóng điện từ, cảm ứng từ và cường độ điện trường tại một điểm vuông góc với nhau.", true, "Hai vectơ này vuông góc với nhau và cùng vuông góc với phương truyền."],
+    ["Khi sóng điện từ truyền từ không khí vào nước, tần số của nó giảm.", false, "Tần số không đổi. Tốc độ và bước sóng giảm."],
+    ["Tại một điểm có sóng điện từ, điện trường và từ trường biến thiên ngược pha.", false, "Tại mỗi điểm, điện trường và từ trường biến thiên cùng pha."],
+    ["Sóng điện từ không mang năng lượng vì không cần môi trường truyền.", false, "Sóng điện từ mang năng lượng, như ánh nắng làm nóng tấm pin mặt trời."]]})},
+
+/* ───────── VẬN DỤNG: trả lời ngắn ───────── */
+{id: "tv01", bai: 15, muc: 3, dang: "ngan", tao: r => {
+  const B = r.p([20, 40, 50, 60]), I = r.p([2, 3, 4, 5]), L = r.p([10, 15, 20, 25]), g = r.p([30, 45, 60]), dap = B * I * L / 100 * Math.sin(g * Math.PI / 180);
+  return {p: {B, I, L, g}, de: `Đoạn dây dẫn thẳng dài ${L} cm mang dòng điện ${I} A đặt trong từ trường đều có cảm ứng từ ${B} mT. Đoạn dây hợp với các đường sức từ góc ${g}°. Lực từ tác dụng lên đoạn dây là bao nhiêu mN?`,
+    dap, sole: 1, dv: "mN", giai: `F = BIL.sinθ = ${B} × ${I} × ${so(L / 100)} × sin${g}° ≈ ${so(dap, 1)} mN (B để ở đơn vị mT thì F tính ra mN).`}; }},
+{id: "tv02", bai: 15, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([120, 135, 150]), d = r.p([2, 3, 4, 5]), I = r.p([2, 2.5, 4]), L = r.p([5, 8, 10]), dap = d * 9.8 / (I * L * 10);
+  return {p: {m, d, I, L}, de: `Đặt nam châm lên cân điện tử, cho đoạn dây dẫn nằm ngang nằm giữa hai cực và vuông góc với đường sức từ. Phần dây nằm trong từ trường dài ${L} cm. Khi chưa có dòng điện, cân chỉ ${m} g. Khi dòng điện là ${so(I)} A, cân chỉ ${m + d} g. Lấy ${G98}. Cảm ứng từ giữa hai cực nam châm là bao nhiêu tesla?`,
+    dap, sole: 2, dv: "T", giai: `Lực từ làm số chỉ của cân tăng: F = (${m + d} − ${m}) × 10<sup>−3</sup> × 9,8 = ${so(d * .0098)} N.<br>B = F/(IL) = ${so(d * .0098)} : (${so(I)} × ${so(L / 100)}) ≈ ${so(dap, 2)} T.`}; }},
+{id: "tv03", bai: 15, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([8, 10, 12, 15]), L = r.p([20, 25, 40, 50]), B = r.p([0.1, 0.2, 0.25]), dap = m * 9.8 / (B * L * 10);
+  return {p: {m, L, B}, de: `Một đoạn dây dẫn nằm ngang dài ${L} cm, khối lượng ${m} g được treo bằng hai dây mềm nhẹ trong từ trường đều nằm ngang có cảm ứng từ ${so(B)} T, vuông góc với đoạn dây. Lấy ${G98}. Để lực căng của hai dây treo bằng không thì cường độ dòng điện qua đoạn dây phải bằng bao nhiêu ampe?`,
+    dap, sole: 2, dv: "A", giai: `Lực từ hướng lên cân bằng với trọng lực: BIL = mg.<br>I = ${so(m / 1000)} × 9,8 : (${so(B)} × ${so(L / 100)}) ≈ ${so(dap, 2)} A.`}; }},
+{id: "tv04", bai: 16, muc: 3, dang: "ngan", tao: r => {
+  const N = r.p([100, 150, 200]), S = r.p([20, 25, 30, 40]), B = r.p([0.2, 0.3, 0.5]), t = r.p([0.05, 0.1, 0.2]), g = r.p([0, 60]), dap = N * S * 1e-4 * B / t * (g ? .5 : 1);
+  return {p: {N, S, B, t, g}, de: `Một cuộn dây phẳng gồm ${N} vòng, mỗi vòng có diện tích ${S} cm<sup>2</sup>, đặt trong từ trường đều. Pháp tuyến của các vòng dây hợp với đường sức từ góc ${g}°. Cảm ứng từ giảm đều từ ${so(B)} T về 0 trong ${so(t)} s. Độ lớn suất điện động cảm ứng trong cuộn dây là bao nhiêu vôn?`,
+    dap, sole: 2, dv: "V", giai: `Độ biến thiên từ thông qua cuộn dây: ΔΦ = N.S.ΔB.cosα = ${N} × ${mu(S, "−4")} × ${so(B)} × cos${g}° = ${so(dap * t)} Wb.<br>e = ΔΦ/Δt = ${so(dap * t)} : ${so(t)} ≈ ${so(dap, 2)} V.`}; }},
+{id: "tv05", bai: 16, muc: 3, dang: "ngan", tao: r => {
+  const B = r.p([0.2, 0.4, 0.5]), L = r.p([20, 25, 30, 50]), v = r.p([3, 4, 5, 6]), R = r.p([0.5, 0.8, 1.5, 2]), dap = B * L / 100 * v / R;
+  return {p: {B, L, v, R}, de: `Thanh kim loại trượt đều với tốc độ ${v} m/s trên hai thanh ray song song cách nhau ${L} cm, trong từ trường đều ${so(B)} T vuông góc với mặt phẳng hai ray. Hai ray được nối với nhau qua điện trở ${so(R)} Ω. Bỏ qua điện trở của thanh và ray. Cường độ dòng điện cảm ứng trong mạch là bao nhiêu ampe?`,
+    dap, sole: 2, dv: "A", giai: `Mỗi giây, diện tích mạch thay đổi ${so(L / 100)} × ${v} = ${so(L * v / 100)} m<sup>2</sup>.<br>e = BLv = ${so(B)} × ${so(L / 100)} × ${v} = ${so(B * L * v / 100)} V.<br>I = e/R = ${so(B * L * v / 100)} : ${so(R)} ≈ ${so(dap, 2)} A.`}; }},
+{id: "tv06", bai: 17, muc: 3, dang: "ngan", tao: r => {
+  const N = r.p([50, 100, 200]), S = r.p([100, 200, 250]), B = r.p([0.1, 0.2, 0.4]), n = r.p([10, 20, 25, 50]), dap = N * B * S * 1e-4 * 2 * 3.14 * n;
+  return {p: {N, S, B, n}, de: `Khung dây phẳng gồm ${N} vòng, mỗi vòng có diện tích ${S} cm<sup>2</sup>, quay đều ${n} vòng mỗi giây quanh trục vuông góc với đường sức của từ trường đều ${so(B)} T. Lấy π = 3,14. Suất điện động cực đại trong khung là bao nhiêu vôn?`,
+    dap, sole: dap < 99.95 ? 1 : 0, dv: "V", giai: `ω = 2πf = 2 × 3,14 × ${n} = ${so(6.28 * n)} rad/s.<br>E<sub>0</sub> = NBSω = ${N} × ${so(B)} × ${so(S / 1e4)} × ${so(6.28 * n)} ≈ ${so(dap, dap < 99.95 ? 1 : 0)} V.`}; }},
+{id: "tv07", bai: 17, muc: 3, dang: "ngan", tao: r => {
+  const I = r.p([2, 3, 4]), R = r.p([20, 25, 40, 50]), t = r.p([2, 5, 10]), dap = I * I / 2 * R * t * 60 / 1000;
+  return {p: {I, R, t}, de: `Dòng điện xoay chiều có cường độ <b>cực đại</b> ${I} A chạy qua điện trở ${R} Ω trong ${t} phút. Nhiệt lượng toả ra trên điện trở là bao nhiêu kilôjun?`,
+    dap, sole: dap < 99.95 ? 1 : 0, dv: "kJ", giai: `I = I<sub>0</sub>/√2 nên I<sup>2</sup> = ${I}<sup>2</sup> : 2 = ${so(I * I / 2)} A<sup>2</sup>.<br>Q = I<sup>2</sup>Rt = ${so(I * I / 2)} × ${R} × ${t * 60} = ${so(dap * 1000)} J ≈ ${so(dap, dap < 99.95 ? 1 : 0)} kJ.`}; }},
+{id: "tv08", bai: 18, muc: 3, dang: "ngan", tao: r => {
+  const N = r.p([880, 1100, 1320, 2200]), U = r.p([5, 10, 15, 20]), dap = N * U / 220;
+  return {p: {N, U}, de: `Máy biến áp lí tưởng trong một bộ sạc có cuộn sơ cấp ${N} vòng, mắc vào điện áp hiệu dụng 220 V. Để điện áp hiệu dụng ở hai đầu cuộn thứ cấp để hở là ${U} V thì cuộn thứ cấp phải có bao nhiêu vòng?`,
+    dap, sole: 0, dv: "vòng", giai: `U<sub>1</sub>/U<sub>2</sub> = N<sub>1</sub>/N<sub>2</sub> nên N<sub>2</sub> = ${N} × ${U} : 220 = ${so(dap)} vòng.`}; }},
+{id: "tv09", bai: 19, muc: 3, dang: "ngan", tao: r => {
+  const f = r.p([88.5, 91, 93.1, 95.6, 99.9, 102.7, 104.5]), dap = 300 / f;
+  return {p: {f}, de: `Một đài phát thanh FM phát sóng ở tần số ${so(f)} MHz. Lấy ${TOC}. Bước sóng của sóng này trong không khí là bao nhiêu mét?`,
+    dap, sole: 2, dv: "m", giai: `λ = c/f = ${mu(3, 8)} : (${mu(so(f), 6)}) ≈ ${so(dap, 2)} m.`}; }},
+
+/* ───────── VẬN DỤNG: đúng/sai ───────── */
+{id: "tv10", bai: 15, muc: 3, dang: "ds", tao: r => {
+  const L = r.p([20, 25, 40]), B = r.p([0.2, 0.4, 0.5]), I = r.p([2, 3, 5]), P = 2, F = B * I * L / 100;
+  return {p: {L, B, I}, de: `Đoạn dây dẫn nằm ngang dài ${L} cm được treo dưới một lực kế, trong từ trường đều nằm ngang ${so(B)} T vuông góc với đoạn dây. Khi chưa có dòng điện, lực kế chỉ 2 N. Cho dòng điện ${I} A chạy qua đoạn dây.`,
+    y: [[`Lực từ tác dụng lên đoạn dây có độ lớn ${so(F)} N.`, true, `F = BIL = ${so(B)} × ${I} × ${so(L / 100)} = ${so(F)} N.`],
+      [`Nếu lực từ hướng xuống dưới thì lực kế chỉ ${so(P + F)} N.`, true, `Lực từ cùng chiều trọng lực: 2 + ${so(F)} = ${so(P + F)} N.`],
+      ["Đổi chiều dòng điện thì lực từ đổi chiều nhưng độ lớn không đổi.", true, "Độ lớn F = BIL không phụ thuộc chiều dòng điện."],
+      ["Lực từ tác dụng lên đoạn dây có phương nằm ngang.", false, "Lực từ vuông góc với cả đoạn dây và đường sức, mà hai phương này đều nằm ngang, nên lực từ thẳng đứng."],
+      ["Đổi chiều cả dòng điện lẫn từ trường thì lực từ đổi chiều.", false, "Đổi chiều cả hai thì lực từ giữ nguyên chiều."],
+      ["Xoay đoạn dây trong mặt phẳng ngang cho song song với đường sức thì số chỉ lực kế khác 2 N.", false, "Khi đó lực từ bằng không, lực kế chỉ đúng 2 N."]]}; }},
+{id: "tv11", bai: 16, muc: 3, dang: "ds", tao: r => {
+  const P = r.p([4, 6, 8]), R = r.p([2, 4, 5]), e1 = P / .2, e3 = P / .1;
+  return {p: {P, R}, de: `Đồ thị biểu diễn từ thông qua một khung dây kín có điện trở ${R} Ω theo thời gian.`,
+    hinh: doThi({duong: [{p: [[0, 0], [.2, P], [.4, P], [.5, 0]], cham: 1}], xm: .5, y0: 0, y1: 10, xl: "t (s)", yl: "Φ (mWb)", xt: [0, .1, .2, .3, .4, .5], yt: [2, 4, 6, 8]}),
+    y: [[`Từ 0 đến 0,2 s, suất điện động cảm ứng có độ lớn ${so(e1)} mV.`, true, `e = ΔΦ/Δt = ${P} : 0,2 = ${so(e1)} mV.`],
+      ["Từ 0,2 s đến 0,4 s, trong khung không có dòng điện cảm ứng.", true, "Từ thông không đổi nên suất điện động bằng không."],
+      [`Từ 0,4 s đến 0,5 s, cường độ dòng điện cảm ứng là ${so(e3 / R)} mA.`, true, `e = ${P} : 0,1 = ${so(e3)} mV, I = ${so(e3)} : ${R} = ${so(e3 / R)} mA.`],
+      ["Dòng điện cảm ứng lớn nhất trong khoảng từ 0,2 s đến 0,4 s vì khi đó từ thông lớn nhất.", false, "Suất điện động phụ thuộc tốc độ biến thiên của từ thông, không phụ thuộc từ thông lớn hay nhỏ."],
+      ["Dòng điện cảm ứng ở giai đoạn đầu và giai đoạn cuối cùng chiều.", false, "Từ thông tăng rồi giảm nên dòng điện cảm ứng ngược chiều nhau."],
+      ["Suất điện động ở giai đoạn đầu và giai đoạn cuối có độ lớn bằng nhau.", false, `Độ lớn lần lượt là ${so(e1)} mV và ${so(e3)} mV, vì thời gian biến thiên khác nhau.`]]}; }},
+{id: "tv12", bai: 17, muc: 3, dang: "ds", tao: r => {
+  const I = r.p([2, 3, 4]), R = r.p([20, 30, 50]);
+  return {p: {I, R}, de: `Dòng điện xoay chiều i = ${I}√2cos(100πt) (A), t tính bằng giây, chạy qua điện trở thuần ${R} Ω.`,
+    y: [[`Điện áp hiệu dụng hai đầu điện trở là ${I * R} V.`, true, `U = IR = ${I} × ${R} = ${I * R} V.`],
+      [`Công suất toả nhiệt trung bình trên điện trở là ${I * I * R} W.`, true, `P = I<sup>2</sup>R = ${I}<sup>2</sup> × ${R} = ${I * I * R} W.`],
+      ["Điện áp hai đầu điện trở và dòng điện đạt cực đại cùng lúc.", true, "Với điện trở thuần, u = iR tại mọi thời điểm nên cùng pha."],
+      ["Chu kì của dòng điện là 0,01 s.", false, "T = 2π/ω = 2π : 100π = 0,02 s."],
+      [`Công suất toả nhiệt trung bình là ${2 * I * I * R} W.`, false, `Đó là công suất tức thời cực đại. Công suất trung bình dùng giá trị hiệu dụng, bằng ${I * I * R} W.`],
+      [`Ampe kế xoay chiều mắc nối tiếp chỉ ${so(I * Math.SQRT2, 2)} A.`, false, `Ampe kế chỉ giá trị hiệu dụng ${I} A.`]]}; }},
+{id: "tv13", bai: 18, muc: 3, dang: "ds", tao: r => {
+  const P = r.p([200, 400, 500]), R = r.p([5, 8, 10]), I = P / 10, h = I * I * R / 1000, k = h / P * 100;
+  return {p: {P, R}, de: `Một trạm phát truyền đi công suất ${P} kW bằng đường dây có điện trở tổng cộng ${R} Ω, điện áp hiệu dụng ở đầu đường dây là 10 kV. Coi điện áp và dòng điện cùng pha.`,
+    y: [[`Cường độ dòng điện hiệu dụng trên đường dây là ${I} A.`, true, `I = P/U = ${P} : 10 = ${I} A.`],
+      [`Công suất hao phí trên đường dây là ${so(h)} kW.`, true, `I<sup>2</sup>R = ${I}<sup>2</sup> × ${R} = ${so(h * 1000)} W = ${so(h)} kW.`],
+      [`Nếu tăng điện áp ở đầu đường dây lên 20 kV thì hao phí còn ${so(h / 4)} kW.`, true, "U tăng 2 lần thì I giảm 2 lần, hao phí giảm 4 lần."],
+      [`Hao phí chiếm ${so(2 * k)}% công suất truyền đi.`, false, `${so(h)} : ${P} = ${so(k)}%.`],
+      ["Để tăng điện áp trước khi truyền tải, người ta dùng máy biến áp có số vòng cuộn thứ cấp ít hơn cuộn sơ cấp.", false, "Muốn tăng áp thì cuộn thứ cấp phải có nhiều vòng hơn cuộn sơ cấp."],
+      ["Dùng dây dẫn có tiết diện nhỏ hơn thì hao phí giảm.", false, "Tiết diện nhỏ làm điện trở tăng nên hao phí tăng."]]}; }},
+{id: "tv14", bai: 18, muc: 3, dang: "ds", tao: () => ({
+  de: "Bếp từ có một cuộn dây đặt dưới mặt kính, được cấp dòng điện xoay chiều tần số cao. Khi đặt nồi có đáy bằng thép lên bếp, nồi nóng lên.",
+  y: [["Từ trường biến thiên của cuộn dây sinh ra dòng điện xoáy trong đáy nồi.", true, "Từ thông qua đáy nồi biến thiên nên có dòng điện cảm ứng khép kín trong khối kim loại."],
+    ["Đáy nồi nóng lên chủ yếu nhờ tác dụng nhiệt của dòng điện xoáy.", true, "Dòng điện xoáy chạy trong đáy nồi có điện trở nên toả nhiệt."],
+    ["Nồi đất nung không có đế kim loại thì không nóng lên trên bếp từ.", true, "Đất nung không dẫn điện nên không có dòng điện xoáy."],
+    ["Mặt kính của bếp nóng lên trước rồi truyền nhiệt cho nồi.", false, "Kính không dẫn điện nên không có dòng điện xoáy. Kính nóng lên là do nồi truyền nhiệt xuống."],
+    ["Có thể cấp dòng điện không đổi cho cuộn dây mà nồi vẫn nóng như cũ.", false, "Dòng điện không đổi tạo từ trường không đổi, không có dòng điện cảm ứng."],
+    ["Lõi thép máy biến áp được đúc thành khối đặc để làm tăng dòng điện xoáy như ở bếp từ.", false, "Lõi thép gồm nhiều lá mỏng cách điện để làm giảm dòng điện xoáy, tránh hao phí."]]})},
+
+/* ───────── VẬN DỤNG: nhiều lựa chọn ───────── */
+{id: "tv15", bai: 15, muc: 3, dang: "chon", tao: r => {
+  const a = r.p([2, 3, 4, 5]), L = r.p([5, 10, 20]), B = a / L * 100;
+  return {p: {a, L}, de: `Đồ thị biểu diễn lực từ tác dụng lên đoạn dây dài ${L} cm theo cường độ dòng điện. Đoạn dây đặt vuông góc với đường sức của từ trường đều. Cảm ứng từ là`,
+    hinh: doThi({duong: [{p: [[0, 0], [5, 5 * a]]}], diem: [[4, 4 * a]], giong: [[4, 4 * a]], xm: 5, y0: 0, y1: 6 * a, xl: "I (A)", yl: "F (mN)", xt: [0, 1, 2, 3, 4, 5], yt: [a, 2 * a, 3 * a, 4 * a, 5 * a]}),
+    chon: [[`${so(B)} mT.`], [`${a} mT.`, "Đó là hệ số góc F/I. Em cần chia thêm cho chiều dài L."], [`${so(4 * B)} mT.`, "Em quên chia cho cường độ dòng điện."], [`${so(B / 100)} mT.`, "Em quên đổi cm sang m."]],
+    giai: `Tại I = 4 A, F = ${4 * a} mN.<br>B = F/(IL) = ${4 * a} : (4 × ${so(L / 100)}) = ${so(B)} mT.`}; }},
+{id: "tv16", bai: 16, muc: 3, dang: "chon", tao: r => {
+  const N = r.p([50, 100, 200]), S = r.p([10, 20, 30]), b = r.p([20, 40, 80]), e = N * S * 1e-4 * b / .2;
+  return {p: {N, S, b}, de: `Cuộn dây ${N} vòng, mỗi vòng có diện tích ${S} cm<sup>2</sup>, đặt vuông góc với đường sức từ. Cảm ứng từ thay đổi theo đồ thị. Độ lớn suất điện động cảm ứng trong cuộn dây là`,
+    hinh: doThi({duong: [{p: [[0, b], [.2, 2 * b]], cham: 1}], giong: [[.2, 2 * b]], xm: .25, y0: 0, y1: 2.5 * b, xl: "t (s)", yl: "B (mT)", xt: [0, .1, .2], yt: [b, 2 * b]}),
+    chon: [[`${so(e)} mV.`], [`${so(2 * e)} mV.`, "Em lấy giá trị cuối của B. Phải lấy độ biến thiên ΔB."], [`${so(e / N)} mV.`, "Đó là suất điện động trong một vòng dây, em quên nhân số vòng."], [`${so(e * .2)} mV.`, "Em quên chia cho thời gian biến thiên 0,2 s."]],
+    giai: `ΔB = ${2 * b} − ${b} = ${b} mT trong 0,2 s.<br>e = NS.ΔB/Δt = ${N} × ${mu(S, "−4")} × ${b} : 0,2 = ${so(e)} mV.`}; }},
+{id: "tv17", bai: 17, muc: 3, dang: "chon", tao: r => {
+  const T = r.p([10, 20, 40]), U = r.p([100, 200, 300]), w = 2000 / T, b = (A, o, p = "") => `u = ${A}cos(${o}πt${p}) (V)`;
+  return {p: {T, U}, de: "Đồ thị biểu diễn một điện áp xoay chiều theo thời gian. Biểu thức của điện áp (t tính bằng giây) là",
+    hinh: doThi({duong: [{p: cong(t => U * Math.cos(2 * Math.PI * t / T), 0, 1.5 * T, 80)}], khong: 1, xm: 1.5 * T, y0: -U * 1.2, y1: U * 1.2, xl: "t (ms)", yl: "u (V)", xt: [0, T / 2, T, 1.5 * T], yt: [-U, 0, U]}),
+    chon: [[b(U, w)], [b(U, w / 2), `Em lấy ω = π/T. Phải là ω = 2π/T.`], [b(U, w, " + π/2"), "Tại t = 0 điện áp đang cực đại, nên pha ban đầu bằng 0."], [b(U + "√2", w), "Giá trị đọc trên đỉnh đồ thị đã là giá trị cực đại, không nhân thêm √2."]],
+    giai: `Đỉnh đồ thị: U<sub>0</sub> = ${U} V. Chu kì T = ${T} ms = ${so(T / 1000)} s nên ω = 2π/T = ${w}π rad/s.<br>Tại t = 0, u = U<sub>0</sub> nên pha ban đầu bằng 0.`}; }},
+{id: "tv18", bai: 18, muc: 3, dang: "chon", tao: r => {
+  const [x, k] = r.p([[20, 2], [16, 2], [18, 3], [16, 4], [20, 5], [10, 2]]);
+  return {p: {x, k}, de: `Khi truyền tải điện, hao phí trên đường dây chiếm ${x}% công suất truyền đi. Giữ nguyên công suất truyền đi và đường dây, tăng điện áp ở đầu đường dây lên ${k} lần. Hao phí lúc này chiếm`,
+    chon: [[`${so(x / k / k, 2).replace(/,?0+$/, "")}%.`], [`${so(x / k)}%.`, "Hao phí giảm theo bình phương của số lần tăng điện áp."], [`${x}%.`, "Hao phí thay đổi vì cường độ dòng điện trên đường dây đã giảm."], [`${x * k}%.`, "Tăng điện áp thì hao phí giảm, không tăng."]],
+    giai: `U tăng ${k} lần thì hao phí giảm ${k * k} lần: ${x}% : ${k * k} = ${so(x / k / k, 2).replace(/,?0+$/, "")}%.`}; }},
+{id: "tv19", bai: 19, muc: 3, dang: "chon", tao: r => {
+  const t = r.p([0.1, 0.2, 0.3, 0.4, 0.6]), d = 150 * t;
+  return {p: {t}, de: `Ra-đa phát một xung sóng điện từ và nhận được xung phản xạ từ máy bay sau ${so(t)} ms. Lấy ${TOC}. Khoảng cách từ ra-đa đến máy bay là`,
+    chon: [[`${so(d)} km.`], [`${so(2 * d)} km.`, "Đó là quãng đường cả đi và về. Phải chia 2."], [`${so(d / 2)} km.`, "Em chia 2 hai lần."], [`${so(1000 * d)} km.`, "Em nhầm đơn vị: kết quả này tính bằng mét."]],
+    giai: `Quãng đường đi và về: ${mu(3, 8)} × ${mu(so(t), "−3")} = ${so(2 * d)}.10<sup>3</sup> m.<br>Khoảng cách: ${so(2 * d)} : 2 = ${so(d)} km.`}; }}
+);
+
+/* Bộ câu hỏi Chương IV. Vật lí hạt nhân (Bài 21 đến Bài 24). Cách viết câu: xem đầu tệp cau-hoi.js.
+   hn(A, Z, X): kí hiệu hạt nhân, số khối A ở trên, số hiệu Z ở dưới. */
+const hn = (A, Z, X) => `<span class="hn"><sup>${A}</sup><sub>${Z}</sub></span>${X}`;
+const UC = "1u.c<sup>2</sup> = 931,5 MeV", NAV = "N<sub>A</sub> = " + mu("6,02", 23) + " mol<sup>−1</sup>", mpn = "m<sub>p</sub> = 1,0073u, m<sub>n</sub> = 1,0087u";
+CAU_HOI.push(
+/* ───────── NHẬN BIẾT ───────── */
+{id: "bn01", bai: 21, muc: 1, dang: "chon", tao: () => ({
+  de: "Hạt nhân nguyên tử được cấu tạo từ các hạt",
+  chon: [["proton và neutron."], ["proton và electron.", "Electron chuyển động ở lớp vỏ, bên ngoài hạt nhân."], ["neutron và electron.", "Electron chuyển động ở lớp vỏ, bên ngoài hạt nhân."], ["proton, neutron và electron.", "Đó là cấu tạo của cả nguyên tử."]],
+  giai: "Proton và neutron gọi chung là nucleon. Số nucleon trong hạt nhân là số khối A."})},
+{id: "bn02", bai: 21, muc: 1, dang: "chon", tao: r => {
+  const [A, Z, X] = r.p([[235, 92, "U"], [60, 27, "Co"], [131, 53, "I"], [23, 11, "Na"], [56, 26, "Fe"], [210, 84, "Po"], [27, 13, "Al"]]);
+  return {p: {A, Z}, de: `Số neutron trong hạt nhân ${hn(A, Z, X)} là`,
+    chon: [[`${A - Z}.`], [`${Z}.`, "Đó là số proton."], [`${A}.`, "Đó là số khối, tức tổng số proton và neutron."], [`${A + Z}.`, "Phải lấy số khối trừ số proton."]],
+    giai: `Số neutron: N = A − Z = ${A} − ${Z} = ${A - Z}.`}; }},
+{id: "bn03", bai: 21, muc: 1, dang: "chon", tao: () => ({
+  de: "Các đồng vị của cùng một nguyên tố có hạt nhân",
+  chon: [["cùng số proton, khác số neutron."], ["cùng số neutron, khác số proton.", "Khác số proton là khác nguyên tố."], ["cùng số khối, khác số proton.", "Khác số proton là khác nguyên tố."], ["cùng số proton và cùng số neutron.", "Khi đó là cùng một loại hạt nhân."]],
+  giai: `Ví dụ carbon có các đồng vị ${hn(12, 6, "C")}, ${hn(13, 6, "C")}, ${hn(14, 6, "C")}: cùng 6 proton nhưng số neutron là 6, 7, 8.`})},
+{id: "bn04", bai: 21, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong thí nghiệm bắn hạt α vào lá vàng mỏng, hầu hết hạt α đi thẳng qua lá vàng. Kết quả này chứng tỏ",
+  chon: [["phần lớn không gian bên trong nguyên tử là trống rỗng."], ["nguyên tử vàng không có hạt nhân.", "Một số ít hạt α bị bật ngược lại chứng tỏ có hạt nhân."], ["hạt α không mang điện.", "Hạt α mang điện tích +2e."], ["hạt nhân vàng mang điện tích âm.", "Hạt nhân mang điện tích dương nên đẩy hạt α."]],
+  giai: "Hạt nhân rất nhỏ so với nguyên tử, nên chỉ một số rất ít hạt α tới gần hạt nhân và bị lệch mạnh."})},
+{id: "bn05", bai: 22, muc: 1, dang: "chon", tao: () => ({
+  de: "Đại lượng đặc trưng cho mức độ bền vững của hạt nhân là",
+  chon: [["năng lượng liên kết riêng."], ["năng lượng liên kết.", "Hạt nhân nặng có năng lượng liên kết lớn nhưng chưa chắc bền hơn. Phải chia cho số nucleon."], ["số khối.", "Hạt nhân có số khối rất lớn lại kém bền."], ["điện tích hạt nhân.", "Điện tích không cho biết mức độ bền vững."]],
+  giai: "Năng lượng liên kết riêng là năng lượng liên kết tính cho một nucleon. Giá trị này càng lớn, hạt nhân càng bền vững."})},
+{id: "bn06", bai: 22, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong phản ứng hạt nhân, đại lượng nào sau đây <b>không</b> được bảo toàn?",
+  chon: [["Tổng khối lượng nghỉ của các hạt."], ["Tổng số nucleon.", "Số khối (số nucleon) được bảo toàn."], ["Tổng điện tích.", "Điện tích được bảo toàn."], ["Tổng động lượng.", "Động lượng được bảo toàn."]],
+  giai: "Tổng khối lượng trước và sau phản ứng khác nhau. Phần chênh lệch tương ứng với năng lượng toả ra hoặc thu vào."})},
+{id: "bn07", bai: 22, muc: 1, dang: "chon", tao: r => {
+  const p = r.b(), H = "phản ứng phân hạch.", N = "phản ứng nhiệt hạch (tổng hợp hạt nhân).";
+  return {de: p ? "Một hạt nhân nặng hấp thụ neutron rồi vỡ thành hai hạt nhân có số khối trung bình, kèm theo vài neutron. Đó là" : "Hai hạt nhân rất nhẹ kết hợp thành một hạt nhân nặng hơn ở nhiệt độ rất cao. Đó là",
+    chon: [[p ? H : N], [p ? N : H, p ? "Nhiệt hạch là các hạt nhân nhẹ kết hợp lại." : "Phân hạch là hạt nhân nặng vỡ ra."], ["quá trình phóng xạ α.", "Phóng xạ α là hạt nhân tự phát ra hạt α."], ["phản ứng hoá học.", "Phản ứng hoá học chỉ thay đổi lớp vỏ electron, không làm biến đổi hạt nhân."]],
+    giai: "Phân hạch: hạt nhân nặng vỡ ra. Nhiệt hạch: các hạt nhân nhẹ kết hợp lại. Cả hai đều toả năng lượng."}; }},
+{id: "bn08", bai: 22, muc: 1, dang: "chon", tao: () => ({
+  de: "Hệ thức Einstein liên hệ giữa khối lượng m và năng lượng E tương ứng (c là tốc độ ánh sáng trong chân không) là",
+  chon: [["E = mc<sup>2</sup>."], ["E = mc.", "Đơn vị không khớp: kg.m/s không phải là jun."], ["E = m<sup>2</sup>c.", "Khối lượng có số mũ 1, tốc độ có số mũ 2."], ["E = mc<sup>2</sup>/2.", "Hệ số 1/2 có trong công thức động năng, không có ở đây."]],
+  giai: "Khối lượng 1u tương ứng với năng lượng khoảng 931,5 MeV."})},
+{id: "bn09", bai: 23, muc: 1, dang: "chon", tao: () => ({
+  de: "Hiện tượng phóng xạ của một hạt nhân",
+  chon: [["có tính tự phát và ngẫu nhiên."], ["xảy ra nhanh hơn khi đun nóng mẫu chất.", "Phóng xạ không phụ thuộc nhiệt độ."], ["chỉ xảy ra khi có neutron bắn vào.", "Phóng xạ là quá trình tự phát, không cần tác động bên ngoài."], ["dừng lại khi nén mẫu chất ở áp suất cao.", "Phóng xạ không phụ thuộc áp suất."]],
+  giai: "Phóng xạ là quá trình phân rã tự phát của hạt nhân không bền. Không thể biết trước một hạt nhân cụ thể phân rã lúc nào."})},
+{id: "bn10", bai: 23, muc: 1, dang: "chon", tao: r => {
+  const L = [["α", `các hạt nhân helium ${hn(4, 2, "He")}.`], ["β<sup>−</sup>", "các electron."], ["β<sup>+</sup>", "các positron."], ["γ", "sóng điện từ có bước sóng rất ngắn."]], i = r.n(0, 3, 1);
+  return {p: {i}, de: `Bản chất của tia phóng xạ ${L[i][0]} là`, chon: [[L[i][1]], ...L.filter((_, j) => j !== i).map(([t, b]) => [b, `Đó là tia ${t}.`])],
+    giai: `Tia ${L[i][0]} là ${L[i][1]}`}; }},
+{id: "bn11", bai: 23, muc: 1, dang: "chon", tao: () => ({
+  de: "Chu kì bán rã của một chất phóng xạ là khoảng thời gian để",
+  chon: [["một nửa số hạt nhân ban đầu bị phân rã."], ["toàn bộ số hạt nhân bị phân rã.", "Sau mỗi chu kì chỉ có một nửa số hạt nhân còn lại bị phân rã."], ["khối lượng nguyên tử giảm một nửa.", "Số hạt nhân giảm một nửa, không phải khối lượng của từng nguyên tử."], ["một hạt nhân vỡ thành hai nửa.", "Đó là phân hạch, không phải bán rã."]],
+  giai: "Sau mỗi chu kì bán rã T, số hạt nhân phóng xạ còn lại bằng một nửa số có ở đầu chu kì đó."})},
+{id: "bn12", bai: 23, muc: 1, dang: "chon", tao: () => ({
+  de: "Trong hệ SI, đơn vị của độ phóng xạ là",
+  chon: [["becquerel (Bq)."], ["electronvolt (eV).", "Electronvolt là đơn vị năng lượng."], ["đơn vị khối lượng nguyên tử (u).", "u là đơn vị khối lượng."], ["giây (s).", "Giây là đơn vị thời gian, dùng cho chu kì bán rã."]],
+  giai: "1 Bq = 1 phân rã trong một giây."})},
+{id: "bn13", bai: 24, muc: 1, dang: "chon", tao: () => ({
+  de: "Nhà máy điện hạt nhân hiện nay lấy năng lượng từ",
+  chon: [["phản ứng phân hạch có kiểm soát."], ["phản ứng phân hạch không kiểm soát.", "Đó là trường hợp bom nguyên tử."], ["phản ứng nhiệt hạch.", "Chưa có nhà máy điện nhiệt hạch nào vận hành thương mại."], ["phản ứng đốt cháy uranium trong oxygen.", "Năng lượng đến từ biến đổi hạt nhân, không phải phản ứng cháy."]],
+  giai: "Trong lò phản ứng, các thanh điều khiển hấp thụ bớt neutron để giữ phản ứng dây chuyền ổn định."})},
+{id: "bn14", bai: 24, muc: 1, dang: "chon", tao: () => ({
+  de: "Để giảm liều chiếu khi phải làm việc gần nguồn phóng xạ, cách làm nào sau đây <b>sai</b>?",
+  chon: [["Đứng gần nguồn hơn để làm cho nhanh."], ["Rút ngắn thời gian ở gần nguồn.", "Đây là cách làm đúng: thời gian càng ngắn, liều chiếu càng nhỏ."], ["Dùng tấm chì che chắn giữa người và nguồn.", "Đây là cách làm đúng: chì hấp thụ tốt tia phóng xạ."], ["Dùng dụng cụ gắp dài để thao tác từ xa.", "Đây là cách làm đúng: càng xa nguồn, liều chiếu càng nhỏ."]],
+  giai: "Ba nguyên tắc an toàn: giảm thời gian tiếp xúc, tăng khoảng cách tới nguồn và dùng vật che chắn."})},
+
+/* ───────── THÔNG HIỂU ───────── */
+{id: "bh01", bai: 21, muc: 2, dang: "chon", tao: r => {
+  const [A1, X1, A2, X2, k] = r.p([[27, "Al", 216, "Po", 2], [8, "Li", 216, "Po", 3], [27, "Mg", 64, "Cu", 4 / 3], [16, "O", 128, "Te", 2], [4, "He", 108, "Ag", 3], [4, "He", 32, "S", 2]].filter(x => x[4] % 1 === 0));
+  return {p: {A1, A2}, de: `Bán kính hạt nhân tính gần đúng theo công thức R = ${mu("1,2", "−15")}.A<sup>1/3</sup> (m). Bán kính hạt nhân <sup>${A2}</sup>${X2} (A = ${A2}) lớn gấp mấy lần bán kính hạt nhân <sup>${A1}</sup>${X1} (A = ${A1})?`,
+    chon: [[`${k} lần.`], [`${k ** 3} lần.`, "Đó là tỉ số hai số khối. Phải lấy căn bậc ba."], [`${k ** 2} lần.`, "Số mũ là 1/3, không phải 2/3."], [`${so(k ** 1.5, 1)} lần.`, "Em lấy căn bậc hai. Phải lấy căn bậc ba."]],
+    giai: `Tỉ số số khối: ${A2} : ${A1} = ${k ** 3}. Tỉ số bán kính là căn bậc ba của ${k ** 3}, bằng ${k}.`}; }},
+{id: "bh02", bai: 22, muc: 2, dang: "chon", tao: r => {
+  const L = {n: [1, 0, "n"], p: [1, 1, "p"], a: [4, 2, "He"], d: [2, 1, "H"], b: [0, -1, "e"]}, v = k => hn(L[k][0], so(L[k][1]), L[k][2]);
+  const T = {n: "neutron", p: "proton", a: "hạt α", d: "deuteri", b: "electron"};
+  const [t, x, ds] = r.p([
+    [`${v("a")} + ${hn(27, 13, "Al")} → ${hn(30, 15, "P")} + X`, "n", [[31, 15], [30, 15]]], [`${v("a")} + ${hn(14, 7, "N")} → ${hn(17, 8, "O")} + X`, "p", [[18, 9], [17, 8]]],
+    [`${v("p")} + ${hn(9, 4, "Be")} → ${hn(6, 3, "Li")} + X`, "a", [[10, 5], [6, 3]]], [`${v("d")} + ${hn(3, 1, "H")} → ${v("a")} + X`, "n", [[5, 2], [4, 2]]],
+    [`${v("n")} + ${hn(6, 3, "Li")} → ${hn(3, 1, "H")} + X`, "a", [[7, 3], [3, 1]]], [`${hn(14, 6, "C")} → ${hn(14, 7, "N")} + X`, "b", [[14, 6], [14, 7]]]]);
+  const kt = Object.keys(L).filter(k => k !== x && !(x === "n" && k === "b")).slice(0, 3);
+  return {p: {x, ds}, de: `Cho phản ứng hạt nhân: ${t}. Hạt X là`,
+    chon: [[`${T[x]}.`], ...kt.map(k => [`${T[k]}.`, `Hạt này có A = ${L[k][0]}, Z = ${so(L[k][1])}, không thoả mãn bảo toàn số khối và điện tích.`])],
+    giai: `Bảo toàn số khối: A = ${ds[0][0]} − ${ds[1][0]} = ${L[x][0]}.<br>Bảo toàn điện tích: Z = ${ds[0][1]} − ${ds[1][1]} = ${so(L[x][1])}. X là ${T[x]}.`}; }},
+{id: "bh03", bai: 22, muc: 2, dang: "chon", tao: r => {
+  const D = r.x([[4, "He", 28.3], [16, "O", 127.6], [56, "Fe", 492.3], [235, "U", 1783.8], [7, "Li", 39.2], [12, "C", 92.2]]).slice(0, 4), e = D.map(x => x[2] / x[0]), nhat = r.b(), i = e.indexOf(nhat ? Math.max(...e) : Math.min(...e)), T = x => `<sup>${x[0]}</sup>${x[1]}.`;
+  return {p: {D, nhat}, de: `Dựa vào bảng, hạt nhân nào <b>${nhat ? "bền vững nhất" : "kém bền vững nhất"}</b>?`,
+    hinh: bang(["Hạt nhân", "Năng lượng liên kết (MeV)"], D.map(x => [`<sup>${x[0]}</sup>${x[1]}`, so(x[2])])),
+    chon: [[T(D[i])], ...D.filter((_, j) => j !== i).map(x => [T(x), `Năng lượng liên kết riêng: ${so(x[2])} : ${x[0]} ≈ ${so(x[2] / x[0], 2)} MeV/nucleon, không phải giá trị ${nhat ? "lớn" : "nhỏ"} nhất.`])],
+    giai: `Chia năng lượng liên kết cho số khối A. <sup>${D[i][0]}</sup>${D[i][1]} có ${so(D[i][2])} : ${D[i][0]} ≈ ${so(e[i], 2)} MeV/nucleon, ${nhat ? "lớn" : "nhỏ"} nhất trong bốn hạt nhân.`}; }},
+{id: "bh04", bai: 23, muc: 2, dang: "chon", tao: r => {
+  const [t, A, Z, X, a, z] = r.p([["α", 210, 84, "Po", -4, -2], ["α", 226, 88, "Ra", -4, -2], ["β<sup>−</sup>", 14, 6, "C", 0, 1], ["β<sup>−</sup>", 60, 27, "Co", 0, 1], ["β<sup>−</sup>", 131, 53, "I", 0, 1], ["β<sup>+</sup>", 18, 9, "F", 0, -1], ["β<sup>+</sup>", 22, 11, "Na", 0, -1]]), f = (p, n) => `${p} proton và ${n} neutron.`, A2 = A + a, Z2 = Z + z;
+  const c = [f(Z2, A2 - Z2), f(Z - z, A2 - Z + z), f(Z, A - Z), f(Z2, A - Z)];
+  return {p: {A, Z, a, z}, de: `Hạt nhân ${hn(A, Z, X)} phóng xạ ${t}. Hạt nhân con có`,
+    chon: [[c[0]], [c[1], "Em nhầm chiều thay đổi của số proton."], [c[2], "Đó là số proton và neutron của hạt nhân mẹ."], [c[3], "Em quên tính sự thay đổi của số neutron."]],
+    giai: `${t === "α" ? "Phóng xạ α làm A giảm 4, Z giảm 2" : z > 0 ? "Phóng xạ β<sup>−</sup> giữ nguyên A, Z tăng 1" : "Phóng xạ β<sup>+</sup> giữ nguyên A, Z giảm 1"}.<br>Hạt nhân con có A = ${A2}, Z = ${Z2}, số neutron ${A2} − ${Z2} = ${A2 - Z2}.`}; }},
+{id: "bh05", bai: 23, muc: 2, dang: "chon", tao: r => {
+  const n = r.p([2, 3, 4]), con = r.b(), P = 2 ** n, T = r.p([8, 15, 30]);
+  return {p: {n, con, T}, de: `Chất phóng xạ X có chu kì bán rã ${T} ngày. Sau ${n * T} ngày, tỉ lệ số hạt nhân X <b>${con ? "còn lại" : "đã phân rã"}</b> so với ban đầu là`,
+    chon: [[con ? `1/${P}.` : `${P - 1}/${P}.`], [con ? `${P - 1}/${P}.` : `1/${P}.`, con ? "Đó là phần đã phân rã." : "Đó là phần còn lại."], [`1/${2 * n === P ? 2 * n + 2 : 2 * n}.`, "Số hạt nhân giảm một nửa sau mỗi chu kì, không giảm đều theo thời gian."], [`1/${2 * P}.`, "Em tính thừa một chu kì."]],
+    giai: `${n * T} ngày = ${n} chu kì. Còn lại (1/2)<sup>${n}</sup> = 1/${P}${con ? "" : `, đã phân rã ${P - 1}/${P}`}.`}; }},
+{id: "bh06", bai: 23, muc: 2, dang: "chon", tao: () => ({
+  de: "Sắp xếp các tia phóng xạ theo khả năng đâm xuyên <b>tăng dần</b>:",
+  chon: [["α, β, γ."], ["γ, β, α.", "Đây là thứ tự giảm dần."], ["α, γ, β.", "Tia γ đâm xuyên mạnh hơn tia β."], ["β, α, γ.", "Tia α bị một tờ giấy chặn lại, yếu hơn tia β."]],
+  giai: "Tờ giấy chặn được tia α, tấm nhôm dày vài milimét chặn được tia β, còn tia γ cần lớp chì dày để giảm bớt."})},
+{id: "bh07", bai: 22, muc: 2, dang: "chon", tao: () => ({
+  de: "Phản ứng nhiệt hạch chỉ xảy ra ở nhiệt độ rất cao vì các hạt nhân cần",
+  chon: [["có động năng đủ lớn để thắng lực đẩy tĩnh điện và lại gần nhau."], ["nở to ra để dễ va chạm với nhau.", "Kích thước hạt nhân không tăng theo nhiệt độ."], ["mất hết điện tích dương trước khi kết hợp.", "Điện tích hạt nhân không mất đi, tổng điện tích được bảo toàn."], ["được cung cấp thêm neutron từ bên ngoài.", "Đó là điều kiện để gây phản ứng phân hạch."]],
+  giai: "Các hạt nhân đều mang điện dương nên đẩy nhau. Chúng phải tới rất gần nhau thì lực hạt nhân mới kéo chúng lại."})},
+{id: "bh08", bai: 23, muc: 2, dang: "chon", tao: r => {
+  const T = r.p([2, 4, 5, 6, 8]), N = r.p([8, 16]);
+  return {p: {T}, de: "Đồ thị biểu diễn số hạt nhân còn lại của một mẫu chất phóng xạ theo thời gian. Chu kì bán rã của chất này là",
+    hinh: doThi({duong: [{p: cong(t => N * 2 ** (-t / T), 0, 4 * T, 70)}], diem: [[2 * T, N / 4]], giong: [[2 * T, N / 4]], xm: 4 * T, y0: 0, y1: N * 1.12, xl: "t (ngày)", yl: "N (10¹⁸ hạt)", xt: [0, T, 2 * T, 3 * T, 4 * T], yt: [N / 4, N / 2, N]}),
+    chon: [[`${T} ngày.`], [`${2 * T} ngày.`, "Lúc này chỉ còn 1/4 số hạt nhân, tức là đã qua hai chu kì."], [`${4 * T} ngày.`, "Đó là toàn bộ thời gian trên đồ thị."], [`${so(T / 2)} ngày.`, "Lúc này số hạt nhân còn lại nhiều hơn một nửa."]],
+    giai: `Ban đầu N = ${N}. Số hạt nhân còn một nửa, tức ${N / 2}, tại t = ${T} ngày.`}; }},
+{id: "bh09", bai: 24, muc: 2, dang: "chon", tao: () => ({
+  de: "Trong y học hạt nhân, người ta tiêm dược chất phóng xạ vào cơ thể để chụp ảnh. Nên chọn đồng vị có",
+  chon: [["chu kì bán rã ngắn, cỡ vài giờ."], ["chu kì bán rã rất dài, cỡ nghìn năm.", "Chất phóng xạ sẽ tồn tại lâu trong cơ thể, gây hại kéo dài."], ["chỉ phát ra tia α.", "Tia α không ra được khỏi cơ thể nên máy không ghi được, lại gây hại mạnh cho tế bào gần đó."], ["độ phóng xạ không đổi theo thời gian.", "Độ phóng xạ của mọi chất phóng xạ đều giảm theo thời gian."]],
+  giai: "Chu kì bán rã đủ dài để kịp chụp ảnh nhưng đủ ngắn để độ phóng xạ trong cơ thể giảm nhanh sau đó. Ví dụ technetium-99m có chu kì khoảng 6 giờ."})},
+{id: "bh10", bai: 21, muc: 2, dang: "chon", tao: r => {
+  const [A, Z, X, B, Y, W] = r.p([[14, 6, "C", 14, 7, "N"], [40, 18, "Ar", 40, 20, "Ca"], [3, 1, "H", 3, 2, "He"], [40, 19, "K", 40, 18, "Ar"]]);
+  return {p: {A, Z, B, Y}, de: `So sánh hai hạt nhân ${hn(A, Z, X)} và ${hn(B, Y, W)}. Phát biểu nào đúng?`,
+    chon: [["Hai hạt nhân có cùng số nucleon."], ["Hai hạt nhân là đồng vị của nhau.", "Đồng vị phải có cùng số proton."], ["Hai hạt nhân có cùng số neutron.", `Số neutron lần lượt là ${A - Z} và ${B - Y}.`], ["Hai hạt nhân có cùng điện tích.", `Điện tích lần lượt là +${Z}e và +${Y}e.`]],
+    giai: `Cả hai có số khối A = ${A}, tức cùng số nucleon. Số proton khác nhau (${Z} và ${Y}) nên không phải đồng vị.`}; }},
+{id: "bh11", bai: 21, muc: 2, dang: "ds", tao: r => {
+  const [A, Z, X, t] = r.p([[60, 27, "Co", "cobalt"], [131, 53, "I", "iodine"], [23, 11, "Na", "sodium"], [40, 19, "K", "potassium"]]);
+  return {p: {A, Z}, de: `Xét nguyên tử trung hoà có hạt nhân ${hn(A, Z, X)} (${t}).`,
+    y: [[`Hạt nhân có ${A} nucleon.`, true, `Số khối A = ${A} là tổng số proton và neutron.`],
+      [`Điện tích của hạt nhân là +${Z}e.`, true, `Hạt nhân có ${Z} proton, mỗi proton mang điện tích +e.`],
+      [`Lớp vỏ nguyên tử có ${Z} electron.`, true, "Nguyên tử trung hoà có số electron bằng số proton."],
+      [`Hạt nhân có ${A} neutron.`, false, `Số neutron là ${A} − ${Z} = ${A - Z}.`],
+      [`Đồng vị khác của ${t} có số proton khác ${Z}.`, false, "Các đồng vị của cùng một nguyên tố có cùng số proton."],
+      ["Khối lượng của nguyên tử tập trung chủ yếu ở lớp vỏ electron.", false, "Khối lượng nguyên tử tập trung gần như toàn bộ ở hạt nhân."]]}; }},
+{id: "bh12", bai: 22, muc: 2, dang: "ds", tao: () => ({
+  de: `Hạt nhân ${hn(235, 92, "U")} hấp thụ một neutron chậm rồi vỡ thành hai mảnh ${hn(95, 39, "Y")}, ${hn(138, 53, "I")} và một số neutron.`,
+  y: [["Đây là phản ứng phân hạch.", true, "Một hạt nhân nặng vỡ thành hai hạt nhân có số khối trung bình."],
+    ["Phản ứng giải phóng 3 neutron.", true, "Bảo toàn số khối: 235 + 1 = 95 + 138 + 3."],
+    ["Các neutron sinh ra có thể gây ra các phân hạch tiếp theo.", true, "Đó là cơ sở của phản ứng dây chuyền."],
+    ["Tổng khối lượng các hạt sau phản ứng lớn hơn trước phản ứng.", false, "Phản ứng toả năng lượng nên tổng khối lượng sau phản ứng nhỏ hơn."],
+    ["Năng lượng liên kết riêng của hai mảnh vỡ nhỏ hơn của uranium.", false, "Hai mảnh vỡ bền vững hơn nên có năng lượng liên kết riêng lớn hơn."],
+    ["Phản ứng này cần nhiệt độ hàng trăm triệu độ mới xảy ra.", false, "Đó là điều kiện của nhiệt hạch. Phân hạch này chỉ cần neutron chậm."]]})},
+{id: "bh13", bai: 23, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét các tia phóng xạ α, β<sup>−</sup>, γ đi vào vùng có điện trường đều.",
+  y: [["Tia γ không bị lệch.", true, "Tia γ là sóng điện từ, không mang điện."],
+    ["Tia α và tia β<sup>−</sup> lệch về hai phía ngược nhau.", true, "Tia α mang điện dương, tia β<sup>−</sup> mang điện âm."],
+    ["Tia α lệch về phía bản âm của tụ điện.", true, "Hạt α mang điện tích +2e nên bị bản âm hút."],
+    ["Tia γ bị lệch nhiều nhất vì có năng lượng lớn.", false, "Tia γ không mang điện nên không chịu lực điện."],
+    ["Tia β<sup>−</sup> là dòng electron bật ra từ lớp vỏ nguyên tử.", false, "Electron này sinh ra trong hạt nhân khi một neutron biến thành proton."],
+    ["Tia α đi xa được hàng trăm mét trong không khí.", false, "Tia α chỉ đi được vài xentimét trong không khí."]]})},
+{id: "bh14", bai: 23, muc: 2, dang: "ds", tao: r => {
+  const T = r.p([3, 6, 8]), H = r.p([800, 1600, 960]);
+  return {p: {T, H}, de: "Học sinh theo dõi độ phóng xạ của một mẫu chất theo thời gian và ghi vào bảng.",
+    hinh: bang(["t (giờ)", ...[0, 1, 2, 3].map(i => String(i * T))], [["H (Bq)", ...[0, 1, 2, 3].map(i => so(H / 2 ** i))]]),
+    y: [[`Chu kì bán rã của chất này là ${T} giờ.`, true, `Cứ sau ${T} giờ, độ phóng xạ giảm còn một nửa.`],
+      [`Sau ${4 * T} giờ, độ phóng xạ còn ${so(H / 16)} Bq.`, true, `${4 * T} giờ là 4 chu kì: ${H} : 16 = ${so(H / 16)} Bq.`],
+      [`Sau ${2 * T} giờ, 75% số hạt nhân ban đầu đã phân rã.`, true, "Còn lại 1/4 = 25%, nên đã phân rã 75%."],
+      [`Sau ${2 * T} giờ, toàn bộ mẫu đã phân rã hết.`, false, `Sau ${2 * T} giờ vẫn còn 1/4 số hạt nhân.`],
+      ["Nếu làm lạnh mẫu xuống −50 °C thì độ phóng xạ giảm chậm hơn.", false, "Chu kì bán rã không phụ thuộc nhiệt độ."],
+      [`Mỗi giờ, độ phóng xạ giảm đều ${so(H / 2 / T, 0)} Bq.`, false, `Độ phóng xạ giảm nhanh lúc đầu, chậm dần về sau. ${T} giờ đầu giảm ${H / 2} Bq, ${T} giờ sau chỉ giảm ${H / 4} Bq.`]]}; }},
+{id: "bh15", bai: 24, muc: 2, dang: "ds", tao: () => ({
+  de: "Xét các ứng dụng của công nghệ hạt nhân và an toàn phóng xạ.",
+  y: [["Đo lượng carbon-14 còn lại giúp ước tính tuổi của mẫu gỗ cổ.", true, "Khi cây chết, lượng <sup>14</sup>C giảm dần theo quy luật phóng xạ đã biết."],
+    ["Chiếu xạ bằng tia γ có thể diệt vi khuẩn, giúp bảo quản thực phẩm lâu hơn.", true, "Tia γ phá huỷ tế bào vi khuẩn."],
+    ["Nhà máy điện hạt nhân khi vận hành hầu như không thải khí CO<sub>2</sub>.", true, "Năng lượng đến từ phân hạch, không phải đốt nhiên liệu hoá thạch."],
+    ["Thực phẩm chiếu xạ bằng tia γ đúng quy định sẽ trở thành nguồn phóng xạ.", false, "Tia γ đi qua thực phẩm, không để lại chất phóng xạ trong đó."],
+    ["Chất thải của lò phản ứng hạt nhân hết phóng xạ sau vài ngày.", false, "Một số sản phẩm có chu kì bán rã rất dài, phải cất giữ an toàn hàng nghìn năm."],
+    ["Thanh điều khiển trong lò phản ứng dùng để phát thêm neutron.", false, "Thanh điều khiển hấp thụ bớt neutron để khống chế phản ứng."]]})},
+
+/* ───────── VẬN DỤNG: trả lời ngắn ───────── */
+{id: "bv01", bai: 21, muc: 3, dang: "ngan", tao: r => {
+  const [A, Z, X] = r.p([[60, 27, "Co"], [23, 11, "Na"], [27, 13, "Al"], [56, 26, "Fe"], [40, 20, "Ca"]]), k = r.p([.1, .2, .25, .5]), m = A * k, dap = k * 6.02 * (A - Z);
+  return {p: {A, Z, m}, de: `Mẫu chất chứa ${so(m)} g ${hn(A, Z, X)}. Lấy khối lượng mol bằng ${A} g/mol, ${NAV}. Số neutron có trong mẫu là x.10<sup>23</sup>. Tìm x.`,
+    dap, sole: 1, dv: "", giai: `Số hạt nhân: ${so(m)} : ${A} × ${mu("6,02", 23)} = ${so(k * 6.02)}.10<sup>23</sup>.<br>Mỗi hạt nhân có ${A} − ${Z} = ${A - Z} neutron.<br>x = ${so(k * 6.02)} × ${A - Z} ≈ ${so(dap, 1)}.`}; }},
+{id: "bv02", bai: 22, muc: 3, dang: "ngan", tao: r => {
+  const [A, Z, X, m] = r.p([[4, 2, "He", 4.0015], [7, 3, "Li", 7.0144], [12, 6, "C", 11.9967], [16, 8, "O", 15.9905], [56, 26, "Fe", 55.9207]]), d = Z * 1.0073 + (A - Z) * 1.0087 - m, dap = d * 931.5 / A;
+  return {p: {A, Z, m}, de: `Hạt nhân ${hn(A, Z, X)} có khối lượng ${so(m)}u. Cho ${mpn}, ${UC}. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon?`,
+    dap, sole: 2, dv: "MeV", giai: `Độ hụt khối: Δm = ${Z} × 1,0073 + ${A - Z} × 1,0087 − ${so(m)} = ${so(d)} (u).<br>Năng lượng liên kết: ${so(d)} × 931,5 ≈ ${so(d * 931.5, 2)} MeV.<br>Chia cho ${A} nucleon ≈ ${so(dap, 2)} MeV/nucleon.`}; }},
+{id: "bv03", bai: 22, muc: 3, dang: "ngan", tao: r => {
+  const he = hn(4, 2, "He"), d = hn(2, 1, "H"), n = hn(1, 0, "n"), p = hn(1, 1, "p");
+  const [pt, kl, m1, m2] = r.p([
+    [`${d} + ${hn(3, 1, "H")} → ${he} + ${n}`, [[`<sup>2</sup>H`, 2.0136], ["<sup>3</sup>H", 3.0155], ["<sup>4</sup>He", 4.0015], ["neutron", 1.0087]], 5.0291, 5.0102],
+    [`${d} + ${hn(6, 3, "Li")} → ${he} + ${he}`, [["<sup>2</sup>H", 2.0136], ["<sup>6</sup>Li", 6.0135], ["<sup>4</sup>He", 4.0015]], 8.0271, 8.003],
+    [`${p} + ${hn(7, 3, "Li")} → ${he} + ${he}`, [["proton", 1.0073], ["<sup>7</sup>Li", 7.0144], ["<sup>4</sup>He", 4.0015]], 8.0217, 8.003],
+    [`${d} + ${d} → ${hn(3, 2, "He")} + ${n}`, [["<sup>2</sup>H", 2.0136], ["<sup>3</sup>He", 3.0149], ["neutron", 1.0087]], 4.0272, 4.0236]]), D = m1 - m2, dap = D * 931.5;
+  return {p: {m1, m2, kl: kl.map(x => x[1])}, de: `Cho phản ứng ${pt}. Khối lượng các hạt: ${kl.map(([a, b]) => `${a}: ${so(b)}u`).join("; ")}. Lấy ${UC}. Phản ứng toả năng lượng bao nhiêu MeV?`,
+    dap, sole: 1, dv: "MeV", giai: `Tổng khối lượng trước: ${so(m1)}u, sau: ${so(m2)}u.<br>Q = (${so(m1)} − ${so(m2)}) × 931,5 = ${so(D)} × 931,5 ≈ ${so(dap, 1)} MeV.`}; }},
+{id: "bv04", bai: 23, muc: 3, dang: "ngan", tao: r => {
+  const [X, T, t, dv] = r.p([["iodine-131", 8, 20, "ngày"], ["iodine-131", 8, 12, "ngày"], ["phosphorus-32", 14.3, 30, "ngày"], ["polonium-210", 138, 100, "ngày"], ["polonium-210", 138, 200, "ngày"], ["cobalt-60", 5.27, 8, "năm"], ["cobalt-60", 5.27, 3, "năm"]]), m = r.p([20, 40, 50]), dap = m * 2 ** (-t / T);
+  return {p: {T, t, m}, de: `Một mẫu ban đầu chứa ${m} g ${X} nguyên chất, chu kì bán rã ${so(T)} ${dv}. Sau ${t} ${dv}, khối lượng ${X} còn lại là bao nhiêu gam?`,
+    dap, sole: 1, dv: "g", giai: `m = m<sub>0</sub>.2<sup>−t/T</sup> = ${m} × 2<sup>−${t}/${so(T)}</sup> ≈ ${so(dap, 1)} g.`}; }},
+{id: "bv05", bai: 23, muc: 3, dang: "ngan", tao: r => {
+  const [X, A, T] = r.p([["polonium-210", 210, 138], ["iodine-131", 131, 8], ["phosphorus-32", 32, 14.3], ["radon-222", 222, 3.82]]), k = r.p([1, 2, 3, 5]), H = Math.log(2) / (T * 86400) * k * 1e-6 / A * 6.02e23, e = Math.floor(Math.log10(H)), dap = H / 10 ** e;
+  return {p: {A, T, k, e}, de: `Một mẫu chứa ${k} μg ${X} nguyên chất, khối lượng mol ${A} g/mol, chu kì bán rã ${so(T)} ngày. Lấy ${NAV}, 1 ngày = 86400 s. Độ phóng xạ của mẫu là x.10<sup>${e}</sup> Bq. Tìm x.`,
+    dap, sole: 1, dv: "", giai: `Số hạt nhân: N = ${mu(k, "−6")} : ${A} × ${mu("6,02", 23)}.<br>Hằng số phóng xạ: λ = ln2 : (${so(T)} × 86400).<br>H = λN ≈ ${so(dap, 1)}.10<sup>${e}</sup> Bq.`}; }},
+{id: "bv06", bai: 24, muc: 3, dang: "ngan", tao: r => {
+  const k = r.p([30, 40, 60, 70, 80, 85]), dap = 5.73 * Math.log2(100 / k);
+  return {p: {k}, de: `Một mẫu gỗ cổ có độ phóng xạ của carbon-14 bằng ${k}% độ phóng xạ của mẫu gỗ cùng loại, cùng khối lượng vừa mới chặt. Chu kì bán rã của carbon-14 là 5730 năm. Tuổi của mẫu gỗ cổ là bao nhiêu <b>nghìn năm</b>?`,
+    dap, sole: 1, dv: "nghìn năm", giai: `2<sup>−t/T</sup> = ${so(k / 100)} nên t = T.log<sub>2</sub>(1/${so(k / 100)}) = 5730 × ${so(Math.log2(100 / k), 3)} ≈ ${so(dap * 1000, 0)} năm, tức ${so(dap, 1)} nghìn năm.`}; }},
+{id: "bv07", bai: 22, muc: 3, dang: "ngan", tao: r => {
+  const m = r.p([1, 1.5, 2, 3, 4, 5]), dap = m / 235 * 6.02e23 * 200 * 1.6e-13 / 1e10;
+  return {p: {m}, de: `Mỗi hạt nhân uranium-235 phân hạch toả trung bình 200 MeV. Lấy khối lượng mol 235 g/mol, ${NAV}, 1 MeV = ${mu("1,6", "−13")} J. Khi ${so(m)} g uranium-235 phân hạch hết, năng lượng toả ra là x.10<sup>10</sup> J. Tìm x.`,
+    dap, sole: 1, dv: "", giai: `Số hạt nhân: ${so(m)} : 235 × ${mu("6,02", 23)}.<br>Mỗi hạt nhân toả 200 × ${mu("1,6", "−13")} = ${mu("3,2", "−11")} J.<br>Tổng năng lượng ≈ ${so(dap, 1)}.10<sup>10</sup> J.`}; }},
+{id: "bv08", bai: 24, muc: 3, dang: "ngan", tao: r => {
+  const P = r.p([500, 600, 1000, 1200]), H = r.p([30, 32, 35, 36]), dap = P * 1e6 * 86400 / (H / 100) / 8.2e13;
+  return {p: {P, H}, de: `Nhà máy điện hạt nhân có công suất phát điện ${P} MW, hiệu suất ${H}%. Mỗi kilôgam uranium-235 phân hạch hết toả ${mu("8,2", 13)} J. Mỗi ngày (86400 s), nhà máy tiêu thụ bao nhiêu kilôgam uranium-235?`,
+    dap, sole: 2, dv: "kg", giai: `Điện năng mỗi ngày: ${mu(P, 6)} × 86400 = ${mu(so(P * .00864), 13)} J.<br>Năng lượng phân hạch cần: ${mu(so(P * .00864), 13)} : ${so(H / 100)} ≈ ${mu(so(P * .864 / H, 1), 13)} J.<br>m ≈ ${so(P * .864 / H, 1)} : 8,2 ≈ ${so(dap, 2)} kg.`}; }},
+{id: "bv09", bai: 23, muc: 3, dang: "ngan", tao: r => {
+  const n = r.p([2, 3, 4, 5]), T = r.p([1.5, 2.5, 6, 8, 14]), H = r.p([320, 640, 960]);
+  return {p: {n, T, H}, de: `Độ phóng xạ của một mẫu giảm từ ${H} Bq xuống ${so(H / 2 ** n)} Bq trong ${so(n * T)} giờ. Chu kì bán rã của chất phóng xạ là bao nhiêu giờ?`,
+    dap: T, sole: 1, dv: "giờ", giai: `${H} : ${so(H / 2 ** n)} = ${2 ** n} = 2<sup>${n}</sup>, tức là đã qua ${n} chu kì.<br>T = ${so(n * T)} : ${n} = ${so(T)} giờ.`}; }},
+
+/* ───────── VẬN DỤNG: đúng/sai ───────── */
+{id: "bv10", bai: 22, muc: 3, dang: "ds", tao: () => ({
+  de: `Xét phản ứng ${hn(2, 1, "H")} + ${hn(3, 1, "H")} → ${hn(4, 2, "He")} + X. Năng lượng liên kết của <sup>2</sup>H, <sup>3</sup>H, <sup>4</sup>He lần lượt là 2,22 MeV; 8,48 MeV; 28,30 MeV.`,
+  y: [["Hạt X là neutron.", true, "A = 2 + 3 − 4 = 1, Z = 1 + 1 − 2 = 0."],
+    ["Phản ứng toả năng lượng 17,6 MeV.", true, "28,30 − (2,22 + 8,48) = 17,60 MeV."],
+    ["Trong ba hạt nhân trên, <sup>4</sup>He bền vững nhất.", true, "Năng lượng liên kết riêng: 1,11; 2,83; 7,08 MeV/nucleon."],
+    ["Đây là phản ứng phân hạch.", false, "Hai hạt nhân nhẹ kết hợp lại nên đây là phản ứng nhiệt hạch."],
+    ["Tổng năng lượng liên kết trước phản ứng lớn hơn sau phản ứng.", false, "Trước là 10,70 MeV, sau là 28,30 MeV."],
+    ["Nhà máy điện hạt nhân hiện nay dùng phản ứng này để phát điện.", false, "Các nhà máy hiện nay dùng phân hạch uranium hoặc plutonium."]]})},
+{id: "bv11", bai: 23, muc: 3, dang: "ds", tao: r => {
+  const H = r.p([400, 800, 1600]);
+  return {p: {H}, de: `Bệnh nhân điều trị tuyến giáp uống dược chất chứa ${hn(131, 53, "I")} có độ phóng xạ ban đầu ${H} MBq. Đồng vị này phóng xạ β<sup>−</sup>, chu kì bán rã 8 ngày. Bỏ qua phần thải ra ngoài cơ thể.`,
+    y: [["Hạt nhân con có 54 proton.", true, "Phóng xạ β<sup>−</sup> làm Z tăng 1: 53 + 1 = 54."],
+      [`Sau 24 ngày, độ phóng xạ còn ${H / 8} MBq.`, true, `24 ngày là 3 chu kì: ${H} : 8 = ${H / 8} MBq.`],
+      ["Sau 16 ngày, 75% số hạt nhân iodine-131 ban đầu đã phân rã.", true, "16 ngày là 2 chu kì, còn lại 25%."],
+      ["Hạt nhân con có 130 nucleon.", false, "Phóng xạ β<sup>−</sup> không làm đổi số khối, vẫn là 131."],
+      ["Sau 16 ngày, không còn iodine-131 trong cơ thể.", false, "Vẫn còn 1/4 số hạt nhân ban đầu."],
+      [`Để độ phóng xạ còn ${H / 16} MBq cần 128 ngày.`, false, "Giảm 16 lần cần 4 chu kì, tức 32 ngày."]]}; }},
+{id: "bv12", bai: 23, muc: 3, dang: "ds", tao: r => {
+  const T = r.p([2, 3, 5]), N = 16;
+  return {p: {T}, de: "Đồ thị biểu diễn số hạt nhân còn lại của một mẫu phóng xạ nguyên chất theo thời gian. Mỗi hạt nhân mẹ phân rã tạo thành một hạt nhân con bền.",
+    hinh: doThi({duong: [{p: cong(t => N * 2 ** (-t / T), 0, 4 * T, 70)}], diem: [[T, 8], [3 * T, 2]], giong: [[T, 8], [3 * T, 2]], xm: 4 * T, y0: 0, y1: 18, xl: "t (giờ)", yl: "N (10²⁰ hạt)", xt: [0, T, 2 * T, 3 * T, 4 * T], yt: [2, 8, 16]}),
+    y: [[`Chu kì bán rã của chất phóng xạ là ${T} giờ.`, true, `Số hạt nhân giảm từ 16 xuống 8 (.10<sup>20</sup>) sau ${T} giờ.`],
+      [`Tại t = ${3 * T} giờ, số hạt nhân con gấp 7 lần số hạt nhân mẹ.`, true, "Còn 2 phần mẹ, đã tạo ra 16 − 2 = 14 phần con. 14 : 2 = 7."],
+      [`Tại t = ${2 * T} giờ, số hạt nhân mẹ còn ${mu(4, 20)}.`, true, "Sau 2 chu kì còn 1/4 của 16.10<sup>20</sup>."],
+      [`Tới t = ${4 * T} giờ, số hạt nhân đã phân rã là ${mu(1, 20)}.`, false, `Còn lại ${mu(1, 20)} hạt, số đã phân rã là ${mu(15, 20)}.`],
+      [`Trong khoảng từ ${T} giờ đến ${2 * T} giờ có ${mu(8, 20)} hạt nhân phân rã.`, false, `Từ 8 xuống 4 (.10<sup>20</sup>), tức có ${mu(4, 20)} hạt nhân phân rã.`],
+      ["Độ phóng xạ của mẫu không đổi trong suốt thời gian này.", false, "Độ phóng xạ H = λN giảm cùng với N."]]}; }},
+{id: "bv13", bai: 24, muc: 3, dang: "ds", tao: r => {
+  const P = r.p([900, 1200, 1500]), H = r.p([30, 40]), Q = P / (H / 100);
+  return {p: {P, H}, de: `Một lò phản ứng phân hạch của nhà máy điện có công suất phát điện ${P} MW, hiệu suất ${H}%. Mỗi phân hạch toả ${mu("3,2", "−11")} J.`,
+    y: [[`Công suất nhiệt của lò là ${so(Q)} MW.`, true, `${P} : ${so(H / 100)} = ${so(Q)} MW.`],
+      [`Mỗi giây có khoảng ${mu(so(Q / 32, 0), 18)} phân hạch.`, true, `${mu(so(Q), 6)} : ${mu("3,2", "−11")} ≈ ${mu(so(Q / 32, 0), 18)} phân hạch mỗi giây.`],
+      ["Khi lò chạy ổn định, trung bình mỗi phân hạch có đúng một neutron gây ra phân hạch tiếp theo.", true, "Số phân hạch mỗi giây khi đó không đổi."],
+      [`Phần năng lượng thải ra môi trường chiếm ${H}% công suất nhiệt của lò.`, false, `Phần thải ra là 100% − ${H}% = ${100 - H}%.`],
+      ["Hạ thêm thanh điều khiển vào lò thì công suất của lò tăng.", false, "Thanh điều khiển hấp thụ neutron nên công suất giảm."],
+      ["Nước chảy qua lò chỉ có tác dụng dập tắt phản ứng.", false, "Nước tải nhiệt ra khỏi lò để tạo hơi quay tuabin, và ở nhiều lò còn làm chậm neutron."]]}; }},
+{id: "bv14", bai: 22, muc: 3, dang: "ds", tao: () => ({
+  de: `Hạt nhân ${hn(4, 2, "He")} có khối lượng 4,0015u, hạt nhân ${hn(12, 6, "C")} có khối lượng 11,9967u. Cho ${mpn}, ${UC}.`,
+  y: [["Độ hụt khối của <sup>4</sup>He là 0,0305u.", true, "2 × 1,0073 + 2 × 1,0087 − 4,0015 = 0,0305 (u)."],
+    ["Năng lượng liên kết của <sup>4</sup>He khoảng 28,4 MeV.", true, "0,0305 × 931,5 ≈ 28,4 MeV."],
+    ["Ba hạt nhân <sup>4</sup>He kết hợp thành một hạt nhân <sup>12</sup>C thì toả năng lượng.", true, "3 × 4,0015 = 12,0045 lớn hơn 11,9967 nên phản ứng toả năng lượng."],
+    ["Khối lượng hạt nhân <sup>4</sup>He lớn hơn tổng khối lượng của 2 proton và 2 neutron riêng lẻ.", false, "Khối lượng hạt nhân luôn nhỏ hơn tổng khối lượng các nucleon riêng lẻ."],
+    ["Hạt nhân <sup>4</sup>He bền vững hơn hạt nhân <sup>12</sup>C.", false, "Năng lượng liên kết riêng của <sup>4</sup>He khoảng 7,1 MeV, của <sup>12</sup>C khoảng 7,7 MeV."],
+    ["Muốn tách <sup>4</sup>He thành các nucleon riêng lẻ, chỉ cần cung cấp khoảng 7,1 MeV.", false, "Phải cung cấp toàn bộ năng lượng liên kết, khoảng 28,4 MeV."]]})},
+
+/* ───────── VẬN DỤNG: nhiều lựa chọn ───────── */
+{id: "bv15", bai: 23, muc: 3, dang: "chon", tao: r => {
+  const [A, Z, X, B, Y, a, b] = r.p([[238, 92, "U", 206, 82, 8, 6], [232, 90, "Th", 208, 82, 6, 4], [235, 92, "U", 207, 82, 7, 4], [226, 88, "Ra", 206, 82, 5, 4]]), W = "Pb", f = (x, y) => `${x} phóng xạ α và ${y} phóng xạ β<sup>−</sup>.`;
+  return {p: {A, Z, B, Y}, de: `Qua một chuỗi phóng xạ α và β<sup>−</sup>, hạt nhân ${hn(A, Z, X)} biến thành hạt nhân bền ${hn(B, Y, W)}. Chuỗi này gồm`,
+    chon: [[f(a, b)], [f(b, a), "Em đảo ngược số lần phóng xạ α và β<sup>−</sup>."], [f(a, Z - Y), "Z còn tăng 1 sau mỗi phóng xạ β<sup>−</sup>. Phải viết đủ phương trình bảo toàn điện tích."], [f(a + 1, b), "Kiểm tra lại số khối: mỗi phóng xạ α làm A giảm 4."]],
+    giai: `Số khối chỉ giảm do phóng xạ α: (${A} − ${B}) : 4 = ${a}.<br>Điện tích: ${Z} − 2 × ${a} + y = ${Y}, suy ra y = ${b}.`}; }},
+{id: "bv16", bai: 22, muc: 3, dang: "chon", tao: r => {
+  const m = r.p([1, 2, 5]), t = 8.2e10 * m / 3e7 / 1000;
+  return {p: {m}, de: `${m} g uranium-235 phân hạch hết toả ${mu(so(8.2 * m), 10)} J. Đốt cháy hoàn toàn 1 kg than đá toả ${mu(3, 7)} J. Để có cùng năng lượng, cần đốt khoảng`,
+    chon: [[`${so(t, 1)} tấn than.`], [`${so(t, 1)} kg than.`, "Em nhầm đơn vị: kết quả là hàng nghìn kilôgam."], [`${so(t / 10, 2)} tấn than.`, "Em kiểm tra lại số mũ của 10."], [`${so(8.2 * m * 3, 1)} tấn than.`, "Phải chia hai năng lượng cho nhau, không nhân."]],
+    giai: `m = ${mu(so(8.2 * m), 10)} : ${mu(3, 7)} ≈ ${so(t * 1000, 0)} kg ≈ ${so(t, 1)} tấn.`}; }},
+{id: "bv17", bai: 23, muc: 3, dang: "chon", tao: r => {
+  const n = r.p([2, 3, 4]), T = r.p([10, 20, 30]), k = 2 ** n - 1;
+  return {p: {n, T}, de: `Ban đầu có một mẫu chất phóng xạ nguyên chất, chu kì bán rã ${T} ngày. Mỗi hạt nhân phân rã tạo ra một hạt nhân con bền. Sau bao lâu thì số hạt nhân con gấp ${k} lần số hạt nhân mẹ còn lại?`,
+    chon: [[`${n * T} ngày.`], [`${k * T} ngày.`, `Em lấy ${k} nhân với chu kì. Phải tìm phần còn lại trước.`], [`${(n - 1) * T} ngày.`, `Khi đó số hạt nhân con chỉ gấp ${2 ** (n - 1) - 1} lần số hạt nhân mẹ.`], [`${so((n + .5) * T)} ngày.`, `Phần mẹ còn lại đúng bằng 1/${k + 1}, là một số nguyên lần chu kì.`]],
+    giai: `Con gấp ${k} lần mẹ thì mẹ còn 1/(${k} + 1) = 1/${k + 1} = (1/2)<sup>${n}</sup>. Đã qua ${n} chu kì: ${n} × ${T} = ${n * T} ngày.`}; }},
+{id: "bv18", bai: 23, muc: 3, dang: "chon", tao: r => {
+  const [a, b, t] = r.p([[2, 4, 8], [3, 6, 12], [2, 4, 12], [1, 3, 6], [2, 6, 12]]), x = t / a, y = t / b, k = 2 ** (x - y);
+  return {p: {a, b, t}, de: `Hai mẫu phóng xạ A và B lúc đầu có số hạt nhân bằng nhau, chu kì bán rã lần lượt là ${a} giờ và ${b} giờ. Sau ${t} giờ, số hạt nhân còn lại của B gấp mấy lần của A?`,
+    chon: [[`${k} lần.`], [`${so(b / a)} lần.`, "Đó là tỉ số hai chu kì. Số hạt nhân còn lại giảm theo luỹ thừa của 2."], [`${2 ** x} lần.`, "Đó là số lần giảm của mẫu A so với ban đầu. Mẫu B cũng đã giảm."], [`1/${k} lần.`, "Chất A phân rã nhanh hơn nên còn lại ít hơn B."]],
+    giai: `A qua ${x} chu kì, còn 1/${2 ** x}. B qua ${y} chu kì, còn 1/${2 ** y}.<br>Tỉ số B so với A: ${2 ** x} : ${2 ** y} = ${k}.`}; }},
+{id: "bv19", bai: 24, muc: 3, dang: "chon", tao: r => {
+  const d = r.p([1.2, 1.5, 5, 6]), n = r.p([3, 4, 5]), P = 2 ** n;
+  return {p: {d, n}, de: `Cứ mỗi lớp vật liệu dày ${so(d)} cm làm cường độ chùm tia γ đi qua giảm một nửa. Muốn cường độ chùm tia giảm ${P} lần, tấm chắn phải dày`,
+    chon: [[`${so(n * d)} cm.`], [`${so(P * d)} cm.`, `Mỗi lớp giảm một nửa, nên ${n} lớp đã giảm 2 × 2 × ... = ${P} lần.`], [`${so(P * d / 2)} cm.`, "Cường độ giảm theo luỹ thừa của 2, không giảm đều theo bề dày."], [`${so((n - 1) * d)} cm.`, `${n - 1} lớp chỉ làm giảm ${P / 2} lần.`]],
+    giai: `${P} = 2<sup>${n}</sup> nên cần ${n} lớp: ${n} × ${so(d)} = ${so(n * d)} cm.`}; }}
+);
 
 </script>
 <script>
+/* Bảy ngọn núi: tên, nội dung, luật riêng, đường leo và cách vẽ. Muốn đổi tên núi chỉ cần sửa "ten" (và "tram") ở đây.
+   n: số chặng. tram: các trạm nghỉ (chỉ số chặng: tên). yeu(c): câu hỏi cần ở chặng c (mức, dạng, chương). */
+const KIEU3 = {1: ["chon", "chon", "chon", "chon"], 2: ["chon", "ds", "chon", "chon"], 3: ["ngan", "ds", "ngan", "chon"]};
+const DON = ch => c => { const muc = Math.min(3, Math.floor(c / 4) + 1); return {muc, dang: KIEU3[muc][c % 4], chuong: [ch]}; };
+const DOI = (a, b) => c => { const i = c % 8; return {muc: [1, 1, 2, 2, 2, 3, 3, 3][i], dang: ["chon", "chon", "chon", "ds", "chon", "ngan", "ds", c < 8 ? "ngan" : "chon"][i], chuong: [c < 8 ? a : b]}; };
+const DE_THI = c => ({muc: c < 9 ? 1 : c < 15 ? 2 : c < 18 ? 3 : c < 20 ? 2 : 3, dang: c < 18 ? "chon" : c < 22 ? "ds" : "ngan", chuong: [1, 2, 3, 4]});
+
+const M12 = [[96, 1112], [232, 1066], [392, 1012], [262, 946], [146, 872], [286, 814], [410, 748], [304, 684], [206, 612], [296, 540], [366, 458], [272, 372], [290, 238]];
+const lat = m => m.map(([x, y]) => [580 - x, y]);
+const M16 = [[52, 1112], [176, 1064], [262, 984], [150, 912], [62, 832], [176, 762], [222, 672], [126, 590], [152, 452], [256, 548], [350, 604], [444, 552], [372, 488], [452, 432], [404, 368], [458, 312], [430, 226]];
+const FAN = "M-170 1260L-96 1150L-40 1096L-4 1010L40 962L62 880L104 812L112 742L150 690L158 610L196 548L204 476L232 424L240 352L262 306L276 250L290 228L306 252L316 300L342 344L350 410L384 462L396 530L430 586L442 660L478 712L492 790L528 842L544 930L590 990L620 1070L690 1150L760 1260Z";
+const M28 = Array.from({length: 29}, (_, i) => { const y = 1116 - i * 31.4, a = Math.max(0, 168 * (1 - i / 29) + 6), k = [-1, -.35, .35, 1, .35, -.35][i % 6]; return i === 28 ? [290, 238] : [Math.round(290 + a * k), Math.round(y)]; });
+
+const NUI = [
+  {id: "nhiet", ten: "Chư Đăng Ya", mon: "Chương 1. Vật lí nhiệt", n: 12, mang: 3, tram: {4: "trạm 1", 8: "trạm 2"}, yeu: DON(1), moc: M12.slice(0, 11).concat([[296, 372], [366, 252]]),
+   troi: ["#2a5a8c", "#6fb0c8", "#ffe0a8", "#f5a35c"], sang: [120, 720, 44, "#fff3cf"], xa: ["#8fb3b4", "#6f9a94", "#547f6b"],
+   nui: [{d: "M-420 1260L-300 1130L-190 1010L-110 900L-30 760L40 620L96 480L138 372L164 300L190 278L214 300L246 324L288 326L318 296L344 254L370 240L392 262L424 356L470 480L528 620L600 770L690 910L780 1030L900 1260Z", mau: "#9a5a3c", lop: [["M-500 520L40 500L110 540L180 480L250 530L320 470L390 520L470 470L540 540L1000 500V1300H-500Z", "#8a7a3c"], ["M-500 720L60 690L150 730L240 680L330 735L430 690L520 730L1000 700V1300H-500Z", "#5f8a3f"], ["M370 240L352 330L392 460L372 600L430 760L410 900L470 1040L450 1300H1000V240Z", "#3b1f1c", .16], ["M190 278L214 300L246 324L288 326L318 296L344 254L336 312L300 350L240 350L204 322Z", "#5c2f26"]]}],
+   cay: [["da", 330, 470, 10, 26], ["daquy", 480, 1000, 66, 24], ["thong", 760, 1000, 20, 28]], dat: ["#b5552f", "#8f9b3c", "#a8482a", "#6f8f3a"], nha: "san"},
+  {id: "khi", ten: "Núi Cấm", mon: "Chương 2. Khí lí tưởng", n: 12, mang: 3, tram: {4: "trạm 1", 8: "trạm 2"}, yeu: DON(2), moc: lat(M12),
+   troi: ["#0f6a8a", "#48b3c6", "#c9efe8", "#f7f3cf"], sang: [470, 560, 40, "#fffbe0"], xa: ["#8fcbc4", "#62ada2", "#3f8f80"],
+   nui: [{d: "M-380 1260C-300 1120-190 1040-110 940C-40 850-10 740 40 640C84 552 104 470 150 390C196 312 236 238 290 226C346 232 380 300 424 380C470 462 486 560 540 640C600 730 640 860 710 950C780 1040 860 1120 940 1260Z", mau: "#3f8a55", lop: [["M-500 600C-100 540 80 640 200 590C330 540 420 640 560 590C700 560 900 620 1100 600V1300H-500Z", "#2f7848"], ["M-500 860C-100 800 100 900 250 850C400 800 520 900 700 840C850 800 1000 880 1100 860V1300H-500Z", "#23633c"], ["M290 226C330 330 300 430 340 540C380 660 340 800 400 940C430 1040 420 1160 430 1300H1100V226Z", "#0b3a3a", .16]]}],
+   cay: [["da", 290, 620, 22, 26], ["bui", 420, 760, 40, 24], ["thong", 760, 1000, 44, 26]], dat: ["#9ccc52", "#7fb848", "#b9d65c", "#6aa543"], nha: "thotnot", them: "khicau"},
+  {id: "tu", ten: "Núi Bà Đen", mon: "Chương 3. Từ trường", n: 12, mang: 3, tram: {4: "trạm 1", 8: "trạm 2"}, yeu: DON(3), moc: M12,
+   troi: ["#3a3a78", "#8565a8", "#f0a19c", "#ffd9a0"], sang: [96, 800, 52, "#fff0cf"], xa: ["#a589b4", "#7f6fa3", "#5d5f8e"],
+   nui: [{d: "M-420 1260L-250 1120L-120 1000L-20 860L56 720L120 580L172 450L218 330L256 256L290 224L326 260L368 340L416 452L470 580L540 720L620 860L720 1000L840 1120L980 1260Z", mau: "#4b6f86", lop: [["M-500 560L120 520L190 566L262 510L330 560L400 505L470 560L1100 520V1300H-500Z", "#3d6a68"], ["M-500 780L60 740L160 800L260 740L350 800L450 740L560 790L1100 760V1300H-500Z", "#2d5a50"], ["M290 224L282 330L320 450L296 580L350 720L330 860L390 1000L370 1300H1100V224Z", "#1c1f48", .22]]}],
+   cay: [["da", 290, 520, 14, 26], ["bui", 480, 760, 34, 24], ["thong", 760, 1000, 40, 26]], dat: ["#7ea04a", "#a9b552", "#5f8f48", "#c5bf5c"], nha: "nha", them: "captreo"},
+  {id: "hatnhan", ten: "Ngọc Linh", mon: "Chương 4. Vật lí hạt nhân", n: 12, mang: 3, tram: {4: "trạm 1", 8: "trạm 2"}, yeu: DON(4), moc: lat(M12), dem: true,
+   troi: ["#0b1638", "#1d3268", "#43609c", "#8d9bc8"], sang: [120, 330, 40, "#fdf4d2"], xa: ["#4f669c", "#3b5285", "#2a3f6c"],
+   nui: [{d: "M-400 1260L-320 1140L-240 1090L-180 980L-120 940L-70 830L-20 800L30 690L70 660L104 560L146 520L170 430L204 396L226 320L256 296L272 250L290 226L310 256L332 270L352 330L386 356L404 430L440 470L462 560L504 596L530 680L580 730L610 820L668 870L700 970L770 1030L840 1150L940 1260Z", mau: "#5a719c", lop: [["M-500 470L150 450L220 490L280 430L340 480L400 440L470 490L1100 450V1300H-500Z", "#35607a"], ["M-500 700L60 670L150 720L250 660L330 715L430 665L540 715L1100 680V1300H-500Z", "#1f4a5c"], ["M290 226L278 330L310 440L286 560L330 700L310 840L370 980L350 1300H1100V226Z", "#050d28", .3]]}],
+   cay: [["da", 290, 460, 12, 26], ["bui", 470, 700, 26, 24], ["thong", 690, 1000, 70, 24]], dat: ["#28506a", "#1f4559", "#30607a", "#1a3b4e"], nha: "nharong"},
+  {id: "hk1", ten: "Núi Đôi Quản Bạ", mon: "Học kì 1. Chương 1 và 2", n: 16, mang: 4, tram: {4: "trạm 1", 8: "đỉnh thứ nhất", 12: "trạm 3"}, yeu: DOI(1, 2), moc: M16, dinhten: "đỉnh thứ hai",
+   troi: ["#2f7aa5", "#8ccbd8", "#e2f3ea", "#fbe3c4"], sang: [300, 330, 40, "#fff7d8"], xa: ["#9fc9cf", "#77aeb4", "#558f95"],
+   nui: [{d: "M120 1260C160 1100 200 900 250 720C290 560 340 330 392 254C414 218 444 214 468 250C520 330 560 520 610 700C660 900 740 1100 800 1260Z", mau: "#4f9560", lop: [["M0 700C200 640 330 720 460 670C600 630 700 700 900 680V1300H0Z", "#3b8052"], ["M0 920C200 860 360 950 500 900C640 860 760 930 900 900V1300H0Z", "#2b6b45"], ["M430 218C470 360 440 520 490 700C530 900 510 1100 530 1300H900V218Z", "#0b3a3a", .16]]},
+         {d: "M-260 1260C-200 1110-120 980-60 800C-10 640 40 520 104 462C134 432 168 430 196 460C256 520 300 640 340 790C390 960 450 1120 520 1260Z", mau: "#5fa566", lop: [["M-400 760C-150 700 0 780 140 730C280 690 380 760 600 740V1300H-400Z", "#478f56"], ["M-400 950C-150 900 0 980 160 930C300 890 420 960 600 940V1300H-400Z", "#337a48"], ["M150 438C190 560 160 720 210 860C250 1000 230 1140 250 1300H700V438Z", "#0b3a3a", .16]]}],
+   cay: [["bui", 520, 800, 40, 24], ["thong", 800, 1010, 40, 26]], dat: ["#e6a5b8", "#cf7f9c", "#c9c764", "#dd94ab"], nha: "nha"},
+  {id: "hk2", ten: "Lang Biang", mon: "Học kì 2. Chương 3 và 4", n: 16, mang: 4, tram: {4: "trạm 1", 8: "đỉnh núi Ông", 12: "trạm 3"}, yeu: DOI(3, 4), moc: lat(M16), dinhten: "đỉnh núi Bà",
+   troi: ["#24487a", "#6b9bcb", "#dbe5f3", "#f7c7bd"], sang: [290, 380, 42, "#fff4dc"], xa: ["#a5b5d6", "#7f95bf", "#5f78a5"],
+   nui: [{d: "M-240 1260L-170 1100L-90 940L-40 800L-6 660L32 540L62 420L92 320L122 262L148 216L178 252L206 330L240 430L276 540L330 680L372 830L430 980L500 1120L560 1260Z", mau: "#5c7f8f", lop: [["M-400 520L40 490L110 540L180 480L260 530L700 500V1300H-400Z", "#4b8272"], ["M-400 740L20 710L110 760L200 700L300 760L700 720V1300H-400Z", "#33695a"], ["M148 216L140 330L176 460L156 600L210 760L196 920L250 1080L240 1300H700V216Z", "#0d2348", .2]]},
+         {d: "M30 1260L90 1120L160 980L220 830L270 700L316 590L360 500L398 452L430 440L464 472L506 560L550 680L606 820L660 960L740 1110L830 1260Z", mau: "#6a8f8e", lop: [["M0 690L240 660L330 700L420 640L520 700L900 660V1300H0Z", "#4c8567"], ["M0 860L200 830L320 880L430 820L560 880L900 840V1300H0Z", "#316a50"], ["M430 440L420 560L460 700L440 860L500 1010L490 1300H900V440Z", "#0d2348", .18]]}],
+   cay: [["da", 470, 600, 8, 24], ["thong", 620, 1010, 84, 24]], dat: ["#8f7fc0", "#7c9a52", "#a596d6", "#6d8b4a"], nha: "nha"},
+  {id: "totnghiep", ten: "Phan Xi Păng", mon: "Tốt nghiệp. Đủ 4 chương", n: 28, mang: 5, tram: {6: "trạm 1", 12: "trạm 2", 18: "trạm 3", 22: "trạm 4"}, yeu: DE_THI, moc: M28, cao: i => 1500 + 1647 * i / 28,
+   phan: c => c < 18 ? "Phần I" : c < 22 ? "Phần II" : "Phần III",
+   troi: ["#174f7a", "#4c97b4", "#ffe2a6", "#f6b75f"], sang: [470, 760, 46, "#fff3cf"], xa: ["#7fb6c0", "#5c9ba6", "#3f8288"],
+   nui: [{d: FAN, mau: "#8197a8", lop: [["M-200 470L150 452L215 474L262 440L300 470L345 436L400 470L800 460V1300H-200Z", "#4d8f84"], ["M-200 700L90 676L160 706L228 672L300 712L372 674L440 706L800 690V1300H-200Z", "#2c7160"], ["M290 228L276 300L300 372L282 470L316 560L296 660L338 760L322 880L372 980L360 1300H800V228Z", "#0e3346", .2], ["M290 228L262 306L240 352L250 372L268 344L278 366L288 318L300 344L318 306L306 252Z", "#f4f8f6"], ["M196 548L232 520L250 560L214 640L180 650ZM104 812L150 770L176 820L130 900L80 890ZM360 520L396 530L420 600L380 584Z", "#fff", .1]]}],
+   cay: [["da", 300, 470, 10, 22], ["quyen", 480, 690, 26, 20], ["thong", 700, 985, 48, 22]], dat: ["#f1c04d", "#dcbf46", "#b9c351", "#e9b13b"], nha: "nha", them: "chop"}
+];
+const nuiCua = id => NUI.find(n => n.id === id);
+/* Trạm (hoặc chân núi) gần nhất ở phía dưới chặng c */
+const sanCua = (nui, c) => Math.max(0, ...Object.keys(nui.tram).map(Number).filter(t => t <= c));
+
 /* Cảnh núi: vẽ bằng SVG trong toạ độ cố định (rộng 560, cao 1240), máy quay di chuyển bằng cách đổi viewBox. */
-const MOC = [[96, 1112], [232, 1066], [392, 1012], [262, 946], [146, 872], [286, 814], [410, 748], [304, 684], [206, 612], [296, 540], [366, 458], [272, 372], [290, 238]];
-const DO_CAO = [1500, 1675, 1850, 2025, 2200, 2350, 2500, 2650, 2800, 2887, 2974, 3060, 3147];
-const TRAM = {0: "Bản dưới chân núi", 4: "Trạm 2.200 m", 8: "Trạm 2.800 m", 12: "Đỉnh Fansipan"};
+const DO_CAO_CU = [1500, 1675, 1850, 2025, 2200, 2350, 2500, 2650, 2800, 2887, 2974, 3060, 3147];       // độ cao ghi trong tiến độ của bản đầu tiên
 const docCao = h => Math.round(h).toString().replace(/\B(?=(\d{3})+$)/, ".");
 /* Nhiệt độ sôi ước tính của nước theo độ cao: áp suất theo khí quyển chuẩn, rồi phương trình Antoine */
 const nhietSoi = h => { const p = 760 * (1 - 2.25577e-5 * h) ** 5.25588; return 1730.63 / (8.07131 - Math.log10(p)) - 233.426; };
 
-const DOAN = MOC.slice(0, -1).map((a, i) => {                         // đường mòn: các đoạn cong nối mốc
-  const b = MOC[i + 1], t = MOC[i - 1] || a, s = MOC[i + 2] || b, k = .16;
+let DOAN = [];                                                        // đường mòn của ngọn núi đang mở: các đoạn cong nối mốc
+const noiMoc = moc => moc.slice(0, -1).map((a, i) => {
+  const b = moc[i + 1], t = moc[i - 1] || a, s = moc[i + 2] || b, k = .16;
   return [a, [a[0] + (b[0] - t[0]) * k, a[1] + (b[1] - t[1]) * k], [b[0] - (s[0] - a[0]) * k, b[1] - (s[1] - a[1]) * k], b];
 });
 const viTri = u => {
-  u = Math.max(0, Math.min(12, u)); const i = Math.min(11, Math.floor(u)), t = u - i, q = 1 - t, p = DOAN[i];
+  const n = DOAN.length; u = Math.max(0, Math.min(n, u)); const i = Math.min(n - 1, Math.floor(u)), t = u - i, q = 1 - t, p = DOAN[i];
   return [0, 1].map(k => q ** 3 * p[0][k] + 3 * q * q * t * p[1][k] + 3 * q * t * t * p[2][k] + t ** 3 * p[3][k]);
 };
 
-function veNui(svg) {
-  const r = xucXac(2027), c = [], W0 = -900, W1 = 1460;
+function veNui(svg, N) {
+  DOAN = noiMoc(N.moc);
+  const r = xucXac(2027), c = [], W0 = -900, W1 = 1460, dinh = N.moc[N.n];
   const dai = (y, bien, buoc, mau, day = 1300) => { let d = `M${W0} ${day}`; for (let x = W0; x <= W1; x += buoc) d += `L${x} ${(y + (r.f() - .5) * bien).toFixed(0)}`; return `<path d="${d}L${W1} ${day}Z" fill="${mau}"/>`; };
-  const may = (x, y, s, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M-70 18C-84 18-86-2-68-4C-66-24-38-30-28-16C-18-36 18-34 24-12C40-22 62-12 58 4C76 4 76 18 62 18Z" fill="#fff"/></g>`;
-  const NUI = "M-170 1260L-96 1150L-40 1096L-4 1010L40 962L62 880L104 812L112 742L150 690L158 610L196 548L204 476L232 424L240 352L262 306L276 250L290 228L306 252L316 300L342 344L350 410L384 462L396 530L430 586L442 660L478 712L492 790L528 842L544 930L590 990L620 1070L690 1150L760 1260Z";
-  // cây thông, bụi đỗ quyên, đá: chỉ đặt trong lòng núi, tránh đường mòn
-  const xaDuong = (x, y, d) => { for (let u = 0; u <= 12; u += .1) { const [a, b] = viTri(u); if (Math.hypot(a - x, (b - y) * 1.2) < d) return false; } return true; };
-  const bien = y => { const p = NUI.match(/-?\d+ \d+/g).map(s => s.split(" ").map(Number)); let lo = -170, hi = 760; for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]]; if ((a[1] - y) * (b[1] - y) <= 0 && a[1] !== b[1]) { const x = a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]); if (b[1] < a[1]) lo = x; else hi = x; } } return [lo, hi]; };
-  const rai = (y0, y1, n, d, ve) => { const m = []; for (let i = 0; i < n * 6 && m.length < n; i++) { const y = y0 + r.f() * (y1 - y0), [lo, hi] = bien(y), x = lo + 14 + r.f() * (hi - lo - 28); if (xaDuong(x, y - 8, d)) m.push([x, y]); } return m.sort((a, b) => a[1] - b[1]).map(([x, y]) => ve(x.toFixed(0), y.toFixed(0), r.f())).join(""); };
-  const thong = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.75 + k * .5).toFixed(2)})"><path d="M-2 0h4v-7h-4z" fill="#5a4632"/><path d="M0-40L10-20H5L13-6H-13L-5-20H-10Z" fill="${k > .5 ? "#1b5748" : "#236a55"}"/><path d="M0-40L10-20H5L13-6H0Z" fill="#103f38" opacity=".35"/></g>`;
-  const quyen = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.7 + k * .5).toFixed(2)})"><path d="M-13 0C-17-10-7-17 0-14C8-18 18-9 13 0Z" fill="#2c6b62"/>${[[-7, -7], [0, -11], [7, -7], [2, -4], [-3, -3]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.6" fill="${k > .4 ? "#e0436c" : "#f28aa5"}"/>`).join("")}</g>`;
-  const da = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${(.6 + k * .7).toFixed(2)})" d="M-14 0L-9-10L2-14L12-6L15 0Z" fill="${k > .5 ? "#8fa3b3" : "#6d8496"}"/>`;
+  const may = (x, y, s, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="${N.dem ? o * .35 : o}"><path d="M-70 18C-84 18-86-2-68-4C-66-24-38-30-28-16C-18-36 18-34 24-12C40-22 62-12 58 4C76 4 76 18 62 18Z" fill="#fff"/></g>`;
+  // cây, bụi, đá: rải trong lòng núi, tránh đường mòn. Tìm hai sườn núi bằng cách hỏi trình duyệt điểm nào nằm trong hình
+  const thu = document.createElementNS("http://www.w3.org/2000/svg", "path"); svg.innerHTML = ""; svg.append(thu);
+  const trong_ = (d, x, y) => { thu.setAttribute("d", d); const p = svg.createSVGPoint(); p.x = x; p.y = y; return thu.isPointInFill(p); };
+  const mau = []; for (let u = 0; u <= N.n; u += .1) mau.push(viTri(u));
+  const xaDuong = (x, y, d) => mau.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.2) >= d);
+  const rai = (y0, y1, n, d, ve) => { const m = []; for (let i = 0; i < n * 9 && m.length < n; i++) { const y = y0 + r.f() * (y1 - y0), x = -330 + r.f() * 1240; if (N.nui.some(k => trong_(k.d, x - 14, y) && trong_(k.d, x + 14, y)) && xaDuong(x, y - 8, d)) m.push([x, y]); } return m.sort((a, b) => a[1] - b[1]).map(([x, y]) => ve(x.toFixed(0), y.toFixed(0), r.f())).join(""); };
+  const bui = (la, h1, h2) => (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.7 + k * .5).toFixed(2)})"><path d="M-13 0C-17-10-7-17 0-14C8-18 18-9 13 0Z" fill="${la}"/>${h1 ? [[-7, -7], [0, -11], [7, -7], [2, -4], [-3, -3]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.6" fill="${k > .4 ? h1 : h2}"/>`).join("") : ""}</g>`;
+  const VE = {
+    thong: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${(.75 + k * .5).toFixed(2)})"><path d="M-2 0h4v-7h-4z" fill="#5a4632"/><path d="M0-40L10-20H5L13-6H-13L-5-20H-10Z" fill="${N.dem ? k > .5 ? "#12344a" : "#183f55" : k > .5 ? "#1b5748" : "#236a55"}"/><path d="M0-40L10-20H5L13-6H0Z" fill="#0a2630" opacity=".35"/></g>`,
+    quyen: bui("#2c6b62", "#e0436c", "#f28aa5"), daquy: bui("#4c7a34", "#ffc928", "#ffe07a"), bui: bui(N.dem ? "#1a4358" : "#2a6e45"),
+    da: (x, y, k) => `<path transform="translate(${x} ${y}) scale(${(.6 + k * .7).toFixed(2)})" d="M-14 0L-9-10L2-14L12-6L15 0Z" fill="${N.id === "nhiet" ? k > .5 ? "#b9765a" : "#7a4231" : k > .5 ? "#8fa3b3" : "#6d8496"}"/>`
+  };
   const leu = (x, y, m) => `<g transform="translate(${x} ${y})"><path d="M-26 0L0-32L26 0Z" fill="${m}"/><path d="M0-32L26 0H8Z" fill="#10303f" opacity=".22"/><path d="M-7 0L0-20L7 0Z" fill="#10303f"/><path d="M0-32V-38" stroke="#10303f" stroke-width="2"/></g>`;
-  const nha = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 0V-14H20V0Z" fill="#7a5636"/><path d="M-28-12L-14-32H14L28-12Z" fill="#4a3424"/><path d="M-5 0V-10H5V0Z" fill="#ffdf8e"/></g>`;
-  const duong = "M" + MOC[0].join(" ") + DOAN.map(d => "C" + d.slice(1).map(p => p.map(n => n.toFixed(1)).join(" ")).join(" ")).join("");
-  // ruộng bậc thang
-  let ruong = ""; for (let i = 0; i < 13; i++) { const y = 1010 + i * 21, m = ["#f1c04d", "#dcbf46", "#b9c351", "#e9b13b"][i % 4]; let d = `M${W0} 1300`; for (let x = W0; x <= W1; x += 40) d += `L${x} ${(y + Math.sin(x / 74 + i * .55) * 11 + Math.sin(x / 31 + i) * 3.5).toFixed(1)}`; ruong += `<path d="${d}L${W1} 1300Z" fill="${m}" stroke="#8d8a2c" stroke-width="1.6"/>`; }
-  c.push(`<defs><linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174f7a"/><stop offset=".22" stop-color="#2f7ea6"/><stop offset=".5" stop-color="#8fcad3"/><stop offset=".74" stop-color="#ffe2a6"/><stop offset="1" stop-color="#f6b75f"/></linearGradient><clipPath id="cNui"><path d="${NUI}"/></clipPath></defs>
-  <rect x="${W0}" y="-700" width="${W1 - W0}" height="2100" fill="#174f7a"/><rect x="${W0}" y="0" width="${W1 - W0}" height="1240" fill="url(#gTroi)"/>
-  <circle cx="470" cy="760" r="46" fill="#fff3cf"/>`);
-  c.push(dai(720, 150, 90, "#7fb6c0"), dai(860, 130, 80, "#5c9ba6"), `<g class="may m1">${may(-10, 640, 1.1, .85)}${may(560, 590, 1.3, .8)}${may(-330, 560, 1.5, .8)}${may(900, 700, 1.6, .8)}</g>`, dai(960, 90, 70, "#3f8288"));
-  c.push(`<path d="${NUI}" fill="#8197a8"/><g clip-path="url(#cNui)">
-    <path d="M-200 470L150 452L215 474L262 440L300 470L345 436L400 470L800 460V1300H-200Z" fill="#4d8f84"/>
-    <path d="M-200 700L90 676L160 706L228 672L300 712L372 674L440 706L800 690V1300H-200Z" fill="#2c7160"/>
-    <path d="M290 228L276 300L300 372L282 470L316 560L296 660L338 760L322 880L372 980L360 1300H800V228Z" fill="#0e3346" opacity=".2"/>
-    <path d="M290 228L262 306L240 352L250 372L268 344L278 366L288 318L300 344L318 306L306 252Z" fill="#f4f8f6"/>
-    <path d="M196 548L232 520L250 560L214 640L180 650ZM104 812L150 770L176 820L130 900L80 890ZM360 520L396 530L420 600L380 584Z" fill="#fff" opacity=".1"/></g>`);
-  c.push(rai(300, 470, 12, 26, da), rai(480, 690, 34, 24, quyen), rai(700, 985, 60, 26, thong), ruong, nha(40, 1126, 1), nha(148, 1172, .85), nha(440, 1150, .9), nha(-60, 1160, .9), nha(620, 1140, .9));
-  c.push(`<path d="${duong}" fill="none" stroke="#10303f" stroke-opacity=".28" stroke-width="11" stroke-linecap="round"/><path d="${duong}" fill="none" stroke="#fff6dc" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>`);
-  c.push(leu(182, 868, "#f28c38"), leu(170, 608, "#2f7ea6"));
-  c.push(MOC.map(([x, y], i) => i === 12 ? "" : `<g class="moc" id="moc${i}" transform="translate(${x} ${y})"><circle r="${i % 4 ? 8 : 11}" /><text y="${i % 4 ? 4 : 4.5}" text-anchor="middle">${i || ""}</text></g>`).join(""));
-  // chóp kim loại trên đỉnh và lá cờ (cờ chỉ hiện khi lên tới đỉnh)
-  c.push(`<g transform="translate(290 238)"><path d="M-17 0L6-34L20 0Z" fill="#dfe8ec"/><path d="M6-34L20 0H4Z" fill="#9fb2bd"/><path d="M-17 0L6-34L20 0Z" fill="none" stroke="#10303f" stroke-width="1.6" stroke-linejoin="round"/></g>
-  <g id="co" transform="translate(322 240)"><path d="M0 0V-58" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path class="vai" d="M1-57H36V-33H1Z" fill="#da251d"/><path class="vai" d="M18.500-53.500l2.100 6.300h6.700l-5.400 3.900 2.100 6.400-5.500-4-5.500 4 2.100-6.400-5.400-3.900h6.700z" fill="#ff0"/></g>`);
+  const NHA = {
+    nha: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20 0V-14H20V0Z" fill="#7a5636"/><path d="M-28-12L-14-32H14L28-12Z" fill="#4a3424"/><path d="M-5 0V-10H5V0Z" fill="#ffdf8e"/></g>`,
+    san: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0v-10M-8 0v-10M8 0v-10M22 0v-10" stroke="#4a3424" stroke-width="3"/><path d="M-26-9V-22H26V-9Z" fill="#7a5636"/><path d="M-32-20L-20-42H20L32-20Z" fill="#5d3a22"/><path d="M-4-9V-19H5V-9Z" fill="#ffdf8e"/></g>`,
+    nharong: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-18 0v-10M0 0v-10M18 0v-10" stroke="#2a1c14" stroke-width="3"/><path d="M-22-9V-20H22V-9Z" fill="#6b4a30"/><path d="M-28-18L-13-66H13L28-18Z" fill="#8a6238"/><path d="M0-66H13L28-18H0Z" fill="#3a2415" opacity=".35"/><path d="M-14-10V-17H-5V-10ZM5-10V-17H14V-10Z" fill="#ffd36b"/></g>`,
+    thotnot: (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 0C-1-28 1-50 0-74" fill="none" stroke="#6b5236" stroke-width="6" stroke-linecap="round"/>${[-150, -120, -90, -60, -30, 0, 180].map(g => `<path transform="translate(0 -76) rotate(${g})" d="M2 0C10-9 24-10 32-3L27 0L32 4C24 10 10 9 2 0Z" fill="${g % 60 ? "#2f7a3e" : "#1f5f33"}"/>`).join("")}</g>`
+  }[N.nha];
+  const duong = "M" + N.moc[0].join(" ") + DOAN.map(d => "C" + d.slice(1).map(p => p.map(n => n.toFixed(1)).join(" ")).join(" ")).join("");
+  let ruong = ""; for (let i = 0; i < 13; i++) { const y = 1010 + i * 21; let d = `M${W0} 1300`; for (let x = W0; x <= W1; x += 40) d += `L${x} ${(y + Math.sin(x / 74 + i * .55) * 11 + Math.sin(x / 31 + i) * 3.5).toFixed(1)}`; ruong += `<path d="${d}L${W1} 1300Z" fill="${N.dat[i % 4]}" stroke="#10303f" stroke-opacity=".28" stroke-width="1.6"/>`; }
+  c.push(`<defs><linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1">${N.troi.map((m, i) => `<stop offset="${[0, .4, .74, 1][i]}" stop-color="${m}"/>`).join("")}</linearGradient>${N.nui.map((k, i) => `<clipPath id="cNui${i}"><path d="${k.d}"/></clipPath>`).join("")}</defs>
+  <rect x="${W0}" y="-700" width="${W1 - W0}" height="2100" fill="${N.troi[0]}"/><rect x="${W0}" y="0" width="${W1 - W0}" height="1240" fill="url(#gTroi)"/>`);
+  if (N.dem) c.push(Array.from({length: 90}, () => `<circle cx="${(r.f() * 1900 - 700).toFixed(0)}" cy="${(r.f() * 1000 - 380).toFixed(0)}" r="${(.9 + r.f() * 1.8).toFixed(1)}" fill="#fff" opacity="${(.45 + r.f() * .55).toFixed(2)}"/>`).join(""));
+  const [sx, sy, sr, sm] = N.sang; c.push(`<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${sm}"/>${N.dem ? `<circle cx="${sx + 15}" cy="${sy - 8}" r="${sr - 5}" fill="#16285a"/>` : ""}`);
+  c.push(dai(720, 150, 90, N.xa[0]), dai(860, 130, 80, N.xa[1]), `<g class="may m1">${may(-10, 640, 1.1, .85)}${may(560, 590, 1.3, .8)}${may(-330, 560, 1.5, .8)}${may(900, 700, 1.6, .8)}</g>`, dai(960, 90, 70, N.xa[2]));
+  c.push(N.nui.map((k, i) => `<path d="${k.d}" fill="${k.mau}"/><g clip-path="url(#cNui${i})">${k.lop.map(([d, m, o]) => `<path d="${d}" fill="${m}"${o ? ` opacity="${o}"` : ""}/>`).join("")}</g>`).join(""));
+  if (N.them === "captreo") c.push(`<path d="M-300 1010L-60 880L ${dinh[0] - 26} ${dinh[1] + 6}" fill="none" stroke="#1c1f48" stroke-width="2.200"/>${[[-180, 945], [-6, 777], [90, 583], [180, 402]].map(([x, y], i) => `<g transform="translate(${x} ${y})"><path d="M0 0V13" stroke="#1c1f48" stroke-width="2"/><rect x="-13" y="12" width="26" height="20" rx="5" fill="${i % 2 ? "#e9b13b" : "#d8345f"}" stroke="#1c1f48" stroke-width="1.500"/><path d="M-9 16h7v7h-7zM2 16h7v7H2z" fill="#eaf4f7"/></g>`).join("")}`);
+  c.push(N.cay.map(([k, a, b, n, d]) => rai(a, b, n, d, VE[k])).join(""), ruong, NHA(40, 1126, 1), NHA(148, 1172, .85), NHA(440, 1150, .9), NHA(-60, 1160, .9), NHA(620, 1140, .9));
+  c.push(`<path d="${duong}" fill="none" stroke="#10303f" stroke-opacity="${N.dem ? .6 : .28}" stroke-width="11" stroke-linecap="round"/><path d="${duong}" fill="none" stroke="#fff6dc" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11"/>`);
+  if (N.them === "khicau") c.push([[86, 470, .9, "#e4572e", "#ffd166"], [520, 380, .7, "#7b4fb0", "#f7c6e0"], [-150, 700, 1, "#1f7a8c", "#ffe08a"]].map(([x, y, s, a, b]) => `<g class="may m2"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0-62C-46-62-52-14-14 22H14C52-14 46-62 0-62Z" fill="${a}"/><path d="M0-62C-20-50-20-8-6 22H6C20-8 20-50 0-62Z" fill="${b}"/><path d="M-12 22L-7 40M12 22L7 40" stroke="#10303f" stroke-width="1.600"/><rect x="-9" y="40" width="18" height="13" rx="3" fill="#7a5636"/></g></g>`).join(""));
+  c.push(Object.keys(N.tram).map((t, i) => { const [x, y] = N.moc[t], b = N.n > 12 && N.moc[t][1] === 452; return b ? "" : leu(x + (x < 290 ? -36 : 36), y - 4, ["#f28c38", "#2f7ea6", "#8a5bb5", "#d8345f"][i % 4]); }).join(""));
+  if (N.n === 16) { const [x, y] = N.moc[8]; c.push(`<g transform="translate(${x} ${y - 10})"><path d="M0 0V-46" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path d="M1-45L30-35L1-25Z" fill="#f1c04d"/></g>`); }
+  c.push(N.moc.map(([x, y], i) => i === N.n ? "" : `<g class="moc" id="moc${i}" transform="translate(${x} ${y})"><circle r="${N.tram[i] || !i ? 11 : 8}" /><text y="4" text-anchor="middle"${i > 9 && !N.tram[i] ? ' style="font-size:9.500px"' : ""}>${i || ""}</text></g>`).join(""));
+  if (N.them === "chop") c.push(`<g transform="translate(290 238)"><path d="M-17 0L6-34L20 0Z" fill="#dfe8ec"/><path d="M6-34L20 0H4Z" fill="#9fb2bd"/><path d="M-17 0L6-34L20 0Z" fill="none" stroke="#10303f" stroke-width="1.600" stroke-linejoin="round"/></g>`);
+  else c.push(`<g transform="translate(${dinh[0]} ${dinh[1] + 2})"><path d="M-13 0V-15L0-20L13-15V0Z" fill="#dfe0d4" stroke="#10303f" stroke-width="1.600" stroke-linejoin="round"/><path d="M-6-9H6M-6-5H6" stroke="#8a9a9a" stroke-width="1.600"/></g>`);
+  c.push(`<g id="co" transform="translate(${dinh[0] + 32} ${dinh[1] + 2})"><path d="M0 0V-58" stroke="#10303f" stroke-width="3" stroke-linecap="round"/><path class="vai" d="M1-57H36V-33H1Z" fill="#da251d"/><path class="vai" d="M18.500-53.500l2.100 6.300h6.700l-5.400 3.900 2.100 6.400-5.500-4-5.500 4 2.100-6.400-5.400-3.900h6.700z" fill="#ff0"/></g>`);
   c.push(`<g id="nguoi"><ellipse cx="0" cy="1" rx="15" ry="3.500" fill="#10303f" opacity=".25"/><g id="xoay"><g id="huong">
     <path class="chan c1" d="M-2-17L-7-1H-1" /><path class="chan c2" d="M3-17L6-1H12"/>
     <rect x="-17" y="-39" width="13" height="21" rx="5" fill="#e9b13b" stroke="#10303f" stroke-width="1.500"/>
@@ -607,20 +1559,22 @@ function veNui(svg) {
     <g class="tay"><path d="M4-34L14-26" stroke="#d8345f" stroke-width="5.500" stroke-linecap="round"/><path d="M15-30L18 0" stroke="#5a4632" stroke-width="2.200" stroke-linecap="round"/><circle cx="15" cy="-26" r="2.800" fill="#f3c9a0"/></g>
     <circle cx="2" cy="-48" r="9" fill="#f3c9a0" stroke="#10303f" stroke-width="1.500"/><path d="M-8-49C-8-62 12-62 12-49L13-47H-8Z" fill="#1d5c4e" stroke="#10303f" stroke-width="1.500" stroke-linejoin="round"/><circle cx="2" cy="-60" r="3.200" fill="#fff6dc"/>
     <circle cx="7" cy="-45" r="1.300" fill="#10303f"/><path class="mieng" d="M5-41.500Q7.500-39.800 9.500-42" fill="none" stroke="#10303f" stroke-width="1.200" stroke-linecap="round"/></g></g></g>`);
-  c.push(`<g class="may m2">${may(30, 700, .8, .9)}${may(540, 780, .9, .9)}${may(470, 420, .6, .85)}${may(84, 330, .7, .85)}</g><g id="hat"></g>`);
+  c.push(`<g class="may m2">${may(30, 700, .8, .9)}${may(540, 780, .9, .9)}${may(N.n === 16 ? 290 : 470, 420, .6, .85)}${may(N.n === 16 ? -20 : 84, 330, .7, .85)}</g><g id="hat"></g>`);
   svg.innerHTML = c.join("");
+  svg.setAttribute("aria-label", `Núi ${N.ten.replace(/^Núi /, "")} với đường mòn ${N.n} chặng và người leo núi`);
 }
 
 /* Máy quay và người leo núi */
 const Canh = {
-  svg: null, u: 0, cam: [290, 620, 600], dangLeo: 0,
-  dung(svg) { this.svg = svg; veNui(svg); this.dat(0); new ResizeObserver(() => this.quay()).observe(svg); },
+  svg: null, nui: null, u: 0, cam: [290, 620, 600], dangLeo: 0,
+  dung(svg) { this.svg = svg; new ResizeObserver(() => this.nui && this.quay()).observe(svg); },
+  mo(nui) { if (this.nui === nui) return; this.dangLeo++; this.nui = nui; veNui(this.svg, nui); this.dat(0); },
   tiLe() { const b = this.svg.getBoundingClientRect(); return b.height ? b.width / b.height : 1; },
   quay(x, y, w) { if (x !== undefined) this.cam = [x, y, w]; const [cx, cy, cw] = this.cam, k = this.tiLe(), h = cw / k; this.svg.setAttribute("viewBox", `${(cx - cw / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${cw.toFixed(1)} ${h.toFixed(1)}`); },
   toanCanh() { const k = this.tiLe(); return k < .62 ? [286, 548, 1370 * k] : [286, 610, 1290 * k]; },
   gan(u) { const [x, y] = viTri(u), k = this.tiLe(), w = k > 1 ? Math.max(330, 235 * k) : 400; return [x * .72 + 290 * .28, y - (w / k) * (.14), w]; },
   dat(u, to = 1) { this.u = u; const [x, y] = viTri(u); this.svg.querySelector("#nguoi").setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${to})`); },
-  toMoc(n) { this.svg.querySelectorAll(".moc").forEach((m, i) => m.classList.toggle("qua", i < n)); this.svg.classList.toggle("toi", n === 12); },
+  toMoc(n) { this.svg.querySelectorAll(".moc").forEach((m, i) => m.classList.toggle("qua", i < n)); this.svg.classList.toggle("toi", n === this.nui.n); },
   chay(ms, ve) { if (matchMedia("(prefers-reduced-motion:reduce)").matches) ms = 1; const ma = ++this.dangLeo, t0 = performance.now(); return new Promise(ok => { const f = t => { if (ma !== this.dangLeo) return ok(false); const k = Math.max(0, Math.min(1, (t - t0) / ms)); ve(k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, k); k < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); }); },
   bay(dich, ms = 900) { const a = [...this.cam]; return this.chay(ms, e => this.quay(...a.map((v, i) => v + (dich[i] - v) * e))); },
   async di(toi) {                                                      // toi > u: leo lên; toi < u: trượt xuống
@@ -633,8 +1587,20 @@ const Canh = {
     n.classList.remove("di", "truot");
     if (!xong) return; this.dat(toi);
   },
-  hoa() { const g = this.svg.querySelector("#hat"), r = xucXac(Date.now()), [x, y] = viTri(12); g.innerHTML = Array.from({length: 46}, () => `<path class="canh" style="--x:${(r.f() * 260 - 130).toFixed(0)}px;--y:${(120 + r.f() * 130).toFixed(0)}px;--q:${(r.f() * 720).toFixed(0)}deg;animation-delay:${(r.f() * 1.4).toFixed(2)}s" d="M${(x + r.f() * 240 - 120).toFixed(0)} ${(y - 130 + r.f() * 50).toFixed(0)}q5-7 10 0q-5 7-10 0Z" fill="${r.p(["#e0436c", "#f28aa5", "#fff", "#f1c04d"])}"/>`).join(""); }
+  hoa() { const g = this.svg.querySelector("#hat"), r = xucXac(Date.now()), [x, y] = viTri(this.nui.n); g.innerHTML = Array.from({length: 46}, () => `<path class="canh" style="--x:${(r.f() * 260 - 130).toFixed(0)}px;--y:${(120 + r.f() * 130).toFixed(0)}px;--q:${(r.f() * 720).toFixed(0)}deg;animation-delay:${(r.f() * 1.4).toFixed(2)}s" d="M${(x + r.f() * 240 - 120).toFixed(0)} ${(y - 130 + r.f() * 50).toFixed(0)}q5-7 10 0q-5 7-10 0Z" fill="${r.p(["#e0436c", "#f28aa5", "#fff", "#f1c04d"])}"/>`).join(""); }
 };
+
+/* Hình thu nhỏ của từng ngọn núi trên màn hình chọn núi (khung 200 x 100, chân núi ở đáy) */
+const HINH_NHO = {
+  totnghiep: [`<path d="M0 100L40 62L66 74L104 40L128 62L150 34L176 58L214 22L240 50L262 40L300 78L330 62L372 100Z" fill="#5c9ba6"/><path d="M58 100L92 66L112 72L140 38L152 42L184 4L196 -4L208 6L226 30L238 32L262 62L282 66L316 100Z" fill="#8197a8"/><path d="M196-4L188 26L202 46L190 70L206 100H316L282 66L262 62L238 32L226 30L208 6Z" fill="#0e3346" opacity=".22"/><path d="M140 38L152 42L184 4L196-4L208 6L226 30L214 26L204 34L194 22L182 32L170 28L156 48L148 44Z" fill="#f4f8f6"/><path d="M58 100L92 66L112 72L128 80L150 70L174 84L200 72L226 86L252 74L284 88L316 100Z" fill="#2c7160"/><path d="M188-4L198-20L206-4Z" fill="#dfe8ec" stroke="#10303f" stroke-width="1.200"/>`, [196, -6], "0 -26 372 126"],
+  hk1: [`<path d="M66 100C88 84 98 22 128 14C158 22 168 84 192 100Z" fill="#4f9560"/><path d="M128 14C140 40 132 70 142 100H192C168 84 158 22 128 14Z" fill="#0b3a3a" opacity=".18"/><path d="M6 100C28 88 40 40 70 32C100 40 110 88 134 100Z" fill="#6fb574"/><path d="M70 32C82 56 74 78 84 100H134C110 88 100 40 70 32Z" fill="#0b3a3a" opacity=".16"/><path d="M20 78q18-10 36-2q16-9 34 2q-34 8-70 0ZM116 60q14-8 28-1q12-6 24 2q-26 6-52-1Z" fill="#fff" opacity=".75"/>`, [128, 14]],
+  hk2: [`<path d="M4 100L34 62L46 60L70 14L82 24L100 60L122 100Z" fill="#6b8ca0"/><path d="M70 14L74 44L66 70L78 100H122L100 60L82 24Z" fill="#0d2348" opacity=".25"/><path d="M70 100L98 66L112 60L134 32L146 36L166 66L194 100Z" fill="#7da09b"/><path d="M134 32L138 60L130 80L142 100H194L166 66L146 36Z" fill="#0d2348" opacity=".2"/>${[14, 30, 44, 60, 76, 92, 108, 124, 140, 156, 172, 186].map((x, i) => `<path d="M${x} ${72 + i % 3 * 5}l8 28h-16z" fill="${i % 2 ? "#1b5748" : "#28705a"}"/>`).join("")}`, [70, 14]],
+  nhiet: [`<path d="M6 100L44 60L70 26L80 22L90 32L112 33L124 18L134 20L158 58L194 100Z" fill="#a4603f"/><path d="M80 22L90 32L112 33L124 18L120 34L108 40L92 39Z" fill="#5c2f26"/><path d="M6 100L34 71L58 78L84 68L112 80L140 68L172 74L194 100Z" fill="#7f9a3c"/><path d="M134 20L128 50L140 74L134 100H194L158 58Z" fill="#3b1f1c" opacity=".2"/>${[[30, 90], [46, 82], [60, 93], [78, 84], [94, 94], [108, 87], [124, 93], [142, 82], [158, 92], [174, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.200" fill="#ffc928"/>`).join("")}`, [126, 18]],
+  tu: [`<path d="M4 100L48 66L84 24L100 12L116 24L150 66L196 100Z" fill="#5a7391"/><path d="M4 100L48 66L70 76L96 62L124 77L150 66L196 100Z" fill="#2d6a58"/><path d="M100 12L98 40L110 66L102 100H196L150 66L116 24Z" fill="#1c1f48" opacity=".24"/><path d="M0 74L92 18" stroke="#fff" stroke-width="1.500"/>${[[22, 61, "#ff6d8f"], [58, 39, "#ffd166"]].map(([x, y, m]) => `<path d="M${x} ${y}v5" stroke="#fff" stroke-width="1.500"/><rect x="${x - 7}" y="${y + 4}" width="14" height="10" rx="3" fill="${m}" stroke="#1c1f48"/>`).join("")}`, [100, 12]],
+  khi: [`<path d="M4 100C40 88 52 30 100 14C148 30 160 88 196 100Z" fill="#3f8f58"/><path d="M4 100C24 92 36 78 46 62C70 78 92 60 112 72C132 82 146 66 156 66C166 82 178 94 196 100Z" fill="#23633c"/><path d="M100 14C112 40 102 70 114 100H196C160 88 148 30 100 14Z" fill="#0b3a3a" opacity=".16"/><g transform="translate(168 26)"><path d="M0-20C-16-20-18-3-5 9H5C18-3 16-20 0-20Z" fill="#e4572e"/><path d="M0-20C-7-15-7-2-2 9H2C7-2 7-15 0-20Z" fill="#ffd166"/><path d="M-4 9L-2.500 14H2.500L4 9" fill="none" stroke="#fff"/><rect x="-3.500" y="14" width="7" height="5" rx="1" fill="#7a5636"/></g><path d="M8 56q10-12 22-4q12-8 20 5q-20 7-42-1Z" fill="#fff" opacity=".9"/>`, [100, 14]],
+  hatnhan: [`<path d="M2 100L24 76L36 72L58 42L68 40L92 10L102 6L114 22L126 28L142 52L156 58L176 82L198 100Z" fill="#51699b"/><path d="M102 6L98 34L110 60L102 100H198L176 82L156 58L142 52L126 28L114 22Z" fill="#050d28" opacity=".34"/>${[8, 22, 36, 50, 64, 80, 96, 112, 128, 144, 160, 176, 190].map((x, i) => `<path d="M${x} ${76 + i % 3 * 4}l7 24h-14z" fill="${i % 2 ? "#12344a" : "#1d4a60"}"/>`).join("")}<circle cx="168" cy="20" r="9" fill="#fdf4d2"/>${[[20, 22], [44, 12], [66, 20], [140, 10], [188, 44], [8, 48]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.500" fill="#fff"/>`).join("")}`, [102, 6]]
+};
+const veNho = (id, co) => { const [h, [x, y], vb] = HINH_NHO[id]; return `<svg viewBox="${vb || "0 -8 200 108"}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${h}${co ? `<g transform="translate(${x} ${y})"><path d="M0 0V-24" stroke="#10303f" stroke-width="2" stroke-linecap="round"/><path d="M1-24H18V-13H1Z" fill="#da251d"/><path d="M9.500-22l1 2.700h2.800l-2.200 1.700.8 2.700-2.400-1.600-2.400 1.600.8-2.700-2.200-1.700h2.800z" fill="#ff0"/></g>` : ""}</svg>`; };
 
 </script>
 <script>
@@ -642,7 +1608,13 @@ const Canh = {
 {
 const $ = s => document.querySelector(s), KHOA = "leo-nui-vat-li:nhiet12:v1", THEO = Object.fromEntries(CAU_HOI.map(q => [q.id, q]));
 const doc = () => { try { return JSON.parse(localStorage.getItem(KHOA)) || {}; } catch { return {}; } };
-let kho = Object.assign({luot: null, cao: 0, dinh: 0, gap: {}, tieng: true}, window.claude?.hot?.data?.kho || doc());
+/* Tiến độ bản 2: mỗi ngọn núi giữ riêng lượt đang leo, chặng cao nhất, số lần lên đỉnh. Bản đầu chỉ có một ngọn núi, nay là núi của chương Vật lí nhiệt. */
+const nangCap = k => {
+  if (!k.nui) { k = {nui: {nhiet: {luot: k.luot || null, cao: k.cao ? DO_CAO_CU.filter(h => h <= k.cao).length - 1 : 0, dinh: k.dinh || 0}}, gap: k.gap || {}, tieng: k.tieng !== false}; }
+  for (const n of NUI) k.nui[n.id] = Object.assign({luot: null, cao: 0, dinh: 0}, k.nui[n.id]);
+  return Object.assign({gap: {}, tieng: true}, k);
+};
+let kho = nangCap(window.claude?.hot?.data?.kho || doc()), nui = NUI[0], cua = kho.nui[nui.id];      // nui: ngọn núi đang mở; cua: tiến độ của ngọn núi đó
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(kho)); } catch { /* máy chặn lưu: vẫn chơi bình thường */ } };
 window.claude?.hot?.snapshot?.(() => ({kho}));
 let L = null, cau = null, chon = null, tt = "";                       // L: lượt chơi; cau: câu đang hiện; chon: phần học sinh chọn
@@ -662,15 +1634,14 @@ const TIENG = {
 const keu = t => { if (!kho.tieng) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); TIENG[t](); } catch { /* không có âm thanh cũng không sao */ } };
 
 /* ── Chọn câu ── */
-const KIEU = {1: ["chon", "chon", "chon", "chon"], 2: ["chon", "ds", "chon", "chon"], 3: ["ngan", "ds", "ngan", "chon"]};
 function chonCau() {
-  const cuoi = L.chang === 11, den = L.cho.filter(c => cuoi || c.han <= L.so);
+  const cuoi = L.chang === nui.n - 1, den = L.cho.filter(c => cuoi || c.han <= L.so);
   if (den.length) return {id: den[0].id, hat: hat(), lai: true};
-  const muc = Math.min(3, Math.floor(L.chang / 4) + 1), kieu = KIEU[muc][L.chang % 4], cho = new Set(L.cho.map(c => c.id));
-  let ds = CAU_HOI.filter(q => q.muc === muc && !L.qua.includes(q.id) && !cho.has(q.id));
-  if (!ds.length) ds = CAU_HOI.filter(q => q.muc === muc && !cho.has(q.id));
-  const demBai = b => L.qua.filter(id => THEO[id].bai === b).length;
-  const diem = q => (q.dang === kieu ? 0 : 6) + demBai(q.bai) * 3 + Math.min(4, kho.gap[q.id] || 0) * 1.6 + Math.random();
+  const y = nui.yeu(L.chang), cho = new Set(L.cho.map(c => c.id)), hop = q => q.muc === y.muc && y.chuong.includes(chuongCua(q.bai)) && !cho.has(q.id);
+  let ds = CAU_HOI.filter(q => hop(q) && !L.qua.includes(q.id));
+  if (!ds.length) ds = CAU_HOI.filter(hop);
+  const dem = f => L.qua.filter(id => f(THEO[id].bai)).length;
+  const diem = q => (q.dang === y.dang ? 0 : 20) + dem(b => b === q.bai) * 3 + (y.chuong.length > 1 ? dem(b => chuongCua(b) === chuongCua(q.bai)) * 5 : 0) + Math.min(4, kho.gap[q.id] || 0) * 1.6 + Math.random();
   return {id: ds.map(q => [diem(q), q.id]).sort((a, b) => a[0] - b[0])[0][1], hat: hat(), lai: false};
 }
 function dungCau(c) {
@@ -682,13 +1653,14 @@ function dungCau(c) {
 
 /* ── Màn hình ── */
 const TIM = '<path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/>';
-function hud(cao = DO_CAO[L.chang]) {
-  $("#cao").innerHTML = docCao(cao) + "<small> m</small>"; $("#chang").textContent = L.chang === 12 ? "Đỉnh núi" : `Chặng ${L.chang + 1} trên 12`;
-  $("#soi").textContent = `Nước sôi ở ${Math.round(nhietSoi(cao))} °C`;
-  $("#tim").innerHTML = [0, 1, 2].map(i => `<svg viewBox="0 0 24 24" class="${i < L.mang ? "" : "het"}">${TIM}</svg>`).join(""); $("#tim").setAttribute("aria-label", `Còn ${L.mang} mạng`);
+function hud() {
+  const c = L.chang, dinh = c === nui.n, cao = nui.cao?.(c);
+  $("#ten").textContent = nui.ten; $("#cao").textContent = dinh ? "Đỉnh núi" : `Chặng ${c + 1}/${nui.n}`;
+  $("#soi").innerHTML = cao ? `${dinh ? "" : nui.phan(c) + ", "}${docCao(cao)} m<br>Nước sôi ở ${Math.round(nhietSoi(cao))} °C` : ""; $("#soi").hidden = !cao;
+  $("#tim").innerHTML = Array.from({length: nui.mang}, (_, i) => `<svg viewBox="0 0 24 24" class="${i < L.mang ? "" : "het"}">${TIM}</svg>`).join(""); $(".phai").classList.toggle("nhieu", nui.mang > 3); $("#tim").setAttribute("aria-label", `Còn ${L.mang} mạng`);
 }
 const nhan = () => `<div class="nhan"><b class="m${cau.q.muc}">${MUC[cau.q.muc]}</b>${cau.lai ? "<i>Gặp lại câu đã sai</i>" : ""}<span>Bài ${cau.q.bai}. ${BAI[cau.q.bai].ten}</span></div>`;
-const goi = {ngan: d => `<p class="lam">${["Làm tròn kết quả đến hàng đơn vị.", "Làm tròn kết quả đến chữ số hàng phần mười. Dùng dấu phẩy hoặc dấu chấm đều được."][d]}</p>`};
+const goi = {ngan: d => `<p class="lam">${["Làm tròn kết quả đến hàng đơn vị.", "Làm tròn kết quả đến chữ số hàng phần mười.", "Làm tròn kết quả đến chữ số hàng phần trăm."][d]}</p>`};
 
 function veCau(kq) {
   const q = cau.q, xong = !!kq; let h = "";
@@ -701,7 +1673,7 @@ function veCau(kq) {
   $("#cuon").scrollTop = 0;
 }
 function hoiCau() {
-  document.body.className = "choi"; $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false;
+  document.body.className = "choi"; $("#chonnui").hidden = $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false;
   if (!L.cau) { L.cau = chonCau(); L.so++; luu(); }
   cau = dungCau(L.cau); chon = {chon: null, ds: [null, null, null, null], ngan: ""}[cau.q.dang]; tt = "hoi";
   hud(); veCau(); nut("Trả lời", true);
@@ -719,31 +1691,33 @@ async function tra() {
     dung = dungSo(v, cau.dap, cau.sole);
   } else if (d === "chon") dung = cau.chon[chon].dung;
   else { so4 = cau.y.filter((y, i) => y.k === chon[i]).length; dung = so4 === 4; }
-  const id = cau.id, bai = cau.q.bai, tu = L.chang, giu = so4 === 3;
+  const id = cau.id, bai = cau.q.bai, tu = L.chang, giu = so4 === 3, san = sanCua(nui, tu);
+  if (!cau.lai && !(tu in (L.diem ||= {}))) L.diem[tu] = d === "ds" ? [0, .1, .25, .5, 1][so4] : dung ? .25 : 0;      // điểm theo thang đề tốt nghiệp, chỉ tính câu trả lời đầu tiên ở mỗi chặng
   kho.gap[id] = (kho.gap[id] || 0) + 1; if (!L.qua.includes(id)) L.qua.push(id);
   const b = L.bai[bai] ||= [0, 0]; b[1]++; if (dung) b[0]++;
   L.cho = L.cho.filter(c => c.id !== id); if (!dung) L.cho.push({id, han: L.so + 2});
   let y2 = "", hoi = false;
   if (dung) {
-    if (cau.lai) { L.go++; if (L.mang < 3) { L.mang++; hoi = true; } }
-    if (tu === 11 && L.cho.length) y2 = `Còn ${L.cho.length} câu từng sai phải làm lại rồi mới lên đỉnh được.`; else L.chang++;
-  } else if (!giu) { L.mang--; if (tu % 4) L.chang--; }
+    if (cau.lai) { L.go++; if (L.mang < nui.mang) { L.mang++; hoi = true; } }
+    if (tu === nui.n - 1 && L.cho.length) y2 = `Còn ${L.cho.length} câu từng sai phải làm lại rồi mới lên đỉnh được.`;
+    else if (nui.phan && cau.lai) y2 = "Đây là câu gỡ lại nên em chưa lên chặng mới."; else L.chang++;      // núi tốt nghiệp: đủ 28 câu của đề, câu gỡ lại không thay cho câu nào
+  } else if (!giu) { L.mang--; if (tu > san) L.chang--; }
   if (!dung) { const s = L.sai.findIndex(s => s.id === id); if (s >= 0) L.sai.splice(s, 1); L.sai.push({id, hat: cau.hat}); }
-  if (dung && L.chang === 12) L.thang = true;
+  if (dung && L.chang === nui.n) L.thang = true;
   if (L.mang <= 0) L.het = true;
-  kho.cao = Math.max(kho.cao, DO_CAO[L.chang]); if (L.thang) kho.dinh++;
+  cua.cao = Math.max(cua.cao, L.chang); if (L.thang) cua.dinh++;
   L.cau = null; luu();
 
-  const len = L.chang > tu, tram = len && L.chang % 4 === 0 && L.chang < 12;
-  const tieu = dung ? (L.thang ? "Đúng rồi, em lên tới đỉnh!" : tram ? `Đúng rồi, em tới ${TRAM[L.chang].toLowerCase()}!` : len ? "Đúng rồi, lên một chặng!" : "Đúng rồi!") : giu ? "Đúng 3 trên 4 ý, em đứng yên tại chỗ" : L.chang < tu ? "Chưa đúng, tụt xuống một chặng" : "Chưa đúng, mất một mạng";
-  const phu = [so4 !== null && !dung && !giu ? `Em đúng ${so4} trên 4 ý.` : "", giu ? "Không mất mạng. Câu này sẽ quay lại." : !dung && L.mang > 0 ? (L.chang === tu ? "Trạm nghỉ giữ em lại nên không bị tụt. " : "") + `Còn ${L.mang} mạng. Câu này sẽ quay lại, làm đúng thì hồi 1 mạng.` : "", hoi ? "Làm đúng câu từng sai nên em được hồi 1 mạng." : "", tram ? "Từ đây có sai cũng không tụt xuống dưới trạm này." : "", y2].filter(Boolean).join(" ");
+  const len = L.chang > tu, tram = len && nui.tram[L.chang];
+  const tieu = dung ? (L.thang ? "Đúng rồi, em lên tới đỉnh!" : tram ? `Đúng rồi, em tới ${tram}!` : len ? "Đúng rồi, lên một chặng!" : "Đúng rồi!") : giu ? "Đúng 3 trên 4 ý, em đứng yên tại chỗ" : L.chang < tu ? "Chưa đúng, tụt xuống một chặng" : "Chưa đúng, mất một mạng";
+  const phu = [so4 !== null && !dung && !giu ? `Em đúng ${so4} trên 4 ý.` : "", giu ? "Không mất mạng. Câu này sẽ quay lại." : !dung && L.mang > 0 ? (L.chang === tu ? tu ? "Trạm nghỉ giữ em lại nên không bị tụt. " : "" : "") + `Còn ${L.mang} mạng. Câu này sẽ quay lại, làm đúng thì hồi 1 mạng.` : "", hoi ? "Làm đúng câu từng sai nên em được hồi 1 mạng." : "", tram ? "Từ đây có sai cũng không tụt xuống dưới chỗ này." : "", y2].filter(Boolean).join(" ");
   const saiChon = d === "chon" && !dung ? `<p><b>Em chọn:</b> ${cau.chon[chon].t.replace(/\.$/, "")}. ${cau.chon[chon].g}</p>` : d === "ngan" && !dung ? `<p><b>Đáp số:</b> ${VN(cau.dap, cau.sole)} ${cau.dv}</p>` : "";
   const html = `<section class="kq ${dung ? "" : giu ? "giu" : "sai"}" role="status"><h2>${tieu}</h2>${phu ? `<p class="gi">${phu}</p>` : ""}${saiChon}${cau.giai ? `<p><b>Lời giải.</b> ${cau.giai}</p>` : ""}</section>`;
   tt = "di"; veCau({dung, html}); document.body.classList.add("xong");
-  hud(DO_CAO[L.chang]); nut(L.thang || L.het ? "Xem kết quả" : "Leo tiếp", true);
+  hud(); nut(L.thang || L.het ? "Xem kết quả" : "Leo tiếp", true);
   keu(dung ? "dung" : giu ? "giu" : "sai"); if (tram) keu("tram"); if (L.thang) keu("dinh");
   await new Promise(r => requestAnimationFrame(r));
-  await Canh.di(L.chang); Canh.toMoc(L.chang); if (L.thang) Canh.hoa();
+  if (!dung || L.chang !== tu) await Canh.di(L.chang); Canh.toMoc(L.chang); if (L.thang) Canh.hoa();
   if (L.het) keu("het");
   tt = "xem"; nut($("#nut").textContent, false);
 }
@@ -751,28 +1725,38 @@ const VN = (x, d) => so(x, d);
 
 /* ── Màn kết ── */
 function ket() {
-  tt = "ket"; document.body.className = "choi xong"; $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false; hud();
+  tt = "ket"; document.body.className = "choi xong"; $("#chonnui").hidden = $("#dau").hidden = true; $("#hud").hidden = $("#bang").hidden = false; hud();
   const tong = Object.values(L.bai).reduce((a, [d, t]) => [a[0] + d, a[1] + t], [0, 0]), bai = Object.entries(L.bai).map(([b, [d, t]]) => ({b, d, t, k: d / t})).sort((a, b) => a.k - b.k || b.t - a.t);
-  const yeu = bai.filter(x => x.k < .7);
-  $("#go").innerHTML = ""; $("#cuon").innerHTML = `<div id="ket"><h2>${L.thang ? "Em đã lên đỉnh Fansipan" : `Hết mạng ở ${docCao(DO_CAO[L.chang])} m`}</h2>
+  const yeu = bai.filter(x => x.k < .7), du = nui.phan && Object.keys(L.diem || {}).length === nui.n, diem = du && Object.values(L.diem).reduce((a, x) => a + x, 0), san = sanCua(nui, L.chang);
+  $("#go").innerHTML = ""; $("#cuon").innerHTML = `<div id="ket"><h2>${L.thang ? `Em đã lên đỉnh ${nui.ten}` : `Hết mạng ở chặng ${L.chang + 1} trên ${nui.n}`}</h2>
   <p class="lon">${L.thang ? (L.sai.length ? "Những câu từng sai em đều đã gỡ được trước khi lên đỉnh." : "Em không sai câu nào. Lượt sau câu hỏi và số liệu sẽ khác.") : `Xem lại phần cần ôn bên dưới rồi leo tiếp nhé.`}</p>
-  <div class="ba"><div><b>${tong[0]}/${tong[1]}</b>câu đúng</div><div><b>${docCao(DO_CAO[L.chang])}</b>mét</div><div><b>${L.go}</b>câu sai đã gỡ</div></div>
+  <div class="ba"><div><b>${tong[0]}/${tong[1]}</b>câu đúng</div><div><b>${du ? so(+diem.toFixed(2)) : `${L.chang}/${nui.n}`}</b>${du ? "điểm" : "chặng"}</div><div><b>${L.go}</b>câu sai đã gỡ</div></div>${du ? `<p class="lam">Điểm tính theo thang 10 của đề tốt nghiệp, chỉ lấy câu trả lời đầu tiên ở mỗi chặng.</p>` : ""}
   <h3>${yeu.length ? "Phần cần ôn đứng đầu danh sách" : "Kết quả theo từng bài"}</h3>${bai.map(x => `<div class="bb ${x.k < .7 ? "yeu" : ""}"><span>Bài ${x.b}. ${BAI[x.b].ten}</span><b>${x.d}/${x.t}</b><u><i style="width:${Math.max(3, x.k * 100)}%"></i></u>${x.k < .7 ? `<p>${BAI[x.b].nho}</p>` : ""}</div>`).join("")}
   ${L.sai.length ? `<h3>Những câu em đã sai</h3>${L.sai.map(s => { const c = dungCau(s); return `<details><summary>${c.de}</summary><div>${c.hinh || ""}${c.q.dang === "ds" ? c.y.map(y => `<p><b>${y.k ? "Đúng" : "Sai"}:</b> ${y.t} ${y.g}</p>`).join("") : `<p><b>Đáp án:</b> ${c.q.dang === "chon" ? c.chon.find(x => x.dung).t : VN(c.dap, c.sole) + " " + c.dv}</p><p>${c.giai}</p>`}</div></details>`; }).join("")}` : ""}
-  ${L.het && L.chang >= 4 ? '<button type="button" class="nut phu" data-lam="lai">Leo lại từ chân núi</button>' : ""}<button type="button" class="nut phu" data-lam="ve">Về màn hình đầu</button></div>`;
-  $("#cuon").scrollTop = 0; const san = L.chang - L.chang % 4;
-  nut(L.het && L.chang >= 4 ? `Leo tiếp từ ${TRAM[san].toLowerCase()}` : "Leo lượt mới", false);
+  ${L.het && san ? '<button type="button" class="nut phu" data-lam="lai">Leo lại từ chân núi</button>' : ""}<button type="button" class="nut phu" data-lam="ve">Chọn núi khác</button></div>`;
+  $("#cuon").scrollTop = 0;
+  nut(L.het && san ? `Leo tiếp từ ${nui.tram[san]}` : "Leo lượt mới", false);
 }
-const moi = () => ({chang: 0, mang: 3, so: 0, cho: [], qua: [], bai: {}, sai: [], go: 0, cau: null, het: false, thang: false});
-function batDau(l) { kho.luot = L = l; luu(); Canh.svg.querySelector("#hat").innerHTML = ""; Canh.dat(L.chang); Canh.toMoc(L.chang); hoiCau(); }
-function veDau() {
-  tt = "dau"; document.body.className = ""; $("#dau").hidden = false; $("#hud").hidden = $("#bang").hidden = true;
-  const l = kho.luot, do_ = l && !l.het && !l.thang && l.so > 0;
-  $("#tiep").hidden = !do_; if (do_) $("#tiep").textContent = `Leo tiếp từ ${docCao(DO_CAO[l.chang])} m`;
+const moi = () => ({chang: 0, mang: nui.mang, so: 0, cho: [], qua: [], bai: {}, sai: [], go: 0, diem: {}, cau: null, het: false, thang: false});
+function batDau(l) { cua.luot = L = l; luu(); Canh.mo(nui); Canh.svg.querySelector("#hat").innerHTML = ""; Canh.dat(L.chang); Canh.toMoc(L.chang); hoiCau(); }
+const doDang = c => c.luot && !c.luot.het && !c.luot.thang && c.luot.so > 0;
+function moNui(id) {                                                  // màn hình đầu của một ngọn núi
+  nui = nuiCua(id); cua = kho.nui[id]; tt = "dau"; document.body.className = ""; $("#dau").hidden = false; $("#chonnui").hidden = $("#hud").hidden = $("#bang").hidden = true;
+  const l = cua.luot, do_ = doDang(cua), tr = Object.keys(nui.tram).length;
+  $("#tenNui").textContent = nui.ten; $("#monNui").textContent = nui.mon;
+  $("#luat1").textContent = nui.phan ? "28 chặng theo đề tốt nghiệp: 18 câu nhiều lựa chọn, 4 câu đúng/sai, 6 câu trả lời ngắn." : nui.n === 16 ? `Hai đỉnh, 16 chặng: 8 chặng đầu ${CHUONG[nui.yeu(0).chuong[0]]}, 8 chặng sau ${CHUONG[nui.yeu(8).chuong[0]]}.` : "Trả lời đúng thì leo một chặng. Có 12 chặng, càng lên càng khó.";
+  $("#luat2").textContent = `Trả lời sai thì tụt xuống và mất 1 trong ${nui.mang} mạng.`;
+  $("#tiep").hidden = !do_; if (do_) $("#tiep").textContent = `Leo tiếp chặng ${l.chang + 1}`;
   $("#moi").textContent = do_ ? "Leo lượt mới" : "Bắt đầu leo"; $("#moi").className = do_ ? "nut phu" : "nut";
-  $("#kyluc").hidden = !kho.cao; $("#kyluc").textContent = `Cao nhất: ${docCao(kho.cao)} m${kho.dinh ? `. Đã lên đỉnh ${kho.dinh} lần` : ""}`;
-  Canh.dat(do_ ? l.chang : 10, 1.7); Canh.toMoc(do_ ? l.chang : 0);
+  $("#kyluc").hidden = !cua.cao; $("#kyluc").textContent = cua.dinh ? `Đã lên đỉnh ${cua.dinh} lần` : `Cao nhất: qua ${cua.cao} trên ${nui.n} chặng`;
+  Canh.mo(nui); Canh.svg.querySelector("#hat").innerHTML = ""; Canh.dat(do_ ? l.chang : nui.n * .84, 1.7); Canh.toMoc(do_ ? l.chang : 0);
   requestAnimationFrame(() => Canh.quay(...Canh.toanCanh()));
+}
+function veChon() {                                                   // màn hình chính: chọn núi
+  tt = "chon"; document.body.className = "chonnui"; $("#chonnui").hidden = false; $("#dau").hidden = $("#hud").hidden = $("#bang").hidden = true;
+  $("#nuiDs").innerHTML = ["totnghiep", "hk1", "hk2", "nhiet", "tu", "khi", "hatnhan"].map(id => {
+    const n = nuiCua(id), c = kho.nui[id], td = doDang(c) ? `Đang ở chặng ${c.luot.chang + 1}/${n.n}` : c.dinh ? `Đã lên đỉnh ${c.dinh} lần` : c.cao ? `Cao nhất ${c.cao}/${n.n} chặng` : `${n.n} chặng`;
+    return `<button type="button" class="ngon" id="nui-${id}" data-nui="${id}"><span class="hinh">${veNho(id, c.dinh)}</span><span class="bang2"><b>${n.ten}</b><span>${n.mon}</span><i class="${doDang(c) || c.dinh ? "co" : ""}">${td}</i></span></button>`; }).join("");
 }
 const tiengHinh = () => { $("#tieng").innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${kho.tieng ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`; $("#tieng").setAttribute("aria-label", kho.tieng ? "Tắt âm thanh" : "Bật âm thanh"); };
 
@@ -780,7 +1764,7 @@ const tiengHinh = () => { $("#tieng").innerHTML = `<svg viewBox="0 0 24 24"><pat
 const go = k => { if (tt !== "hoi" || cau.q.dang !== "ngan") return; $("#loi").textContent = ""; chon = k === "⌫" ? chon.slice(0, -1) : chon.length < 9 ? chon + k : chon; $("#o").value = chon; nut("Trả lời", !duocTra()); };
 $("#cuon").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.lam === "lai") return batDau(moi()); if (b.dataset.lam === "ve") return veDau();
+  if (b.dataset.lam === "lai") return batDau(moi()); if (b.dataset.lam === "ve") return veChon();
   if (tt !== "hoi") return;
   if (b.dataset.i) { chon = +b.dataset.i; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
   if (b.dataset.y) { chon[+b.dataset.y] = b.dataset.v === "true"; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
@@ -792,17 +1776,19 @@ $("#go").addEventListener("keydown", e => { if (e.target.id === "o" && e.key ===
 $("#nut").onclick = () => {
   if (tt === "hoi" && duocTra()) return tra();
   if (tt === "xem") return L.thang || L.het ? ket() : (document.body.classList.remove("xong"), hoiCau());
-  if (tt === "ket") { if (L.het && L.chang >= 4) { const san = L.chang - L.chang % 4; return batDau({...moi(), chang: san, qua: L.qua, cho: L.cho.map(c => ({...c, han: 2}))}); } return batDau(moi()); }
+  if (tt === "ket") { const san = sanCua(nui, L.chang); if (L.het && san) { return batDau({...moi(), chang: san, qua: L.qua, diem: Object.fromEntries(Object.entries(L.diem || {})), cho: L.cho.map(c => ({...c, han: 2}))}); } return batDau(moi()); }
 };
 $("#moi").onclick = () => { if (!$("#tiep").hidden) $("#hoi").hidden = false; else batDau(moi()); };
-$("#tiep").onclick = () => batDau(kho.luot);
+$("#tiep").onclick = () => batDau(cua.luot);
+$("#nuiDs").addEventListener("click", e => { const b = e.target.closest("[data-nui]"); if (b) moNui(b.dataset.nui); });
+$("#vechon").onclick = veChon;
 $("#boOk").onclick = () => { $("#hoi").hidden = true; batDau(moi()); }; $("#boKhong").onclick = () => $("#hoi").hidden = true;
-$("#ve").onclick = () => { if (tt !== "di") veDau(); };
+$("#ve").onclick = () => { if (tt !== "di") veChon(); };
 $("#tieng").onclick = () => { kho.tieng = !kho.tieng; luu(); tiengHinh(); if (kho.tieng) keu("giu"); };
 
-Canh.dung($("#nui")); tiengHinh(); veDau();
+Canh.dung($("#nui")); tiengHinh(); veChon();
 new ResizeObserver(() => { if (tt === "dau") Canh.quay(...Canh.toanCanh()); }).observe($("#nui"));
-window.__leoNui = {trangThai: () => ({tt, L, cau, kho}), datLuot: l => batDau({...moi(), ...l})};    // dùng cho bài kiểm tra tự động
+window.__leoNui = {trangThai: () => ({tt, L, cau, kho, nui: nui.id}), moNui, datLuot: (l, id = "nhiet") => { nui = nuiCua(id); cua = kho.nui[id]; batDau({...moi(), ...l}); }};    // dùng cho bài kiểm tra tự động
 }
 
 </script>
