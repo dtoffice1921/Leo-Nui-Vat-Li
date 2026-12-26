@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Leo núi Vật lí 10</title>
+<meta name="claude:search" content="Trò chơi ôn tập học kì 1 Vật lí 10 trên điện thoại. Người chơi trả lời câu hỏi để đưa nhân vật leo một ngọn núi ba chặng: 18 câu trắc nghiệm trên đường rừng, 2 câu đúng sai qua cầu treo, 2 câu trả lời ngắn trên vách băng. Số liệu đổi mỗi lượt, có chuỗi đúng, túi đồ, cấp bậc và bộ đồ mở khoá. Tranh núi lúc hoàng hôn, kiểu hoạt hình phẳng. Physics quiz climbing game in Vietnamese.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1a52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--muc:#241a4d;--nhat:#5d5480;--troi:#1d1a52;--trang:#fff;--nen:#f5f2fb;--vien:#d9d2ea;--vang:#ffc93c;--vang2:#d4960f;--cam:#ff6b4a;--lam:#0e8f8a;--dung:#0a7457;--nendung:#d9f5ea;--sai:#bd2430;--nensai:#ffe5e2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--troi);color:var(--muc);font:16px/1.5 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #3f4fd0;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;line-height:1.08;margin:0}
+#app{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr)}
+#canh{position:relative;overflow:hidden;background:var(--troi)}
+#nui{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Cảnh */
+.moc circle{fill:#fff6dc;stroke:var(--muc);stroke-width:2.5}.moc text{font:700 12px "Be Vietnam Pro",sans-serif;fill:var(--muc)}
+.moc.qua circle{fill:var(--cam)}.moc.qua text{fill:#fff}
+#cokyluc text{font-family:"Be Vietnam Pro",sans-serif;font-weight:700;fill:var(--muc)}
+.van{fill:#d9a066;stroke:#4a2a1e;stroke-width:1.5;transition:fill .2s}.van.ok{fill:#3fd0a4}.van.no{fill:#ff5b52;transform:translateY(46px) rotate(38deg);opacity:0;transition:transform .7s ease-in,opacity .7s}
+.chan{fill:none;stroke:var(--muc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transform-origin:1px -15px}
+.matbuon{display:none}.truot .mat,.buon .mat{display:none}.truot .matbuon,.buon .matbuon{display:block}
+#co{opacity:0;transform-box:fill-box;transition:opacity .6s}.toi #co{opacity:1}
+.di .c1{animation:buoc .22s infinite alternate ease-in-out}.di .c2{animation:buoc .22s infinite alternate-reverse ease-in-out}.di .xoay{animation:nhun .22s infinite}
+.treo .xoay{animation:keo .4s infinite ease-in-out}.truot .xoay{animation:nga .95s ease-out}
+.may{animation:troi 28s infinite alternate ease-in-out}.m2{animation-duration:36s;animation-direction:alternate-reverse}.chim{animation:bay 40s infinite alternate ease-in-out}
+.lua{transform-origin:0 -5px}g>.lua{animation:chay .5s infinite alternate ease-in-out}
+.tia{animation:tia .8s ease-out forwards}.giay{opacity:0;animation:giay 3.6s ease-in forwards}
+.rung{animation:rung .4s linear}
+@keyframes buoc{from{transform:rotate(-26deg)}to{transform:rotate(24deg)}}
+@keyframes nhun{50%{transform:translateY(-4px)}}
+@keyframes keo{50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes nga{0%{transform:rotate(0)}25%{transform:rotate(-55deg)}70%{transform:rotate(20deg)}100%{transform:rotate(0)}}
+@keyframes troi{from{transform:translateX(-30px)}to{transform:translateX(34px)}}
+@keyframes bay{from{transform:translate(-40px,10px)}to{transform:translate(120px,-40px)}}
+@keyframes chay{from{transform:scale(1,.92)}to{transform:scale(.9,1.1)}}
+@keyframes tia{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}
+@keyframes giay{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--q))}}
+@keyframes rung{0%,100%{transform:none}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,0)}}
+@keyframes hien{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bat{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+/* Nút */
+.nut{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--vang);color:var(--muc);font:800 20px/1.2 "Baloo 2","Be Vietnam Pro",sans-serif;padding:10px 16px;box-shadow:0 5px 0 var(--vang2)}
+.nut:active{transform:translateY(4px);box-shadow:0 1px 0 var(--vang2)}
+.nut:disabled{background:#ded8ec;color:#6d6590;box-shadow:none;transform:none;cursor:default}
+.nut.to{min-height:62px;font-size:26px}
+.nut.phu{background:#e7e1f5;box-shadow:0 5px 0 #c2b8de;font-size:17px;font-weight:700}.nut.phu:active{box-shadow:0 1px 0 #c2b8de}
+.nut.ngay{background:var(--lam);color:#fff;box-shadow:0 5px 0 #086561;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}.nut.ngay:active{box-shadow:0 1px 0 #086561}
+.nut.ngay small{font:500 14px/1.25 "Be Vietnam Pro",sans-serif;text-align:right}
+.tron{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:#241a4dcc;display:grid;place-items:center;padding:0}
+.tron svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hang{display:flex;gap:8px;align-items:center}
+
+/* Màn hình đầu */
+#nha{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));pointer-events:none}
+.nha #nha{display:flex}#nha>*{pointer-events:auto}
+#nha header{position:relative;color:#fff;padding-right:56px}#nha header .tron{position:absolute;right:0;top:0}
+#nha h1{font-size:clamp(42px,13vw,68px);line-height:.92;text-shadow:0 4px 0 var(--muc)}
+#nha header p{margin:6px 0 0;font-weight:600;font-size:17px}
+.khung{background:var(--trang);border-radius:26px;padding:14px;display:grid;gap:12px;width:100%;max-width:440px;box-shadow:0 10px 0 #241a4d40}
+.cap{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center}
+.cap>span{width:54px;height:58px;border-radius:16px;background:linear-gradient(#ee6f72,#ffd08a);overflow:hidden}.cap svg{width:100%;height:100%}
+.cap b{display:block;font:800 19px/1.1 "Baloo 2",sans-serif}.cap span{font-size:13px;color:var(--nhat);line-height:1.35}
+.cap .kl{text-align:right}.vach{display:block;height:9px;border-radius:5px;background:#e7e1f5;overflow:hidden;margin-top:4px}.vach u{display:block;height:100%;border-radius:5px;background:var(--cam);transition:width .8s}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ba button{border:0;border-radius:14px;background:var(--nen);min-height:56px;padding:6px 4px;font-weight:600;font-size:14px;line-height:1.3}.ba b{display:block;font:800 19px/1.15 "Baloo 2",sans-serif}
+
+/* Khi chơi */
+.choi #app{grid-template-rows:minmax(190px,37%) minmax(0,1fr)}
+.choi.go #app{grid-template-rows:minmax(124px,25%) minmax(0,1fr)}
+.choi.xong #app{grid-template-rows:minmax(210px,42%) minmax(0,1fr)}
+.choi.ketqua #app{grid-template-rows:minmax(180px,34%) minmax(0,1fr)}
+#hud{position:absolute;inset:0 0 auto;padding:max(10px,env(safe-area-inset-top)) 12px 0;display:grid;gap:8px}
+.vien{background:#241a4dcc;color:#fff;border-radius:14px;height:44px;padding:0 11px;display:flex;align-items:center;gap:4px;font-weight:600;font-size:14px;white-space:nowrap}
+.vien svg{width:19px;height:19px;fill:#ff6377;transition:fill .3s,transform .3s}.vien svg.het{fill:#6f6699;transform:scale(.8)}
+.vien.diem{margin-left:auto}.vien.diem b{font:800 22px/1 "Baloo 2",sans-serif}
+.duoi .vien{height:32px;border-radius:11px;padding:0 10px}.vien.lua svg{width:18px;height:18px;fill:var(--vang)}.vien.lua.bat{animation:bat .4s}.vien.lua.nong{background:#d9361f}.vien.ss{margin-left:auto;font-weight:500}
+.tien{display:flex;gap:4px}.tien i{height:8px;border-radius:4px;background:#241a4d99;overflow:hidden}.tien u{display:block;height:100%;width:0;background:var(--vang);transition:width .5s}
+#bayso{position:absolute;left:50%;top:44%;font:800 34px/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 var(--muc),0 0 12px #241a4d;opacity:0;pointer-events:none;white-space:nowrap}
+#bayso.len{animation:len 1.2s ease-out}@keyframes len{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}75%{opacity:1;transform:translate(-50%,-34px)}100%{opacity:0;transform:translate(-50%,-50px)}}
+#bang{background:var(--trang);display:flex;flex-direction:column;border-radius:24px 24px 0 0;margin-top:-20px;position:relative;overflow:hidden}
+#cuon{flex:1;overflow-y:auto;padding:18px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));overscroll-behavior:contain}
+#cuon>*{animation:hien .3s both}
+#chan{padding:10px 16px max(16px,env(safe-area-inset-bottom));background:var(--trang);border-top:2px solid var(--nen)}
+#chan .nut{flex:1}#tui{display:flex;gap:8px}#tui:empty{display:none}
+#tui button{position:relative;width:54px;height:54px;border:0;border-radius:16px;background:#e7e1f5;box-shadow:0 5px 0 #c2b8de;padding:0;display:grid;place-items:center}#tui button:active{transform:translateY(4px);box-shadow:0 1px 0 #c2b8de}
+#tui button:disabled{opacity:.42;cursor:default}#tui svg{width:30px;height:30px}#tui b{position:absolute;right:-4px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--cam);color:#fff;font:700 13px/22px "Be Vietnam Pro",sans-serif;background:#d13b20}
+.nhan{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--nhat);margin-bottom:8px}
+.nhan b{color:#fff;background:var(--muc);border-radius:9px;padding:3px 10px;font-weight:600}.nhan i{font-style:normal;font-weight:700;color:var(--muc);background:var(--vang);border-radius:9px;padding:3px 10px}
+.de{margin:0 0 14px;font-size:17px;line-height:1.55;font-weight:500;text-wrap:pretty}
+.meo{background:#e2f4f4;border-radius:14px;padding:10px 13px;margin:0 0 14px;font-size:15px}
+.lam{color:var(--nhat);font-size:14px;margin:0 0 10px}
+.pa{display:grid;gap:12px}
+.pa button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--trang);border:2px solid var(--vien);border-bottom-width:5px;border-radius:16px;padding:9px 12px;min-height:56px;line-height:1.4}
+.pa button>span:first-child{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e7e1f5;font:800 18px/1 "Baloo 2",sans-serif}
+.pa button[aria-pressed=true]{border-color:#3f4fd0;background:#e9ebff}.pa button[aria-pressed=true]>span:first-child{background:#3f4fd0;color:#fff}
+.pa button:disabled{cursor:default;color:inherit}.pa button.bo{opacity:.32;text-decoration:line-through}
+.pa button.ok{border-color:var(--dung);background:var(--nendung)}.pa button.ok>span:first-child{background:var(--dung);color:#fff}
+.pa button.no{border-color:var(--sai);background:var(--nensai)}.pa button.no>span:first-child{background:var(--sai);color:#fff}
+.y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-top:2px solid var(--nen);line-height:1.45}
+.y .doi{display:flex;gap:7px}.y button{width:56px;min-height:46px;border:2px solid var(--vien);border-bottom-width:4px;background:var(--trang);border-radius:13px;font-weight:700;font-size:15px;padding:0}
+.y button[aria-pressed=true]{background:#3f4fd0;border-color:#2c39a4;color:#fff}.y button:disabled{cursor:default}
+.y>b{font-weight:700}.y.d>b{color:var(--dung)}.y.s>b{color:var(--sai)}.y small{grid-column:1/-1;font-size:14.5px;line-height:1.5}.y.s small b{color:var(--sai)}.y.d small b{color:var(--dung)}
+.nhap{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.nhap input{flex:1;height:54px;border:3px solid #3f4fd0;border-radius:16px;font:800 27px "Baloo 2",sans-serif;text-align:center;color:var(--muc);background:#fff;padding:0 8px}
+.nhap input::placeholder{color:#6d6590;font-weight:600;font-size:19px}.nhap span{font-weight:700;font-size:18px;min-width:44px}
+.phim{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 6px;margin-bottom:13px}
+.phim button{min-height:46px;border:0;border-radius:12px;background:#e7e1f5;box-shadow:0 3px 0 #c2b8de;font:700 21px/1 "Baloo 2",sans-serif;padding:0}.phim button:active{transform:translateY(2px);box-shadow:none}.phim .xoa{grid-row:1/3;grid-column:7;background:#ffd9d2;box-shadow:0 3px 0 #e8aa9f}
+#loi{color:var(--sai);font-weight:600;font-size:15px;margin:0 0 8px}#loi:empty{display:none}
+.kq{border-radius:18px;padding:13px 15px;margin-bottom:16px;background:var(--nendung)}
+.kq h2{font-size:23px;color:var(--dung)}.kq p{margin:7px 0 0;overflow-wrap:anywhere}.kq .phu2{font-weight:600;font-size:15px}
+.kq.sai{background:var(--nensai)}.kq.sai h2{color:var(--sai)}.kq.gan{background:#fff1c9}.kq.gan h2{color:#7a5200}
+
+/* Ngã ba, túi đồ, trại, kết quả */
+.giua h2{font-size:28px}.giua>p{margin:6px 0 14px}
+.the{display:grid;gap:12px}
+.the button{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;text-align:left;border:2px solid var(--vien);border-bottom-width:6px;border-radius:20px;background:var(--trang);padding:12px 14px;font-size:15px;line-height:1.4}
+.the button b{display:block;font:800 21px/1.15 "Baloo 2",sans-serif}.the button>svg{width:58px;height:58px}.the button:active{transform:translateY(3px);border-bottom-width:3px}
+.the .lieu{border-color:#d13b20;background:#fff0ec}
+.sao{display:flex;gap:6px}.sao svg{width:46px;height:46px;fill:#e2dcef;stroke:none}.sao svg.co{fill:var(--vang);animation:bat .5s both}.sao svg:nth-child(2).co{animation-delay:.25s}.sao svg:nth-child(3).co{animation-delay:.5s}
+.saos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.saos div{background:var(--nen);border-radius:14px;padding:9px 6px;text-align:center;font-size:13px}.saos .sao{justify-content:center;gap:2px}.saos .sao svg{width:25px;height:25px}
+.lon{font:800 54px/1 "Baloo 2",sans-serif;margin:4px 0 0}.lon small{font:600 16px "Be Vietnam Pro",sans-serif;color:var(--nhat)}
+.moido{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(100deg,#ffd98a,#ffb48f);border-radius:20px;padding:10px 14px;margin:14px 0}.moido svg{width:74px;height:92px}.moido b{display:block;font:800 20px/1.15 "Baloo 2",sans-serif}
+.dich{margin:14px 0;padding:12px 14px;background:var(--nen);border-radius:18px;font-size:15px}.dich .vach{background:#ded6ef;height:12px;border-radius:6px;margin-top:7px}.dich .vach u{border-radius:6px}
+.giua h3{font-size:20px;margin:20px 0 6px}
+.bb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:7px 0;font-size:15px;line-height:1.4}.bb .vach{grid-column:1/-1;margin:0}.bb .vach u{background:var(--lam)}.bb.yeu .vach u{background:var(--cam)}
+details{border-top:2px solid var(--nen)}summary{padding:12px 0;font-weight:500;line-height:1.5;cursor:pointer}details>div{padding:0 0 14px;font-size:15px}details p{margin:6px 0}
+.giua .nut.phu{margin-top:16px}#khoe{width:100%;margin-top:12px;border:2px dashed var(--vien);border-radius:14px;padding:12px;font-size:15px;background:var(--nen);user-select:all}
+
+/* Bảng nổi: sổ tay, tủ đồ, cách chơi */
+#tam{position:fixed;inset:0;background:#1d1a52b8;display:grid;place-items:end center;z-index:5}
+.to2{background:var(--trang);border-radius:26px 26px 0 0;width:100%;max-width:560px;max-height:88%;display:flex;flex-direction:column;animation:hien .25s}
+.to2 header{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 8px 18px}.to2 h2{font-size:28px}
+#tamnd{overflow-y:auto;padding:0 18px max(20px,env(safe-area-inset-bottom))}#tamnd h3{font-size:18px;margin:16px 0 8px}#tamnd p{margin:0 0 10px}#tamnd li{margin:0 0 9px}#tamnd ul{padding-left:20px;margin:0}
+.dacuoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px}
+.dacuoc button{height:52px;border:0;border-radius:13px;background:var(--nen);padding:4px}.dacuoc button[aria-pressed=true]{outline:3px solid #3f4fd0}.dacuoc svg{width:100%;height:100%}
+.chitiet{position:sticky;top:0;background:#fff;padding:4px 0 10px;border-bottom:2px solid var(--nen);min-height:72px;font-size:15px;z-index:1}.chitiet b{display:block}
+.tudo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tudo button{border:2px solid var(--vien);border-bottom-width:5px;border-radius:18px;background:linear-gradient(#ffb48f,#ffe7bd);padding:8px 6px;font-size:13px;line-height:1.3;display:grid;gap:4px;align-content:start;text-align:center}.tudo svg{width:100%;height:92px}.tudo b{font:800 16px/1.1 "Baloo 2",sans-serif}
+.tudo button[aria-pressed=true]{border-color:#3f4fd0;box-shadow:0 0 0 2px #3f4fd0}.tudo button:disabled{background:#ebe7f4;cursor:default;color:var(--nhat)}.tudo button:disabled svg{filter:grayscale(1) brightness(.35);opacity:.3}
+
+/* Công thức, hình */
+.ct{white-space:nowrap}.ct i{font-family:Georgia,"Times New Roman",serif;font-size:1.06em}
+sup,sub{font-size:.7em;line-height:0}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.92em;margin:0 3px}.ps>span:first-child{border-bottom:1.6px solid;padding:0 4px 1px}.ps>span:last-child{padding:1px 4px 0}
+.can{display:inline-flex;vertical-align:middle;align-items:stretch}.can>svg{width:11px;flex:none;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}.can>span{border-top:1.6px solid;padding:2px 3px 0 1px}
+.vt{position:relative;display:inline-block}.vt::before{content:"";position:absolute;left:0;right:-1px;top:.12em;height:1.4px;background:currentColor}.vt::after{content:"";position:absolute;right:-1px;top:calc(.12em - 2.2px);width:4.5px;height:4.5px;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
+.ct2{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.05}.ct2 sup,.ct2 sub{font-size:1em;line-height:inherit;vertical-align:baseline}
+.bienbao{display:block;width:128px;margin:0 auto 14px}
+.dothi{display:block;width:100%;max-width:430px;margin:0 auto 14px;font:500 13px "Be Vietnam Pro",sans-serif}
+.dothi text{fill:var(--muc)}.dothi .ten{font-weight:600;font-size:14px}.dothi .diem{font-weight:700;font-size:15px}
+.dothi .luoi{stroke:#e2dcef;fill:none}.dothi .giong{stroke:#8d83b3;stroke-dasharray:4 4;fill:none}.dothi .truc{stroke:var(--muc);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dothi .net{fill:none;stroke:#e0452b;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.dothi .cham{fill:var(--muc)}
+
+@media(min-width:820px){
+  .choi #app,.choi.go #app,.choi.xong #app,.choi.ketqua #app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(420px,500px)}
+  #bang{border-radius:0;margin:0}#cuon{padding:28px}#chan{padding:14px 28px 24px}
+  #nha{padding:40px 48px}#nha h1{font-size:84px}.khung{padding:20px;gap:14px}#tam{place-items:center}.to2{border-radius:26px}
+  #hud{padding:18px 20px 0}.pa button:hover:not(:disabled),.the button:hover{border-color:#3f4fd0}
+}
+.choi .may,.choi .chim{animation-play-state:paused}
+@media(min-aspect-ratio:1/1){#nha{flex-direction:row;align-items:flex-start;gap:20px}#nha header{flex:1}.khung{align-self:flex-end;max-height:100%;overflow-y:auto}}
+@media(max-height:480px) and (min-width:820px){#nha{padding:14px 20px}#nha h1{font-size:46px}.khung{gap:8px;padding:12px}.nut.to{min-height:48px;font-size:21px}#cuon{padding:14px 18px}#chan{padding:8px 18px 10px}.phim button{min-height:38px}#hud{padding:10px 12px 0}}
+@media(max-height:640px) and (max-width:819px){.choi #app,.choi.go #app,.choi.xong #app,.choi.ketqua #app{grid-template-rows:132px minmax(0,1fr)}.phim button{min-height:42px}#nha h1{font-size:38px}#nha header p{display:none}.khung{gap:9px;padding:11px}.nut.to{min-height:52px}}
+@media(max-width:350px){.vien.diem span{display:none}.vien{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important;transition:none!important}}
+
+</style>
+</head>
+<body class="nha">
+<main id="app">
+  <section id="canh">
+    <svg id="nui" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ngọn núi ba chặng: đường rừng, cầu treo và vách băng dẫn lên đỉnh"></svg>
+    <div id="hud" hidden>
+      <div class="hang">
+        <button type="button" class="tron" id="ve" aria-label="Về màn hình đầu"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button>
+        <div class="vien" id="tim" role="img"></div>
+        <div class="vien diem"><b id="diem">0</b><span>điểm</span></div>
+        <button type="button" class="tron tieng" aria-label="Âm thanh"></button>
+      </div>
+      <div class="tien" id="tien" role="img"><i style="flex:18"><u></u></i><i style="flex:4"><u></u></i><i style="flex:4"><u></u></i></div>
+      <div class="hang duoi"><span class="vien lua" id="chuoi" hidden></span><span class="vien ss" id="sosanh" hidden></span></div>
+    </div>
+    <div id="bayso" aria-hidden="true"></div>
+  </section>
+
+  <section id="bang" hidden>
+    <div id="cuon"></div>
+    <div id="chan"><p id="loi" role="alert"></p><div id="go"></div><div class="hang"><div id="tui"></div><button type="button" class="nut" id="nut">Chốt</button></div></div>
+  </section>
+
+  <section id="nha">
+    <header><h1>Leo núi<br>Vật lí 10</h1><p>Ôn tập học kì 1</p><button type="button" class="tron tieng" aria-label="Âm thanh"></button></header>
+    <div class="khung">
+      <div class="cap"><span id="anh"></span><div><b id="tencap"></b><span id="concap"></span><i class="vach"><u id="vachcap"></u></i></div><div class="kl"><b id="kldiem"></b><span>Kỷ lục</span></div></div>
+      <button type="button" class="nut to" id="choi">Leo núi</button>
+      <button type="button" class="nut phu" id="moi" hidden>Bỏ lượt dở, leo lượt mới</button>
+      <button type="button" class="nut ngay" id="ngay"><span>Núi hôm nay</span><small id="ngaychu"></small></button>
+      <div class="ba"><button type="button" id="mosotay"><b id="nst"></b>Sổ tay</button><button type="button" id="motudo"><b id="ntd"></b>Tủ đồ</button><button type="button" id="mocach"><b>?</b>Cách chơi</button></div>
+    </div>
+  </section>
+</main>
+<div id="tam" hidden role="dialog" aria-modal="true" aria-labelledby="tamten"><div class="to2"><header><h2 id="tamten"></h2><button type="button" class="tron" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="tamnd"></div></div></div>
+<script>
+/* NGÂN HÀNG CÂU HỎI: Hướng dẫn ôn tập học kì I Vật lí 10.
+   Mỗi câu có hàm tao(r): r là bộ sinh số ngẫu nhiên, trả về đề, phương án (phương án đúng đứng đầu), đáp số và lời giải.
+   Công thức viết giữa hai dấu $...$ theo kiểu LaTeX rút gọn: \frac{}{} \sqrt{} \vec{} v_0 v^2. */
+const CHU_DE = {
+  mo: "Mở đầu và an toàn", do: "Đo lường và sai số", dd: "Độ dịch chuyển, vận tốc", th: "Chuyển động tổng hợp",
+  bd: "Chuyển động biến đổi đều", nn: "Chuyển động ném ngang", lu: "Lực và gia tốc"
+};
+
+/* ── Công cụ ── */
+const xucXac = hat => {                                               // mulberry32: cùng hạt giống thì ra cùng bộ số
+  let a = hat >>> 0;
+  const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  return {f, i: (x, y) => x + Math.floor(f() * (y - x + 1)), p: d => d[Math.floor(f() * d.length)], x: d => { d = [...d]; for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }};
+};
+const so = (x, d = 4) => { const s = Math.abs(x) < 1e-9 ? "0" : (Math.round(x * 10 ** d + (x < 0 ? -1e-7 : 1e-7)) / 10 ** d).toFixed(d); return (s.includes(".") ? s.replace(/\.?0+$/, "") : s).replace("-", "−").replace(".", ","); };
+const co = (x, d) => x.toFixed(d).replace("-", "−").replace(".", ","); // giữ nguyên số chữ số thập phân
+const cuoi = x => x < 0 ? `(${so(x)})` : so(x);
+
+/* Bốn phương án: lấy phương án đúng và ba phương án nhiễu đầu tiên không trùng */
+const bon = (dung, nhieu) => { const c = [[dung, ""]]; for (const [t, g] of nhieu) if (c.length < 4 && !c.some(k => k[0] === t)) c.push([t, g || ""]); return c; };
+
+/* Công thức → HTML */
+const doc_ = (s, i) => { if (s[i] === "{") { let k = 1, j = i + 1; while (k) { if (s[j] === "{") k++; if (s[j] === "}") k--; j++; } return [s.slice(i + 1, j - 1), j]; } return [s[i], i + 1]; };
+const ct = s => {
+  let h = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (s.startsWith("\\frac", i)) { const [a, j] = doc_(s, i + 5), [b, k] = doc_(s, j); h += `<span class="ps"><span>${ct(a)}</span><span>${ct(b)}</span></span>`; i = k; }
+    else if (s.startsWith("\\sqrt", i)) { const [a, j] = doc_(s, i + 5); h += `<span class="can"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 19L10 1" vector-effect="non-scaling-stroke"/></svg><span>${ct(a)}</span></span>`; i = j; }
+    else if (s.startsWith("\\vec", i)) { const [a, j] = doc_(s, i + 4); h += `<span class="vt">${ct(a)}</span>`; i = j; }
+    else if (c === "_" || c === "^") {
+      const [a, j] = doc_(s, i + 1);
+      if (c === "_" && s[j] === "^") { const [b, k] = doc_(s, j + 1); h += `<span class="ct2"><sup>${ct(b)}</sup><sub>${ct(a)}</sub></span>`; i = k; }
+      else { h += c === "_" ? `<sub>${ct(a)}</sub>` : `<sup>${ct(a)}</sup>`; i = j; }
+    }
+    else if (/[a-zA-Z]/.test(c) && !/[a-zA-Z]/.test(s[i + 1] || "") && !/[a-zA-Z]/.test(s[i - 1] || "")) { h += `<i>${c}</i>`; i++; }
+    else { h += c === "<" ? "&lt;" : c === ">" ? "&gt;" : c; i++; }
+  }
+  return h;
+};
+const nhanDau = s => s.replace(/([\d)}])\.(?=[\d(\\−])/g, "$1·");                     // dấu nhân: viết · để 1.5 không bị đọc thành 1,5
+const chu = s => nhanDau(s).replace(/\$([^$]+)\$/g, (_, c) => `<span class="ct">${ct(c)}</span>`);
+
+/* Đồ thị vẽ lại: p là các điểm gấp khúc [x, y] theo đơn vị thật */
+function doThi({ox, oy, X, Y, dx, dy, p, vx, vy, ten = [], giong = [], luoi = true, moTa}) {
+  const W = 360, H = 224, L = 46, R = 38, T = 30, B = 30, x = v => L + v / X * (W - L - R), y = v => H - B - v / Y * (H - T - B); let h = "";
+  const xs = vx || Array.from({length: Math.round(X / dx)}, (_, i) => [(i + 1) * dx, so((i + 1) * dx)]), ys = vy || Array.from({length: Math.round(Y / dy)}, (_, i) => [(i + 1) * dy, so((i + 1) * dy)]);
+  if (luoi) h += xs.map(([v]) => `<path class="luoi" d="M${x(v)} ${y(0)}V${T}"/>`).join("") + ys.map(([v]) => `<path class="luoi" d="M${L} ${y(v)}H${W - R}"/>`).join("");
+  h += giong.map(([a, b]) => `<path class="giong" d="M${L} ${y(b)}H${x(a)}V${y(0)}"/>`).join("");
+  h += xs.map(([v, t]) => `<path class="truc" d="M${x(v)} ${y(0) - 3}v6"/><text x="${x(v)}" y="${H - 10}" text-anchor="middle">${t}</text>`).join("") + ys.map(([v, t]) => `<path class="truc" d="M${L - 3} ${y(v)}h6"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${t}</text>`).join("");
+  h += `<path class="truc" d="M${L} ${H - B + 6}V12M${L - 4} 19L${L} 11L${L + 4} 19M${L - 6} ${y(0)}H${W - 14}M${W - 21} ${y(0) - 4}L${W - 13} ${y(0)}L${W - 21} ${y(0) + 4}"/><text x="${L - 8}" y="${H - 14}" text-anchor="end">O</text><text class="ten" x="${L + 9}" y="19">${oy}</text><text class="ten" x="${W - 2}" y="${y(0) - 9}" text-anchor="end">${ox}</text>`;
+  h += `<path class="net" d="M${p.map(([a, b]) => `${x(a).toFixed(1)} ${y(b).toFixed(1)}`).join("L")}"/>` + ten.map(([a, b, t, lx = -13, ly = -7]) => `<circle class="cham" cx="${x(a)}" cy="${y(b)}" r="4.5"/><text class="diem" x="${x(a) + lx}" y="${y(b) + ly}" text-anchor="middle">${t}</text>`).join("");
+  return `<svg class="dothi" viewBox="0 0 ${W} ${H}" role="img" aria-label="${moTa}">${h}</svg>`;
+}
+const ANH = {dien: "data:image/png;base64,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", doc: "data:image/png;base64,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"};
+const bienBao = (k, m) => `<img class="bienbao" src="${ANH[k]}" alt="${m}">`;
+const hinhThang = () => doThi({ox: "t (s)", oy: "d (m)", X: 5, Y: 4, p: [[0, 0], [1, 4], [4, 4], [5, 0]], vx: [[1, "t<tspan dy='4' font-size='10'>1</tspan>"], [4, "t<tspan dy='4' font-size='10'>2</tspan>"], [5, "t<tspan dy='4' font-size='10'>3</tspan>"]], vy: [], giong: [[1, 4], [4, 4]], luoi: false, moTa: "Đồ thị độ dịch chuyển theo thời gian: đi lên từ 0 đến t1, nằm ngang từ t1 đến t2, đi xuống từ t2 đến t3"});
+
+const CAU_HOI = [];
+const them = (id, nguon, cd, dang, ten, goi, tao, k = {}) => CAU_HOI.push({id, nguon, cd, dang, ten, goi, tao: typeof tao === "function" ? tao : () => tao, ...k});
+/* câu lí thuyết: đề, phương án đúng, ba phương án sai, lời giải */
+const lt = (id, cd, ten, goi, de, dung, sai, giai, k = {}) => them(id, `Câu ${id.slice(1)} phần A`, cd, "tn", ten, goi, () => ({de, hinh: k.hinh?.(), chon: [[dung, ""], ...sai.map(s => [s, ""])], giai}), k);
+
+/* ══════════ PHẦN A: TRẮC NGHIỆM ══════════ */
+lt("A1", "mo", "Đối tượng nghiên cứu của vật lí", "Tìm phương án khái quát nhất, bao trùm các phương án còn lại.",
+  "Đối tượng nghiên cứu của vật lí là", "các loại vật chất, năng lượng và sự vận động của chúng.",
+  ["chuyển động của các loại phương tiện giao thông.", "năng lượng điện và ứng dụng của năng lượng điện vào đời sống.", "các ngôi sao và các hành tinh."],
+  "Vật lí nghiên cứu các dạng vận động của vật chất và năng lượng. Ba phương án kia chỉ là từng phần nhỏ trong đó.");
+lt("A2", "mo", "Mục tiêu của vật lí", "Mục tiêu của vật lí là tìm ra quy luật chung, không phải một đối tượng riêng lẻ.",
+  "Mục tiêu của vật lí là", "tìm quy luật chi phối sự vận động của vật chất và năng lượng.",
+  ["tìm quy luật về sự chuyển động của các hành tinh.", "khám phá sự vận động của con người.", "tìm ra cấu tạo của các nguyên tử, phân tử."],
+  "Mục tiêu của vật lí là khám phá quy luật tổng quát nhất chi phối sự vận động của vật chất và năng lượng, ở cả cấp độ vi mô và vĩ mô.");
+lt("A3", "mo", "Lĩnh vực không thuộc vật lí", "Có một lĩnh vực là việc của môn Sinh học.",
+  "Lĩnh vực nghiên cứu nào sau đây <b>không</b> thuộc về vật lí?", "Tìm hiểu về quá trình trao đổi chất trong cơ thể động vật.",
+  ["Tìm hiểu chuyển động của các hành tinh.", "Khảo sát các hiện tượng quang học, các dụng cụ quang học.", "Nghiên cứu và ứng dụng năng lượng mặt trời vào đời sống."],
+  "Trao đổi chất trong cơ thể động vật thuộc lĩnh vực Sinh học. Thiên thể, quang học và năng lượng đều là lĩnh vực của vật lí.");
+lt("A4", "mo", "Phương pháp nghiên cứu của vật lí", "Lí thuyết phải được kiểm chứng, và cái kiểm chứng mới có tính quyết định.",
+  "Phương pháp nghiên cứu của vật lí là", "cả phương pháp lí thuyết và phương pháp thực nghiệm, hai phương pháp bổ trợ cho nhau, trong đó phương pháp thực nghiệm có tính quyết định.",
+  ["phương pháp thực nghiệm, mọi lĩnh vực của vật lí chỉ cần dùng phương pháp thực nghiệm để nghiên cứu.", "phương pháp lí thuyết, mọi lĩnh vực của vật lí chỉ cần dùng phương pháp lí thuyết để nghiên cứu.", "cả phương pháp lí thuyết và phương pháp thực nghiệm, hai phương pháp bổ trợ cho nhau, trong đó phương pháp lí thuyết có tính quyết định."],
+  "Hai phương pháp hỗ trợ nhau. Kết quả lí thuyết phải được thực nghiệm kiểm chứng nên phương pháp thực nghiệm có tính quyết định.");
+lt("A5", "mo", "Quy tắc khi làm thí nghiệm", "An toàn luôn đứng trước tốc độ.",
+  "Khi tiến hành thí nghiệm, cần phải", "tuân theo các quy tắc an toàn của phòng thí nghiệm, hướng dẫn của giáo viên.",
+  ["tự đề xuất các quy tắc thí nghiệm để có thể tiến hành thí nghiệm nhanh nhất.", "thảo luận nhóm để thống nhất quy tắc riêng của nhóm, có thể bỏ qua quy tắc an toàn của phòng thí nghiệm.", "tiến hành thí nghiệm với thời gian ngắn nhất, không cần tuân thủ các quy tắc của phòng thí nghiệm."],
+  "Trong phòng thí nghiệm, em luôn phải tuân theo quy tắc an toàn và hướng dẫn của giáo viên. Không được bỏ qua quy tắc để làm cho nhanh.");
+lt("A6", "mo", "Trung thực khi làm thí nghiệm", "Nghĩ tới tính trung thực của số liệu.",
+  "Khi tiến hành thí nghiệm, nghiên cứu khoa học, ngoài yếu tố an toàn phải tuân thủ thì cần phải đảm bảo yêu cầu nào sau đây?", "Tiến hành thí nghiệm theo đúng nguyên tắc đề ra, trung thực trong ghi nhận kết quả.",
+  ["Có thể bỏ qua sai số để được số liệu đúng với lí thuyết đề ra.", "Tiến hành thí nghiệm nhanh nhất, có thể bỏ qua các quy tắc để sớm tìm ra kết quả.", "Tiến hành thí nghiệm nhưng không được làm hao mòn thiết bị."],
+  "Phải làm đúng quy trình và ghi lại trung thực số liệu đo được, kể cả khi số liệu khác với lí thuyết.");
+lt("A7", "mo", "Biển báo hình tia sét", "Tia sét trong tam giác vàng nói về dòng điện.",
+  "Cho biết ý nghĩa của biển báo sau.", "Nguy hiểm về điện.", ["Khu vực có sấm sét.", "Khu vực cần dùng điện.", "Khu vực rò rỉ điện."],
+  "Biển tam giác nền vàng là biển cảnh báo. Hình tia sét cảnh báo nguy hiểm về điện, có thể bị điện giật.", {hinh: () => bienBao("dien", "Biển tam giác nền vàng, viền đen, có hình tia sét màu đen")});
+lt("A8", "mo", "Biển báo hình đầu lâu", "Đầu lâu xương chéo nghĩa là có thể gây ngộ độc.",
+  "Cho biết ý nghĩa của biển báo sau.", "Hóa chất độc hại.", ["Khu vực có hóa chất.", "Khu vực cấm vào.", "Khu vực có chất phóng xạ."],
+  "Hình đầu lâu xương chéo cảnh báo hóa chất độc hại. Biển phóng xạ có hình ba cánh quạt.", {hinh: () => bienBao("doc", "Biển tam giác nền vàng, viền đen, có hình đầu lâu và hai xương chéo")});
+lt("A9", "do", "Thứ nguyên của chiều dài", "Lấy chữ cái đầu của từ Length (chiều dài).",
+  "Trong đời sống, các đại lượng quãng đường, khoảng cách, chiều dài, chiều rộng, chiều cao được tính theo các đơn vị khác nhau là mm, cm, m, km... Thứ nguyên của các đại lượng đó là", "L", ["M", "N", "T"],
+  "Các đại lượng này đều có bản chất là chiều dài nên có thứ nguyên L (Length).", {nhom: "tn"});
+lt("A10", "do", "Thứ nguyên của khối lượng", "Lấy chữ cái đầu của từ Mass (khối lượng).", "Thứ nguyên của khối lượng là", "M", ["J", "T", "K"],
+  "Khối lượng có thứ nguyên M (Mass). T là thứ nguyên của thời gian, K là thứ nguyên của nhiệt độ.", {nhom: "tn"});
+lt("A11", "do", "Thứ nguyên của thời gian", "Tuổi được đo bằng ngày, tháng, năm. Đó là đại lượng nào?",
+  "Để tính tuổi của các loài thực vật, động vật có thể dùng các đơn vị là ngày, tháng, năm... Thứ nguyên của tuổi là", "T", ["L", "M", "N"],
+  "Tuổi là một khoảng thời gian nên có thứ nguyên T (Time).", {nhom: "tn"});
+lt("A12", "do", "Thứ nguyên của khối lượng riêng", "Khối lượng có thứ nguyên M, thể tích có thứ nguyên $L^3$.",
+  "Khối lượng riêng của các vật được tính theo công thức $D = \\frac{m}{V}$ (m là khối lượng, V là thể tích). Thứ nguyên của khối lượng riêng là", "$M.L^{−3}$", ["$M.L^2$", "$M.L^{−1}$", "$M.L^3$"],
+  "Khối lượng m có thứ nguyên M, thể tích V có thứ nguyên $L^3$. Vậy D có thứ nguyên $\\frac{M}{L^3} = M.L^{−3}$.");
+
+them("A13", "Câu 13 phần A", "do", "tn", "Đọc kết quả đo chu kì", "Kết quả đo viết dạng: giá trị trung bình ± sai số tuyệt đối.", r => {
+  const tb = r.p([1.25, 1.6, 2, 2.25, 2.5, 3.2, 3.5, 4.8]), ss = r.i(1, 5) / 100, a = co(tb, 2), b = co(ss, 2);
+  return {p: {tb, ss}, de: `Khi tính chu kì quay của cánh quạt, kết quả thu được là T = ${a} ± ${b} s thì`,
+    chon: [[`giá trị trung bình của phép đo là ${a} s.`, ""], [`sai số tuyệt đối của phép đo là ${a} s.`, `${a} s là giá trị trung bình, sai số tuyệt đối là ${b} s.`], [`sai số tương đối của phép đo là ${b}%.`, `${b} s là sai số tuyệt đối. Muốn có sai số tương đối phải chia cho giá trị trung bình.`], [`giá trị trung bình của phép đo là ${b} s.`, `${b} s là sai số tuyệt đối.`]],
+    giai: `So với dạng "giá trị trung bình ± sai số tuyệt đối": giá trị trung bình là ${a} s, sai số tuyệt đối là ${b} s, sai số tương đối là $\\frac{${b}}{${a}}.100% ≈ ${so(ss / tb * 100, 2)}%$.`};
+}, {tinh: 1, nhom: "ss1", ghi: "Sửa lỗi gõ \"tương tối\" thành \"tương đối\"."});
+them("A14", "Câu 14 phần A", "do", "tn", "Đọc kết quả đo lực", "Số đứng sau dấu ± là sai số tuyệt đối, có cùng đơn vị với đại lượng đo.", r => {
+  const tb = r.i(16, 80) * .25, ss = r.p([.045, .055, .065, .075, .085, .095, .105, .125]), a = co(tb, 3), b = co(ss, 3);
+  return {p: {tb, ss}, de: `Khi đo lực kéo tác dụng lên vật m, kết quả thu được là F = ${a} ± ${b} N thì`,
+    chon: [[`sai số tuyệt đối của phép đo là ${b} N.`, ""], [`sai số tương đối của phép đo là ${b}%.`, `${b} là sai số tuyệt đối, tính bằng N chứ không phải %.`], [`giá trị trung bình của phép đo là ${b} N.`, `Giá trị trung bình là ${a} N.`], [`kết quả chính xác của phép đo là ${co(tb + ss, 3)} N.`, `${co(tb + ss, 3)} N chỉ là giá trị lớn nhất có thể có, không phải kết quả chính xác.`]],
+    giai: `Giá trị trung bình là ${a} N, sai số tuyệt đối là ${b} N. Sai số tương đối là $\\frac{${b}}{${a}}.100% ≈ ${so(ss / tb * 100, 2)}%$. Lực nằm trong khoảng từ ${co(tb - ss, 3)} N đến ${co(tb + ss, 3)} N.`};
+}, {tinh: 1, nhom: "ss1", ghi: "Sửa lỗi gõ \"tương tối\" thành \"tương đối\"."});
+them("A15", "Câu 15 phần A (đoạn sau, ghi là \"Câu 19\")", "do", "tn", "Tính sai số tương đối", "Sai số tương đối bằng sai số tuyệt đối chia giá trị trung bình, nhân 100%.", r => {
+  const tb = r.p([20.25, 16.5, 24.5, 18.75, 32.5, 15.25, 22.5, 28.75]), ss = r.p([1.25, 1.5, 1.75, 2.25]), a = co(tb, 2), b = co(ss, 2), t = co(ss / tb * 100, 2);
+  return {p: {tb, ss}, de: `Khi đo thời gian chuyển động của vật trên cùng một quãng đường để tính vận tốc, kết quả thu được là t = ${a} ± ${b} s. Phương án nào <b>không</b> đúng?`,
+    chon: [[`Sai số tương đối của phép đo là ${b}%.`, ""], [`Giá trị trung bình của phép đo là ${a} s.`, "Phát biểu này đúng, mà đề hỏi phương án không đúng."], [`Sai số tuyệt đối của phép đo là ${b} s.`, "Phát biểu này đúng, mà đề hỏi phương án không đúng."], [`Sai số tương đối của phép đo là ${t}%.`, "Phát biểu này đúng, mà đề hỏi phương án không đúng."]],
+    giai: `Sai số tương đối là $\\frac{${b}}{${a}}.100% ≈ ${t}%$, không phải ${b}%. Số ${b} s là sai số tuyệt đối.`};
+}, {tinh: 1, ghi: "Trong tệp, câu 15 bị dính với một câu khác ghi là \"Câu 19\". Nửa đầu (s = 125,856 ± 1,546 cm) thiếu câu hỏi và phương án nên bỏ, dùng nửa sau vì đầy đủ. Sửa \"tương tối\" thành \"tương đối\"."});
+them("A16", "Câu 16 phần A", "do", "tn", "Từ sai số tương đối ra tuyệt đối", "Sai số tuyệt đối bằng giá trị trung bình nhân sai số tương đối.", r => {
+  const [tb, p] = r.p([[12.5, 3.5], [12, 2.5], [20, 1.5], [24, 2.5], [15, 3], [25, 2], [40, 1.5], [8, 2.5], [16, 3.5], [12.5, 2], [30, 2.5], [36, 1.5]]), U = co(tb, 2), q = co(p, 2), d = so(tb * p / 100);
+  return {p: {tb, pt: p}, de: `Khi đo hiệu điện thế giữa hai đầu điện trở R, kết quả thu được là U = ${U} ± ${q}% (V). Sai số tuyệt đối của phép đo này là`,
+    chon: [[`${d} V`, ""], [`${so(tb * p)} V`, "Em quên chia cho 100 khi đổi phần trăm."], [`${so(tb)} V`, "Đây là giá trị trung bình."], [`${q} V`, `${q}% là sai số tương đối.`]],
+    giai: `Sai số tuyệt đối: $ΔU = ${so(tb)}.\\frac{${so(p)}}{100} = ${d}$ V.`};
+}, {tinh: 1});
+
+lt("A17", "dd", "Đại lượng cho biết nhanh hay chậm", "Trên xe máy, đồng hồ nào cho biết xe chạy nhanh hay chậm?", "Đại lượng đặc trưng cho tính chất nhanh hay chậm của chuyển động là", "tốc độ.", ["gia tốc.", "quãng đường đi.", "tọa độ."],
+  "Tốc độ cho biết vật chuyển động nhanh hay chậm. Gia tốc cho biết vận tốc biến thiên nhanh hay chậm.", {nhom: "td"});
+lt("A18", "dd", "Phát biểu sai về độ dịch chuyển", "So sánh quãng đường và độ dịch chuyển khi vật đi rồi quay lại.", "Chỉ ra phát biểu <b>sai</b>.", "Vectơ độ dịch chuyển có độ lớn luôn bằng quãng đường đi được của vật.",
+  ["Vectơ độ dịch chuyển là một vectơ nối vị trí đầu và vị trí cuối của vật chuyển động.", "Khi vật đi từ điểm A đến điểm B, sau đó đến điểm C, rồi quay về A thì độ dịch chuyển của vật có độ lớn bằng 0.", "Độ dịch chuyển có thể có giá trị âm, dương hoặc bằng không."],
+  "Độ lớn độ dịch chuyển chỉ bằng quãng đường khi vật chuyển động thẳng và không đổi chiều. Đi rồi quay về chỗ cũ thì quãng đường khác 0 mà độ dịch chuyển bằng 0.", {nhom: "dc"});
+lt("A19", "dd", "Ý nghĩa của tốc độ", "Tốc độ không cho biết hướng, chỉ cho biết một điều về chuyển động.", "Tốc độ là đại lượng đặc trưng cho", "tính chất nhanh hay chậm của chuyển động.", ["sự thay đổi hướng của chuyển động.", "khả năng duy trì chuyển động của vật.", "sự thay đổi vị trí của vật trong không gian."],
+  "Tốc độ cho biết chuyển động nhanh hay chậm. Sự thay đổi vị trí là ý nghĩa của độ dịch chuyển.", {nhom: "td"});
+lt("A20", "dd", "Phát biểu đúng về độ dịch chuyển", "Khi nào thì độ lớn độ dịch chuyển bằng quãng đường?", "Chọn phát biểu đúng.", "Khi vật chuyển động thẳng không đổi chiều, độ lớn của vectơ độ dịch chuyển bằng quãng đường đi được.",
+  ["Vectơ độ dịch chuyển thay đổi phương liên tục khi vật chuyển động.", "Vectơ độ dịch chuyển có độ lớn luôn bằng quãng đường đi được của chất điểm.", "Vận tốc tức thời cho ta biết chiều chuyển động nên luôn có giá trị dương."],
+  "Chuyển động thẳng, không đổi chiều thì đoạn nối điểm đầu với điểm cuối trùng với đường đi nên d = s. Vận tốc có thể âm khi vật đi ngược chiều dương.", {nhom: "dc"});
+lt("A21", "dd", "Đồ thị v – t của chuyển động thẳng đều", "Chuyển động thẳng đều thì vận tốc có đổi theo thời gian không?", "Đồ thị vận tốc – thời gian của chuyển động thẳng đều là một đường thẳng", "song song với trục hoành t.", ["đi qua gốc toạ độ.", "bất kì.", "song song với trục tung v."],
+  "Vận tốc không đổi nên ở mọi thời điểm v như nhau, đồ thị là đường thẳng song song với trục thời gian.");
+them("A22", "Câu 22 phần A", "dd", "tn", "Độ dịch chuyển khi đi qua nhiều điểm", "Chỉ cần nhìn điểm đầu và điểm cuối.", r => {
+  const [duong, dung, vi] = r.p([["điểm B, sau đó đến điểm C, rồi quay về B", "d = AB", "B"], ["điểm C, sau đó đến điểm B, rồi quay về C", "d = AC", "C"], ["điểm B, sau đó đến điểm C, rồi quay về A", "d = 0", "A"]]);
+  return {p: {vi}, de: `Khi vật đi từ điểm A đến ${duong} thì độ dịch chuyển của vật có độ lớn là`, chon: [[dung, ""], ...["d = 0", "d = AB", "d = AC", "d = BC"].filter(x => x !== dung).map(x => [x, `Vật bắt đầu ở A và dừng ở ${vi}.`])],
+    giai: vi === "A" ? "Vật trở về đúng điểm xuất phát A nên điểm đầu trùng điểm cuối, d = 0." : `Điểm đầu là A, điểm cuối là ${vi} nên độ dịch chuyển có độ lớn ${dung}, không phụ thuộc vật đã đi vòng qua đâu.`};
+}, {nhom: "dc", ghi: "Mỗi lượt đổi điểm cuối (về B, về C hoặc về A) để học sinh không học thuộc đáp án."});
+const KHOANG = {ab: "trong khoảng thời gian từ 0 đến $t_1$ và từ $t_1$ đến $t_2$.", b: "trong khoảng thời gian từ $t_1$ đến $t_2$.", all: "trong khoảng thời gian từ 0 đến $t_3$.", ac: "trong khoảng thời gian từ 0 đến $t_1$ và từ $t_2$ đến $t_3$."};
+lt("A23", "dd", "Tìm đoạn chuyển động đều trên đồ thị d – t", "Trên đồ thị d – t, đoạn dốc là chuyển động, đoạn nằm ngang là đứng yên.", "Cho đồ thị độ dịch chuyển – thời gian của một vật như hình vẽ. Trong những khoảng thời gian nào, vật chuyển động thẳng đều?", KHOANG.ac, [KHOANG.ab, KHOANG.b, KHOANG.all],
+  "Từ 0 đến $t_1$ và từ $t_2$ đến $t_3$ đồ thị là đoạn thẳng nghiêng, độ dốc không đổi nên vận tốc không đổi. Từ $t_1$ đến $t_2$ đồ thị nằm ngang, vật đứng yên.", {hinh: hinhThang, nhom: "dt"});
+lt("A24", "dd", "Tìm đoạn đứng yên trên đồ thị d – t", "Đứng yên thì d không đổi theo thời gian.", "Cho đồ thị độ dịch chuyển – thời gian của một vật như hình vẽ. Trong những khoảng thời gian nào, vật đứng yên?", KHOANG.b, [KHOANG.ab, KHOANG.all, KHOANG.ac],
+  "Từ $t_1$ đến $t_2$ đồ thị nằm ngang, độ dịch chuyển không đổi nên vật đứng yên.", {hinh: hinhThang, nhom: "dt"});
+
+lt("A25", "th", "Hai xe và sân ga", "Sân ga chắc chắn đứng yên so với mặt đất.", "Một hành khách ngồi trong xe A, nhìn qua cửa sổ thấy xe B bên cạnh và sân ga đều chuyển động như nhau. Như vậy", "xe A chạy, xe B đứng yên.", ["xe A đứng yên, xe B chuyển động.", "xe A và xe B chạy cùng chiều.", "xe A và xe B chạy ngược chiều."],
+  "Xe B chuyển động giống hệt sân ga, mà sân ga đứng yên so với mặt đất, nên xe B đứng yên và xe A đang chạy.");
+lt("A26", "th", "Phát biểu sai về tính tương đối", "Cái gì đo được như nhau trong mọi hệ quy chiếu?", "Chọn phát biểu <b>sai</b>.", "Khoảng cách giữa hai điểm trong không gian là tương đối.", ["Vận tốc của chất điểm phụ thuộc vào hệ quy chiếu.", "Trong các hệ quy chiếu khác nhau thì vị trí của cùng một vật là khác nhau.", "Tọa độ của một chất điểm phụ thuộc hệ quy chiếu."],
+  "Vị trí, tọa độ và vận tốc phụ thuộc hệ quy chiếu. Khoảng cách giữa hai điểm trong không gian là tuyệt đối, không đổi khi đổi hệ quy chiếu.");
+lt("A27", "th", "A thấy B chạy về phía sau", "A thấy B lùi lại nghĩa là B chậm hơn A.", "Hành khách A đứng trên toa tàu, nhìn qua cửa sổ thấy hành khách B ở toa tàu bên cạnh. Hai toa tàu đang đỗ trên hai đường tàu song song trong sân ga. Bỗng A thấy B chuyển động về phía sau. Tình huống nào sau đây chắc chắn <b>không</b> xảy ra?", "Cả hai toa tàu cùng chạy về phía trước, B chạy nhanh hơn.",
+  ["Cả hai toa tàu cùng chạy về phía trước, A chạy nhanh hơn.", "Toa tàu A chạy về phía trước, toa tàu B đứng yên.", "Toa tàu A đứng yên, toa tàu B chạy về phía sau."],
+  "Nếu cả hai cùng chạy về phía trước mà B nhanh hơn thì A phải thấy B chạy về phía trước. Ba tình huống còn lại đều làm A thấy B lùi về phía sau.", {ghi: "Đề ghi \"Khi A thấy B chuyển động về phía sau.\" chưa trọn câu, đổi thành \"Bỗng A thấy B chuyển động về phía sau.\""});
+lt("A28", "th", "Công thức cộng vận tốc", "Chỉ số ở giữa phải nối nhau: 1 với 2, rồi 2 với 3.", "Cho ba vật bất kì được kí hiệu (1); (2); (3). Áp dụng công thức cộng vận tốc có thể viết được phương trình nào sau đây?", "$\\vec{v}_{13} = \\vec{v}_{12} + \\vec{v}_{23}$", ["$\\vec{v}_{13} = \\vec{v}_{12} + \\vec{v}_{32}$", "$\\vec{v}_{13} = \\vec{v}_{21} + \\vec{v}_{23}$", "$\\vec{v}_{13} = \\vec{v}_{12} − \\vec{v}_{23}$"],
+  "Vận tốc của (1) đối với (3) bằng vận tốc của (1) đối với (2) cộng vectơ với vận tốc của (2) đối với (3): $\\vec{v}_{13} = \\vec{v}_{12} + \\vec{v}_{23}$.");
+them("A29", "Câu 29 phần A", "th", "tn", "Vận tốc tương đối của hai xe đạp", "Cùng chiều: $v_{AB} = v_A − v_B$. Nhớ giữ dấu.", r => {
+  const a = r.i(8, 15); let b = r.i(8, 16); if (b === a) b += 3; const d = a - b;
+  return {p: {a, b}, de: `Hai bạn A và B đi xe đạp đến trường, coi quỹ đạo là đường thẳng với vận tốc lần lượt là ${a} km/h và ${b} km/h. Chọn chiều dương là chiều chuyển động. Vận tốc tương đối của A so với B khi hai xe chuyển động cùng chiều là`,
+    chon: [[`${so(d)} km/h`, ""], [`${so(-d)} km/h`, "Đây là vận tốc của B so với A."], [`${so(-a - b)} km/h`, "Cùng chiều thì phải trừ hai vận tốc."], [`${a + b} km/h`, "Cộng hai vận tốc là khi hai xe đi ngược chiều."]],
+    giai: `$v_{AB} = v_A − v_B = ${a} − ${b} = ${so(d)}$ km/h. ${d < 0 ? "Dấu trừ cho biết A lùi dần so với B vì A chậm hơn." : "Giá trị dương cho biết A vượt dần lên so với B."}`};
+}, {tinh: 1, ghi: "Thêm câu \"Chọn chiều dương là chiều chuyển động\" để dấu của đáp án rõ ràng."});
+them("A30", "Câu 30 phần A", "th", "tn", "Ca nô xuôi dòng", "Xuôi dòng: vận tốc so với bờ bằng vận tốc ca nô cộng vận tốc nước.", r => {
+  const n = r.i(3, 8), c = n + r.i(6, 16), t = r.p([2, 2, 3, 4]), s = (c + n) * t;
+  return {p: {n, c, t, s}, de: `Một người lái ca nô chuyển động đều và xuôi dòng từ bến A đến bến B mất ${t} giờ. Khoảng cách hai bến là ${s} km, biết vận tốc của nước so với bờ là ${n} km/h. Tính vận tốc của ca nô so với nước.`,
+    chon: bon(`${c} km/h`, [[`${c + n} km/h`, "Đây là vận tốc của ca nô so với bờ, em chưa trừ vận tốc nước."], [`${c + 2 * n} km/h`, "Xuôi dòng thì phải trừ vận tốc nước, không cộng thêm."], [`${c - n} km/h`, "Em trừ vận tốc nước hai lần."]]),
+    giai: `Vận tốc ca nô so với bờ: $v = \\frac{${s}}{${t}} = ${c + n}$ km/h. Xuôi dòng nên vận tốc ca nô so với nước là ${c + n} − ${n} = ${c} km/h.`};
+}, {tinh: 1, nhom: "song"});
+them("A31", "Câu 31 phần A", "th", "tn", "Thuyền xuôi dòng và ngược dòng", "Xuôi thì cộng, ngược thì trừ vận tốc nước. Xem kĩ đơn vị.", r => {
+  const n = r.i(1, 4), v = r.i(4, 13) + n;
+  return {p: {n, v}, de: `Một thuyền đi xuôi dòng từ bến A đến B rồi lại ngược dòng từ B trở về A. Biết rằng vận tốc thuyền so với nước là ${v} km/h, vận tốc nước chảy là ${n} km/h. Vận tốc của thuyền so với bờ khi thuyền đi xuôi dòng và khi đi ngược dòng lần lượt là`,
+    chon: [[`${v + n} km/h; ${v - n} km/h.`, ""], [`${v + n} m/s; ${v - n} m/s.`, "Số đúng nhưng sai đơn vị, đề cho km/h."], [`${v - n} km/h; ${v + n} km/h.`, "Em đổi chỗ xuôi dòng và ngược dòng."], [`${v - n} m/s; ${v + n} m/s.`, "Đổi chỗ xuôi, ngược và sai cả đơn vị."]],
+    giai: `Xuôi dòng: ${v} + ${n} = ${v + n} km/h. Ngược dòng: ${v} − ${n} = ${v - n} km/h.`};
+}, {tinh: 1, nhom: "song", ghi: "Hai phương án trong tệp dùng m/s, hai phương án dùng km/h. Giữ nguyên làm phương án nhiễu về đơn vị, vẫn chỉ có một đáp án đúng. Ghi rõ \"vận tốc thuyền so với nước\"."});
+them("A32", "Câu 32 phần A", "th", "tn", "Thuyền buồm ngược dòng", "Khúc gỗ trôi với đúng vận tốc của nước. Đổi m/phút ra km/h.", r => {
+  const [k, m] = r.p([[1, "$\\frac{50}{3}$"], [2, "$\\frac{100}{3}$"], [3, "50"], [4, "$\\frac{200}{3}$"], [6, "100"]]), s = r.i(k + 4, 16);
+  return {p: {k, s}, de: `Một chiếc thuyền buồm chạy ngược dòng sông, sau 1 giờ đi được ${s} km. Một khúc gỗ trôi theo dòng sông sau 1 phút trôi được ${m} m. Vận tốc của thuyền buồm so với nước bằng`,
+    chon: bon(`${s + k} km/h`, [[`${s - k} km/h`, "Đi ngược dòng thì vận tốc so với nước phải lớn hơn vận tốc so với bờ."], [`${s} km/h`, "Đây là vận tốc của thuyền so với bờ."], [`${s + 2 * k} km/h`, "Em cộng vận tốc nước hai lần."]]),
+    giai: `Vận tốc nước bằng vận tốc khúc gỗ: ${m} m trong 1 phút, tức ${k} km trong 60 phút, bằng ${k} km/h. Thuyền ngược dòng đi ${s} km/h so với bờ nên so với nước là ${s} + ${k} = ${s + k} km/h.`};
+}, {tinh: 1, nhom: "song"});
+
+lt("A33", "bd", "Gia tốc là gì", "Gia tốc có hướng, và gắn với sự thay đổi của vận tốc.", "Gia tốc là một đại lượng", "vectơ, đặc trưng cho sự biến thiên nhanh hay chậm của vận tốc.", ["đại số, đặc trưng cho sự biến thiên nhanh hay chậm của chuyển động.", "đại số, đặc trưng cho tính không đổi của vận tốc.", "vectơ, đặc trưng cho sự biến thiên nhanh hay chậm của chuyển động."],
+  "Gia tốc $\\vec{a} = \\frac{Δ\\vec{v}}{Δt}$ là đại lượng vectơ, cho biết vận tốc biến thiên nhanh hay chậm.");
+lt("A34", "bd", "Vectơ gia tốc của biến đổi đều", "Chữ \"đều\" trong biến đổi đều nói về độ lớn gia tốc.", "Vectơ gia tốc của chuyển động thẳng biến đổi đều", "có độ lớn không đổi.", ["có phương vuông góc với vectơ vận tốc.", "cùng hướng với vectơ vận tốc.", "ngược hướng với vectơ vận tốc."],
+  "Biến đổi đều nghĩa là gia tốc không đổi. Gia tốc cùng hướng vận tốc khi nhanh dần đều, ngược hướng khi chậm dần đều nên hai phương án đó chưa đủ.");
+lt("A35", "bd", "Phương trình vận tốc", "Mỗi giây vận tốc tăng thêm a.", "Phương trình vận tốc trong chuyển động thẳng biến đổi đều được viết dưới dạng:", "$v = v_0 + at$", ["$v = v_0 − at$", "$v = v_0 + at^2$", "$v = v_0 + \\frac{1}{2}at$"],
+  "Từ $a = \\frac{v − v_0}{t}$ suy ra $v = v_0 + at$. Khi vật chậm dần đều, dấu trừ nằm sẵn trong giá trị của a.");
+lt("A36", "bd", "Phương trình độ dịch chuyển", "Có hai số hạng: $v_0t$ và số hạng chứa $t^2$ với hệ số một phần hai.", "Phương trình độ dịch chuyển trong chuyển động thẳng biến đổi đều được viết dưới dạng:", "$d = v_0t + \\frac{1}{2}at^2$", ["$d = v_0 + at$", "$d = v_0t + at^2$", "$d = v_0t^2 + \\frac{1}{2}at^2$"],
+  "Độ dịch chuyển bằng diện tích dưới đồ thị v – t: $d = v_0t + \\frac{1}{2}at^2$.");
+them("A37", "Câu 37 phần A", "bd", "tn", "Gia tốc khi khởi hành", "Đổi km/h ra m/s (chia 3,6) rồi dùng $a = \\frac{v − v_0}{t}$.", r => {
+  const [V, t] = r.p([[15, 10], [10, 10], [15, 6], [20, 10], [20, 16], [10, 8], [25, 20], [15, 12], [20, 8], [10, 5], [25, 10], [30, 20], [15, 20]]), k = V * 3.6, a = V / t;
+  return {p: {V, t}, de: `Một xe sau khi khởi hành được ${t} s đạt được vận tốc ${so(k)} km/h. Gia tốc của xe là`,
+    chon: bon(`${so(a)} m/s²`, [[`${so(k / t, 2)} m/s²`, "Em quên đổi km/h ra m/s."], [`${so(a / 2)} m/s²`, "Trong công thức gia tốc không có hệ số một phần hai."], [`${so(2 * a)} m/s²`, "Em nhân thừa 2."], [`${so(t / V, 2)} m/s²`, ""]]),
+    giai: `Đổi ${so(k)} km/h = ${V} m/s. Xe khởi hành nên $v_0 = 0$. $a = \\frac{v − v_0}{t} = \\frac{${V} − 0}{${t}} = ${so(a)}$ m/s².`};
+}, {tinh: 1, nhom: "kh"});
+them("A38", "Câu 38 phần A", "bd", "tn", "Vận tốc ở giữa chặng tăng tốc", "Tìm gia tốc trước, rồi dùng $v = at$ với thời gian mới.", r => {
+  const [V, t, u] = r.p([[10, 10, 5], [10, 10, 4], [15, 10, 4], [20, 10, 6], [20, 10, 3], [15, 15, 6], [10, 5, 2], [20, 20, 12], [15, 5, 4], [25, 10, 6], [30, 15, 7], [20, 8, 6]]), a = V / t, v = a * u, k = so(V * 3.6);
+  return {p: {V, t, u}, de: `Một xe chuyển động thẳng nhanh dần đều, sau khi khởi hành được ${t} s đạt được vận tốc ${k} km/h. Vận tốc của xe sau khi khởi hành được ${u} s là`,
+    chon: bon(`${so(v)} m/s`, [[`${V} m/s`, `Đây là vận tốc ở giây thứ ${t}.`], [`${so(V - v)} m/s`, "Đây là phần vận tốc còn tăng thêm, chưa phải vận tốc lúc đó."], [`${so(v / 2)} m/s`, "Công thức v = at không có hệ số một phần hai."], [`${so(v + 2)} m/s`, ""], [`${so(v + 1)} m/s`, ""]]),
+    giai: `Đổi ${k} km/h = ${V} m/s. Gia tốc: $a = \\frac{${V}}{${t}} = ${so(a)}$ m/s². Sau ${u} s: v = at = ${so(a)}.${u} = ${so(v)} m/s.`};
+}, {tinh: 1, nhom: "kh", ghi: "Thêm \"chuyển động thẳng nhanh dần đều\" vì đề thiếu giả thiết này."});
+them("A39", "Câu 39 phần A", "bd", "tn", "Gia tốc khi hãm phanh", "Vật chậm dần thì a trái dấu với v.", r => {
+  const [V, t] = r.p([[10, 10], [10, 20], [15, 10], [20, 10], [15, 30], [20, 20], [10, 25], [15, 20], [20, 25], [25, 20], [20, 16]]), a = V / t, k = so(V * 3.6);
+  return {p: {V, t}, de: `Một đoàn tàu đang chạy với vận tốc ${k} km/h thì hãm phanh, sau ${t} s thì dừng hẳn. Chọn chiều dương là chiều chuyển động. Gia tốc của tàu là`,
+    chon: [[`${so(-a)} m/s²`, ""], [`${so(a)} m/s²`, "Tàu chậm dần nên gia tốc phải âm."], [`${so(2 * a)} m/s²`, "Sai cả độ lớn và dấu."], [`${so(-2 * a)} m/s²`, "Em nhân thừa 2."]],
+    giai: `Đổi ${k} km/h = ${V} m/s. $a = \\frac{v − v_0}{t} = \\frac{0 − ${V}}{${t}} = ${so(-a)}$ m/s².`};
+}, {tinh: 1, nhom: "ham", ghi: "Phương án B trong tệp gõ \"−l m/s²\" (chữ l), sửa thành \"−1 m/s²\". Thêm \"Chọn chiều dương là chiều chuyển động\"."});
+them("A40", "Câu 40 phần A", "bd", "tn", "Vận tốc khi đang hãm phanh", "Tìm gia tốc (số âm), rồi thay vào $v = v_0 + at$.", r => {
+  const [V, t, u] = r.p([[10, 10, 4], [10, 10, 3], [10, 20, 8], [15, 10, 4], [20, 10, 3], [20, 10, 7], [15, 30, 12], [20, 20, 5], [15, 15, 6], [20, 25, 10], [10, 5, 2]]), a = V / t, v = V - a * u, k = so(V * 3.6);
+  return {p: {V, t, u}, de: `Một đoàn tàu đang chạy với vận tốc ${k} km/h thì hãm phanh chuyển động chậm dần đều, sau ${t} s thì dừng hẳn. Sau thời gian ${u} s kể từ lúc hãm phanh, đoàn tàu có vận tốc là`,
+    chon: bon(`${so(v)} m/s`, [[`${so(a * u)} m/s`, "Đây là phần vận tốc đã mất đi, chưa phải vận tốc còn lại."], [`${so(V + a * u)} m/s`, "Tàu đang hãm phanh nên vận tốc phải giảm."], [`${so(v / 2)} m/s`, ""], [`${so(v + 1)} m/s`, ""], [`${so(v - 1)} m/s`, ""]]),
+    giai: `Đổi ${k} km/h = ${V} m/s. $a = \\frac{0 − ${V}}{${t}} = ${so(-a)}$ m/s². Sau ${u} s: $v = v_0 + at = ${V} + (${so(-a)}).${u} = ${so(v)}$ m/s.`};
+}, {tinh: 1, nhom: "ham", ghi: "Thêm \"chuyển động chậm dần đều\" vì đề thiếu giả thiết này."});
+
+lt("A41", "nn", "Quỹ đạo của vật ném ngang", "Hình dạng của dòng nước phun ngang từ vòi.", "Quỹ đạo chuyển động của vật ném ngang là một", "nhánh parabol.", ["đường tròn.", "đường thẳng.", "đường xoáy ốc."],
+  "Vật vừa đi đều theo phương ngang, vừa rơi tự do theo phương thẳng đứng nên quỹ đạo là một nhánh parabol.");
+lt("A42", "nn", "Gia tốc của vật ném ngang", "Bỏ qua sức cản thì chỉ còn trọng lực tác dụng lên vật.", "Trong chuyển động ném ngang, gia tốc của vật tại một vị trí bất kì luôn có đặc điểm là hướng theo", "phương thẳng đứng, chiều từ trên xuống dưới.", ["phương ngang, cùng chiều chuyển động.", "phương ngang, ngược chiều chuyển động.", "phương thẳng đứng, chiều từ dưới lên trên."],
+  "Vật chỉ chịu trọng lực nên gia tốc luôn là gia tốc rơi tự do $\\vec{g}$, thẳng đứng, hướng xuống.");
+lt("A43", "nn", "Thời gian rơi của vật ném ngang", "Theo phương thẳng đứng: $h = \\frac{1}{2}gt^2$.", "Một vật được ném ngang từ độ cao h với vận tốc $v_0$ nào đó. Bỏ qua sức cản của không khí. Thời gian vật rơi đến mặt đất (t) là", "$\\sqrt{\\frac{2h}{g}}$", ["$\\sqrt{\\frac{h}{g}}$", "$\\sqrt{\\frac{v_0}{g}}$", "$\\sqrt{\\frac{h}{2g}}$"],
+  "Theo phương thẳng đứng vật rơi tự do: $h = \\frac{1}{2}gt^2$, suy ra $t = \\sqrt{\\frac{2h}{g}}$. Thời gian rơi không phụ thuộc $v_0$.");
+lt("A44", "nn", "Tầm xa của vật ném ngang", "Theo phương ngang: $L = v_0t$, thay thời gian rơi vào.", "Một vật được ném ngang từ độ cao h với vận tốc $v_0$. Bỏ qua sức cản của không khí. Tầm xa của vật là", "$v_0\\sqrt{\\frac{2h}{g}}$", ["$v_0\\sqrt{\\frac{h}{g}}$", "$\\frac{v_0^2}{g}$", "$\\frac{v_0^2}{2g}$"],
+  "Theo phương ngang vật đi đều: $L = v_0t$. Thay $t = \\sqrt{\\frac{2h}{g}}$ được $L = v_0\\sqrt{\\frac{2h}{g}}$.", {ghi: "Đề chỉ ghi \"Tầm xa của vật là\", nối theo câu 43. Vì câu ra ngẫu nhiên nên nhắc lại giả thiết của câu 43 vào đề."});
+them("A45", "Câu 45 phần A", "nn", "tn", "Thời gian rơi từ tầm xa", "Theo phương ngang vật đi đều: $L = v_0t$.", r => {
+  const t = r.i(2, 6), v = r.i(3, 12), L = v * t;
+  return {p: {t, v, L}, de: `Ném một vật nhỏ theo phương ngang với vận tốc ban đầu là ${v} m/s, tầm xa của vật là ${L} m. Thời gian rơi của vật là`,
+    chon: r.x([t - 1, t + 1, t + 2, t + 3]).slice(0, 3).reduce((c, x) => [...c, [`${x} s`, `Thử lại: ${v}.${x} = ${v * x} m, không bằng ${L} m.`]], [[`${t} s`, ""]]),
+    giai: `Theo phương ngang vật chuyển động đều: $t = \\frac{L}{v_0} = \\frac{${L}}{${v}} = ${t}$ s.`};
+}, {tinh: 1});
+lt("A46", "lu", "Biểu thức định luật II Newton", "Định luật II nối gia tốc với lực và khối lượng, và lực là một vectơ.", "Biểu thức nào sau đây là biểu thức <b>dạng vectơ</b> của định luật II Newton khi vật có khối lượng không đổi trong quá trình xem xét?", "$\\vec{a} = \\frac{\\vec{F}}{m}$", ["$F = m.a$", "$a = \\frac{v − v_0}{t − t_0}$", "$\\vec{a} = \\frac{\\vec{v} − \\vec{v}_0}{t − t_0}$"],
+  "Định luật II Newton: gia tốc cùng hướng với lực, tỉ lệ thuận với lực và tỉ lệ nghịch với khối lượng, $\\vec{a} = \\frac{\\vec{F}}{m}$. F = m.a chỉ nói về độ lớn, hai biểu thức còn lại là định nghĩa gia tốc.", {ghi: "Phương án B (F = m.a) cũng đúng về độ lớn nên đề gốc có thể gây tranh cãi. Thêm chữ \"dạng vectơ\" để chỉ còn một đáp án đúng."});
+
+/* ══════════ PHẦN B: ĐÚNG SAI ══════════ */
+const chonY = (r, ds) => { let k; do k = ds.map(([a, b]) => r.p([a, b])); while (new Set(k.map(y => y[1])).size < 2); return k; };       // mỗi ý có bản đúng và bản sai, không để cả bốn ý giống nhau
+const haiBan = (dung, sai, g) => [[dung, true, g], [sai, false, g]];
+them("B50", "Câu 50 phần B", "lu", "ds", "Lực và gia tốc", "Gia tốc luôn cùng hướng với hợp lực. Hợp lực bằng 0 thì gia tốc bằng 0.", r => ({
+  de: "Những nhận định sau đây về lực và gia tốc là đúng hay sai?",
+  y: chonY(r, [
+    haiBan("Khi vật chỉ chịu tác dụng của lực F, vật có khối lượng càng lớn thì gia tốc thu được càng nhỏ.", "Khi vật chỉ chịu tác dụng của lực F thì gia tốc a mà vật thu được cùng phương nhưng ngược chiều với F.", "Theo $\\vec{a} = \\frac{\\vec{F}}{m}$, gia tốc cùng hướng với lực và tỉ lệ nghịch với khối lượng."),
+    haiBan("Khi vật chỉ chịu tác dụng của lực F thì gia tốc a mà vật thu được cùng hướng với F.", "Khi vật chỉ chịu tác dụng của lực F thì gia tốc a mà vật thu được luôn cùng hướng với vận tốc của vật.", "Hướng của gia tốc là hướng của lực, có thể khác hướng vận tốc (ví dụ khi hãm phanh)."),
+    haiBan("Khi vật chịu tác dụng của hai lực cân bằng thì gia tốc a của vật thu được bằng không.", "Khi vật chịu tác dụng của hai lực cân bằng thì gia tốc a của vật thu được khác không.", "Hai lực cân bằng có hợp lực bằng 0 nên a = 0."),
+    haiBan("Khi vật chịu tác dụng của nhiều lực thì gia tốc a của vật thu được cùng hướng với lực tổng hợp tác dụng lên vật.", "Khi vật chịu tác dụng của nhiều lực thì gia tốc a của vật thu được luôn cùng hướng với lực có độ lớn lớn nhất.", "Gia tốc có hướng của hợp lực.")])}),
+  {ghi: "Mỗi ý được viết thêm một bản ngược lại (đúng thành sai, sai thành đúng) để học sinh chơi lại không thuộc đáp án."});
+them("B51", "Câu 51 phần B", "bd", "ds", "Đọc đồ thị vận tốc – thời gian", "Độ dốc của đồ thị v – t là gia tốc, diện tích dưới đồ thị là quãng đường.", r => {
+  const [V, t1] = r.p([[5, 2], [6, 2], [6, 3], [4, 2], [8, 4], [6, 4], [9, 3], [8, 2]]), t2 = t1 + r.i(3, 5), e = r.p([1, 2]), t3 = t2 + e, a = V / t1, s = (t3 + t2 - t1) / 2 * V;
+  return {p: {V, t1, t2, t3}, de: "Chất điểm chuyển động có đồ thị vận tốc theo thời gian như hình.",
+    hinh: doThi({ox: "t (s)", oy: "v (m/s)", X: t3 + 1, Y: V + 1, dx: 1, dy: V > 6 ? 2 : 1, vy: Array.from({length: V}, (_, i) => [i + 1, `${i + 1}`]), p: [[0, 0], [t1, V], [t2, V], [t3, 0]], ten: [[t1, V, ""], [t2, V, ""]], moTa: `Đồ thị v theo t: tăng từ 0 đến ${V} m/s trong ${t1} s đầu, giữ nguyên đến ${t2} s, giảm về 0 lúc ${t3} s`}),
+    y: chonY(r, [
+      haiBan(`Khoảng thời gian từ 0 đến ${t1} s, chất điểm chuyển động nhanh dần đều.`, `Khoảng thời gian từ 0 đến ${t1} s, chất điểm chuyển động chậm dần đều.`, `Từ 0 đến ${t1} s vận tốc tăng đều từ 0 lên ${V} m/s nên là nhanh dần đều.`),
+      haiBan(`Khoảng thời gian từ ${t2} đến ${t3} s, chất điểm chuyển động chậm dần đều.`, `Khoảng thời gian từ ${t2} đến ${t3} s, chất điểm chuyển động nhanh dần đều.`, `Từ ${t2} đến ${t3} s vận tốc giảm đều từ ${V} m/s về 0 nên là chậm dần đều.`),
+      haiBan(`Khoảng thời gian từ 0 đến ${t1} s, chất điểm chuyển động với gia tốc ${so(a)} m/s².`, `Khoảng thời gian từ 0 đến ${t1} s, chất điểm chuyển động với gia tốc ${so(a === 2 ? 4 : V)} m/s².`, `$a = \\frac{${V} − 0}{${t1}} = ${so(a)}$ m/s².`),
+      haiBan(`Quãng đường mà chất điểm đi được từ khi bắt đầu chuyển động cho tới khi dừng lại là ${so(s)} m.`, `Quãng đường mà chất điểm đi được từ khi bắt đầu chuyển động cho tới khi dừng lại là ${V * (t3 + 2)} m.`, `Quãng đường là diện tích hình thang: $s = \\frac{(${t3} + ${t2 - t1}).${V}}{2} = ${so(s)}$ m.`)])};
+}, {tinh: 1, ghi: "Đáp án của số liệu gốc: a Đúng, b Sai, c Đúng, d Sai (quãng đường là 32,5 m chứ không phải 50 m)."});
+them("B52", "Câu 52 phần B", "bd", "ds", "Dấu của a và v", "Nhanh dần: a và v cùng dấu. Chậm dần: a và v trái dấu.", r => ({
+  de: "Trong công thức tính vận tốc của chuyển động thẳng biến đổi đều $v = v_0 + at$",
+  y: chonY(r, [
+    haiBan("v có thể dương hoặc âm.", "v luôn luôn dương.", "Dấu của v tùy vật đi cùng chiều hay ngược chiều dương đã chọn."),
+    haiBan("a có thể dương hoặc âm.", "a luôn luôn dương.", "Dấu của a tùy chiều dương đã chọn và vật nhanh dần hay chậm dần."),
+    haiBan("a luôn luôn cùng dấu với v khi vật chuyển động nhanh dần đều.", "a luôn luôn ngược dấu với v khi vật chuyển động nhanh dần đều.", "Nhanh dần đều thì độ lớn vận tốc tăng, a và v cùng dấu."),
+    haiBan("a luôn luôn ngược dấu với v khi vật chuyển động chậm dần đều.", "a luôn luôn cùng dấu với v khi vật chuyển động chậm dần đều.", "Chậm dần đều thì độ lớn vận tốc giảm, a và v trái dấu.")])}),
+  {ghi: "Đáp án ghi sẵn trong tệp (S, S, Đ, Đ) đúng. Mỗi ý được viết thêm một bản ngược lại (đúng thành sai, sai thành đúng)."});
+them("B53", "Câu 53 phần B", "lu", "ds", "Ô tô hãm phanh", "Đổi ra m/s, tìm a, rồi dùng F = ma.", r => {
+  const m = r.p([1.5, 2, 2.5, 3, 4]), [v0, v1, t] = r.p([[20, 15, 10], [20, 15, 5], [25, 20, 10], [20, 15, 20], [30, 20, 10], [30, 25, 10], [25, 15, 10], [25, 20, 5], [30, 20, 20], [25, 20, 4]]), a = (v0 - v1) / t, T = 2 * t, v2 = v0 - a * T, F = m * 1000 * a, k0 = so(v0 * 3.6), k1 = so(v1 * 3.6);
+  return {p: {m, v0, v1, t}, de: `Một ô tô có khối lượng ${so(m)} tấn đang chuyển động với $v_0$ = ${k0} km/h thì hãm phanh chuyển động chậm dần đều, sau ${t} giây đạt $v_1$ = ${k1} km/h.`,
+    y: chonY(r, [
+      haiBan(`Trước khi hãm phanh, ô tô chuyển động với vận tốc ${v0} m/s.`, `Trước khi hãm phanh, ô tô chuyển động với vận tốc ${k0} m/s.`, `${k0} km/h = ${k0} : 3,6 = ${v0} m/s.`),
+      haiBan(`Ô tô chuyển động chậm dần đều với gia tốc có độ lớn ${so(a)} m/s².`, `Ô tô chuyển động nhanh dần đều với gia tốc ${so(a)} m/s².`, `$a = \\frac{${v1} − ${v0}}{${t}} = ${so(-a)}$ m/s², dấu trừ cho biết xe chậm dần đều.`),
+      haiBan(`Ô tô đạt vận tốc ${so(v2 * 3.6)} km/h sau ${T} s kể từ lúc bắt đầu hãm phanh.`, `Ô tô dừng lại sau ${T} s kể từ lúc bắt đầu hãm phanh.`, `Sau ${T} s: $v = ${v0} + (${so(-a)}).${T} = ${so(v2)}$ m/s = ${so(v2 * 3.6)} km/h.`),
+      haiBan(`Độ lớn lực hãm phanh là ${so(F)} N.`, `Độ lớn lực hãm phanh là ${so(m * a)} N.`, `Đổi ${so(m)} tấn = ${so(m * 1000)} kg. F = ma = ${so(m * 1000)}.${so(a)} = ${so(F)} N.`)])};
+}, {tinh: 1, ghi: "Đáp án ghi sẵn trong tệp (Đ, S, Đ, Đ) đúng. Ý c ghi \"kể từ lúc bắt đầu chuyển động\", phải là \"kể từ lúc bắt đầu hãm phanh\" thì mới đúng, đã sửa."});
+
+/* Bài tự luận phần D chuyển thành câu đúng sai: bốn ý ứng với bốn điều đề bài yêu cầu tính */
+them("D1", "Bài 1 phần D", "dd", "ds", "Vận tốc từ đồ thị d – t", "Vận tốc là độ dốc của đồ thị d – t. Đồ thị đi xuống thì vận tốc âm.", r => {
+  const [u, w, z] = r.p([[1, 1.5, 1], [1, 1, .5], [1, 2, 1], [1.5, 1, .5], [2, .5, 1], [.5, 2, 1.5], [1, .5, .5]]), d1 = 4 * u, d2 = d1 + 4 * w, d3 = d2 - 6 * z, M = Math.ceil((Math.max(d2) + 1) / 2) * 2;
+  const g = (t, x, y, a, b, v) => `Tại t = ${t} s, vật ở đoạn đồ thị từ ${x} s đến ${y} s: $v = \\frac{${so(b)} − ${so(a)}}{${y} − ${x}} = ${so(v)}$ m/s.`;
+  return {p: {u, w, z}, de: "Một vật chuyển động thẳng có đồ thị (d – t) được mô tả như hình vẽ.",
+    hinh: doThi({ox: "t (s)", oy: "d (m)", X: 20, Y: M, dx: 2, dy: 2, p: [[0, 0], [4, d1], [8, d1], [12, d2], [18, d3], [20, d3]], moTa: `Đồ thị d theo t qua các điểm (0; 0), (4; ${so(d1)}), (8; ${so(d1)}), (12; ${so(d2)}), (18; ${so(d3)}), (20; ${so(d3)})`}),
+    y: chonY(r, [
+      haiBan(`Tại thời điểm 2 s, vận tốc tức thời của vật là ${so(u)} m/s.`, `Tại thời điểm 2 s, vận tốc tức thời của vật là ${so(2 * u)} m/s.`, g(2, 0, 4, 0, d1, u)),
+      haiBan("Tại thời điểm 6 s, vận tốc tức thời của vật bằng 0.", `Tại thời điểm 6 s, vận tốc tức thời của vật là ${so(d1 / 4 + .5)} m/s.`, "Từ 4 s đến 8 s đồ thị nằm ngang, vật đứng yên nên v = 0."),
+      haiBan(`Tại thời điểm 10 s, vận tốc tức thời của vật là ${so(w)} m/s.`, `Tại thời điểm 10 s, vận tốc tức thời của vật là ${so(w + .5)} m/s.`, g(10, 8, 12, d1, d2, w)),
+      haiBan(`Tại thời điểm 14 s, vận tốc tức thời là ${so(-z)} m/s và tốc độ tức thời là ${so(z)} m/s.`, `Tại thời điểm 14 s, vận tốc tức thời và tốc độ tức thời đều là ${so(z)} m/s.`, g(14, 12, 18, d2, d3, -z) + ` Tốc độ là độ lớn của vận tốc: ${so(z)} m/s.`)])};
+}, {tinh: 1, tl: 1, ghi: "Bài tự luận được chuyển thành câu đúng sai, mỗi ý ứng với một thời điểm đề yêu cầu tính."});
+const haiDoan = (r, {t, v, dv, ds, hs}) => {                               // đồ thị v – t ba đoạn: hỏi a và d của đoạn 1 và đoạn 3
+  const [t0, t1, t2, t3] = t, [v0, v1, v3] = v, a1 = (v1 - v0) / (t1 - t0), a2 = (v3 - v1) / (t3 - t2), d1 = (v0 + v1) / 2 * (t1 - t0) / hs, d2 = (v1 + v3) / 2 * (t3 - t2) / hs;
+  const tinhD = (a, b, x, d) => `Độ dịch chuyển là diện tích dưới đồ thị: $d = \\frac{(${so(a)} + ${so(b)}).${so(x)}}{2} = ${so(d * hs)}$ ${ds}${hs > 1 ? ` = ${so(d)} m` : ""}.`;
+  return chonY(r, [
+    haiBan(`Từ ${t0} s đến ${t1} s, gia tốc của vật là ${so(a1)} ${dv}².`, `Từ ${t0} s đến ${t1} s, gia tốc của vật là ${so(v0 ? v1 / t1 : a1 / 2)} ${dv}².`, `$a = \\frac{${so(v1)} − ${so(v0)}}{${t1} − ${t0}} = ${so(a1)}$ ${dv}².`),
+    haiBan(`Từ ${t0} s đến ${t1} s, độ dịch chuyển của vật là ${so(d1)} m.`, `Từ ${t0} s đến ${t1} s, độ dịch chuyển của vật là ${so(v1 * t1 / hs)} m.`, tinhD(v0, v1, t1 - t0, d1)),
+    haiBan(`Từ ${t2} s đến ${t3} s, gia tốc của vật là ${so(a2)} ${dv}².`, `Từ ${t2} s đến ${t3} s, gia tốc của vật là ${so(-a2)} ${dv}².`, `$a = \\frac{${so(v3)} − ${so(v1)}}{${t3} − ${t2}} = ${so(a2)}$ ${dv}². Vận tốc giảm nên gia tốc âm.`),
+    haiBan(`Từ ${t2} s đến ${t3} s, độ dịch chuyển của vật là ${so(d2)} m.`, `Từ ${t2} s đến ${t3} s, độ dịch chuyển của vật là ${so(v3 ? (v1 - v3) / 2 * (t3 - t2) / hs : 2 * d2)} m.`, tinhD(v1, v3, t3 - t2, d2))]);
+};
+them("D3", "Bài 3 phần D", "bd", "ds", "Gia tốc và độ dịch chuyển từ đồ thị v – t (cm/s)", "Gia tốc là độ dốc, độ dịch chuyển là diện tích. Nhớ đổi cm ra m.", r => {
+  const v0 = r.p([20, 40, 60]), v1 = v0 + r.p([40, 60, 80]), T = [0, 40, 80, 160];
+  return {p: {v0, v1}, de: "Dựa vào đồ thị (v – t) của vật chuyển động như hình vẽ, xét gia tốc và độ dịch chuyển của vật trong từng giai đoạn.",
+    hinh: doThi({ox: "t (s)", oy: "v (cm/s)", X: 176, Y: 160, vx: [[40, "40"], [80, "80"], [160, "160"]], vy: [[v0, `${v0}`], [v1, `${v1}`]], p: [[0, v0], [40, v1], [80, v1], [160, 0]], giong: [[40, v1], [80, v1]], luoi: false, moTa: `Đồ thị v theo t: từ ${v0} cm/s tăng lên ${v1} cm/s ở 40 s, không đổi đến 80 s, giảm về 0 ở 160 s`}),
+    y: haiDoan(r, {t: T, v: [v0, v1, 0], dv: "cm/s", ds: "cm", hs: 100})};
+}, {tinh: 1, tl: 1, ghi: "Bài tự luận được chuyển thành câu đúng sai, bốn ý là gia tốc và độ dịch chuyển của hai giai đoạn đề yêu cầu."});
+them("D4", "Bài 4 phần D", "bd", "ds", "Gia tốc và độ dịch chuyển từ đồ thị v – t (m/s)", "Gia tốc là độ dốc, độ dịch chuyển là diện tích dưới đồ thị.", r => {
+  const [v1, v3] = r.p([[4, 2], [4, 3], [6, 4], [6, 2], [6, 5], [8, 6], [8, 4]]), n = v1 > 6 ? 2 : 1;
+  return {p: {v1, v3}, de: "Một người chạy xe máy theo một đường thẳng và có vận tốc theo thời gian được biểu diễn bằng đồ thị (v – t) như hình vẽ.",
+    hinh: doThi({ox: "t (s)", oy: "v (m/s)", X: 5, Y: v1 + 1, dx: 1, vx: [1, 2, 3, 4].map(k => [k, `${k}`]), vy: Array.from({length: v1 / n}, (_, i) => [(i + 1) * n, `${(i + 1) * n}`]), p: [[0, 0], [2, v1], [3, v1], [4, v3]], giong: [[2, v1], [3, v1], [4, v3]], luoi: false, ten: [[4, v3, "D", 13, 4]], moTa: `Đồ thị v theo t: tăng từ 0 đến ${v1} m/s ở 2 s, không đổi đến 3 s, giảm còn ${v3} m/s ở 4 s`}),
+    y: haiDoan(r, {t: [0, 2, 3, 4], v: [0, v1, v3], dv: "m/s", ds: "m", hs: 1})};
+}, {tinh: 1, tl: 1, ghi: "Bài tự luận được chuyển thành câu đúng sai, bốn ý là gia tốc và độ dịch chuyển của hai giai đoạn đề yêu cầu."});
+
+/* ══════════ PHẦN C: TRẢ LỜI NGẮN ══════════ */
+const ngan = (id, nguon, cd, ten, goi, tao, k = {}) => them(id, nguon, cd, "ngan", ten, goi, tao, {tinh: 1, ...k});
+ngan("C1", "Câu 1 phần C", "nn", "Vận tốc ném từ độ cao và tầm xa", "Tìm thời gian rơi $t = \\sqrt{\\frac{2h}{g}}$, rồi $v_0 = \\frac{L}{t}$.", r => {
+  const t = r.i(2, 7), h = 5 * t * t, v = r.i(8, 40), L = v * t;
+  return {p: {t, h, v, L}, de: `Một vật được ném theo phương ngang từ độ cao ${h} m, có tầm ném xa là ${L} m. Bỏ qua sức cản của không khí. Lấy g = 10 m/s². Vận tốc ban đầu của vật bằng bao nhiêu m/s?`, dap: v, dv: "m/s",
+    giai: `Thời gian rơi: $t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2.${h}}{10}} = ${t}$ s. Vận tốc ban đầu: $v_0 = \\frac{L}{t} = \\frac{${L}}{${t}} = ${v}$ m/s.`};
+});
+ngan("C2", "Câu 2 phần C", "lu", "Lực mặt đất tác dụng lên người", "Người đứng yên nên lực mặt đất nâng cân bằng với trọng lực.", r => {
+  const m = r.i(38, 75);
+  return {p: {m}, de: `Một người có khối lượng ${m} kg đứng trên mặt đất. Lấy g = 10 m/s². Lực mà mặt đất tác dụng lên người đó có độ lớn bao nhiêu Newton?`, dap: 10 * m, dv: "N",
+    giai: `Người đứng yên nên phản lực của mặt đất cân bằng với trọng lực: N = P = mg = ${m}.10 = ${10 * m} N.`};
+});
+ngan("C3", "Câu 3 phần C", "do", "Đọc sai số tuyệt đối", "Số đứng sau dấu ± là sai số tuyệt đối.", r => {
+  const u = r.i(6, 36), s = r.i(1, 9) / 10;
+  return {p: {u, s}, de: `Khi đo hiệu điện thế giữa hai đầu điện trở R, kết quả thu được là U = ${u} ± ${so(s)} (V). Sai số tuyệt đối của phép đo này là bao nhiêu V?`, dap: s, dv: "V",
+    giai: `Kết quả viết dạng "giá trị trung bình ± sai số tuyệt đối" nên sai số tuyệt đối là ${so(s)} V.`};
+});
+ngan("C4", "Câu 4 phần C", "nn", "Thời gian rơi khi biết tầm xa", "Theo phương ngang vật đi đều: $t = \\frac{L}{v_0}$.", r => {
+  const v = r.p([4, 5, 8, 10]), t = r.p({4: [2.25, 2.5, 3.25, 3.75, 4.25, 4.5], 5: [2.2, 2.4, 2.8, 3.2, 3.6, 4.4], 8: [1.5, 2.5, 2.25, 3.5, 2.75], 10: [1.8, 2.3, 2.7, 3.4, 4.1]}[v]), L = v * t;
+  return {p: {v, t, L}, de: `Ném một vật nhỏ theo phương ngang với vận tốc ban đầu là ${v} m/s, tầm xa của vật là ${so(L)} m. Thời gian rơi của vật là bao nhiêu giây?`, dap: t, dv: "s",
+    giai: `Theo phương ngang vật chuyển động đều: $t = \\frac{L}{v_0} = \\frac{${so(L)}}{${v}} = ${so(t)}$ s.`};
+});
+ngan("C5", "Câu 5 phần C", "th", "Thuyền buồm so với nước", "Khúc gỗ trôi với vận tốc của nước: nhân 60 phút rồi đổi ra km/h.", r => {
+  const x = r.p([20, 30, 40, 50, 60, 70, 80]), s = r.i(8, 18), k = x * .06;
+  return {p: {x, s}, de: `Một chiếc thuyền buồm chạy ngược dòng sông, sau 1 giờ đi được ${s} km. Một khúc gỗ trôi theo dòng sông sau 1 phút trôi được ${x} m. Vận tốc của thuyền buồm so với nước bằng bao nhiêu km/h?`, dap: Math.round((s + k) * 10) / 10, dv: "km/h",
+    giai: `Vận tốc nước: ${x} m/phút = ${x}.60 = ${x * 60} m/h = ${so(k)} km/h. Thuyền đi ngược dòng nên vận tốc so với nước là ${s} + ${so(k)} = ${so(s + k)} km/h.`};
+});
+ngan("C6", "Câu 6 phần C", "nn", "Độ cao từ tầm xa", "Tìm $t = \\frac{L}{v_0}$, rồi $h = \\frac{1}{2}gt^2$.", r => {
+  const v = r.i(4, 15), t = r.i(1, 6), L = v * t;
+  return {p: {v, t, L}, de: `Ném một vật nhỏ theo phương ngang với vận tốc ban đầu là ${v} m/s, tầm xa của vật là ${L} m. Lấy g = 10 m/s². Độ cao ban đầu của vật so với mặt đất là bao nhiêu mét?`, dap: 5 * t * t, dv: "m",
+    giai: `Thời gian rơi: $t = \\frac{L}{v_0} = \\frac{${L}}{${v}} = ${t}$ s. Độ cao: $h = \\frac{1}{2}gt^2 = \\frac{1}{2}.10.${t}^2 = ${5 * t * t}$ m.`};
+});
+/* Bài tự luận phần D chuyển thành trả lời ngắn: giữ nguyên số liệu và yêu cầu, chỉ đổi số */
+ngan("D2", "Bài 2 phần D", "dd", "Vận tốc tức thời tại A, C", "Vận tốc là độ dốc của đồ thị d – t: chia độ thay đổi của d cho thời gian. Đồ thị đi xuống thì vận tốc âm.", r => {
+  const [H, k] = r.p([[4, 2], [4, 1], [4, 3], [6, 2], [6, 4], [6, 3], [6, 1]]), hoi = r.p(["vA", "vC", "tC"]), dA = H / 2, dC = H - k / 2, dap = {vA: H / 2, vC: -k, tC: k}[hoi], [cau, dv] = {vA: ["Vận tốc tức thời của vật tại vị trí A là bao nhiêu m/s?"], vC: ["Vận tốc tức thời của vật tại vị trí C là bao nhiêu m/s? Chú ý dấu của vận tốc."], tC: ["Tốc độ tức thời của vật tại vị trí C là bao nhiêu m/s?"]}[hoi];
+  return {p: {H, k, hoi}, de: `Một vật chuyển động thẳng có đồ thị (d – t) được mô tả như hình vẽ. ${cau}`, dap, dv: "m/s",
+    hinh: doThi({ox: "t (s)", oy: "d (m)", X: 5, Y: H + 1, dx: 1, vx: [1, 2, 3, 4].map(i => [i, `${i}`]), vy: Array.from({length: H}, (_, i) => [i + 1, `${i + 1}`]), p: [[0, 0], [2, H], [3, H], [4, H - k]], ten: [[1, dA, "A"], [2.5, H, "B", 0, -9], [3.5, dC, "C", 14, -4]], moTa: `Đồ thị d theo t: tăng từ 0 đến ${H} m ở 2 s, không đổi đến 3 s, giảm còn ${H - k} m ở 4 s. A ở 1 s, B ở 2,5 s, C ở 3,5 s`}),
+    giai: hoi === "vA" ? `A nằm trên đoạn từ 0 đến 2 s: $v = \\frac{${H} − 0}{2 − 0} = ${so(H / 2)}$ m/s.` : `C nằm trên đoạn từ 3 s đến 4 s: $v = \\frac{${H - k} − ${H}}{4 − 3} = ${so(-k)}$ m/s. ${hoi === "tC" ? `Tốc độ là độ lớn của vận tốc nên bằng ${k} m/s.` : "Dấu trừ cho biết vật đi ngược chiều dương."}`};
+}, {tl: 1, ghi: "Bài tự luận được chuyển thành trả lời ngắn, mỗi lần hỏi một trong ba điều: vận tốc tại A, vận tốc tại C hoặc tốc độ tại C."});
+ngan("D5", "Bài 5 phần D", "lu", "Lực làm vật chậm lại", "Tính $a = \\frac{v − v_0}{t}$ trước, rồi F = ma.", r => {
+  const [u, v, t] = r.p([[8, 3, 2], [9, 3, 4], [10, 4, 4], [8, 2, 3], [7, 2, 2], [12, 4, 4], [9, 5, 2], [10, 3, 2], [6, 3, 2]]), m = r.p([2, 3, 4, 5, 6, 8]), a = (v - u) / t, hoi = r.p(["a", "F"]);
+  return {p: {u, v, t, m, hoi}, de: `Một lực không đổi tác dụng vào một vật có khối lượng ${m} kg làm vật thay đổi tốc độ từ ${u} m/s đến ${v} m/s trong khoảng thời gian ${t} s nhưng vẫn giữ nguyên chiều chuyển động. Bỏ qua ma sát. ${hoi === "a" ? "Chọn chiều dương là chiều chuyển động. Gia tốc của vật là bao nhiêu m/s²?" : "Lực tác dụng vào vật có độ lớn bao nhiêu Newton?"}`,
+    dap: hoi === "a" ? a : -a * m, dv: hoi === "a" ? "m/s²" : "N",
+    giai: `Gia tốc: $a = \\frac{${v} − ${u}}{${t}} = ${so(a)}$ m/s² (ngược chiều chuyển động).${hoi === "F" ? ` Độ lớn lực: F = m|a| = ${m}.${so(-a)} = ${so(-a * m)} N, lực ngược chiều chuyển động.` : ""}`};
+}, {tl: 1, ghi: "Bài tự luận được chuyển thành trả lời ngắn, mỗi lần hỏi ý a (gia tốc) hoặc ý b (độ lớn lực)."});
+ngan("D6", "Bài 6 phần D", "lu", "Gia tốc và quãng đường khi có lực kéo", "Đổi g ra kg, $a = \\frac{F}{m}$, rồi $s = \\frac{1}{2}at^2$.", r => {
+  const [F, m] = r.p([[2.5, 200], [1.5, 300], [2, 400], [2.5, 500], [3, 200], [1.2, 400], [2, 250], [1.5, 200], [4, 500], [3, 400]]), t = r.p([2, 4, 6]), a = F / m * 1000, hoi = r.p(["a", "s", "s"]), s = a * t * t / 2;
+  return {p: {F, m, t, hoi}, de: `Một lực có độ lớn không đổi ${so(F)} N tác dụng vào một vật có khối lượng ${m} g đang đứng yên. Bỏ qua ma sát. ${hoi === "a" ? "Gia tốc của vật là bao nhiêu m/s²?" : `Quãng đường mà vật đi được trong ${t} s đầu tiên bằng bao nhiêu mét?`}`,
+    dap: hoi === "a" ? a : s, dv: hoi === "a" ? "m/s²" : "m",
+    giai: `Đổi ${m} g = ${so(m / 1000)} kg. $a = \\frac{F}{m} = \\frac{${so(F)}}{${so(m / 1000)}} = ${so(a)}$ m/s².${hoi === "s" ? ` Vật xuất phát từ nghỉ: $s = \\frac{1}{2}at^2 = \\frac{1}{2}.${so(a)}.${t}^2 = ${so(s)}$ m.` : ""}`};
+}, {tl: 1, ghi: "Bài tự luận được chuyển thành trả lời ngắn. \"Trong khoảng thời gian 4 s tiếp theo\" đổi thành \"trong 4 s đầu tiên\" để không hiểu thành từ giây thứ 4 trở đi. Số liệu gốc: a = 12,5 m/s², quãng đường 100 m."});
+ngan("D7", "Bài 7 phần D", "lu", "Gia tốc khi biết lực", "Định luật II Newton: $a = \\frac{F}{m}$.", r => {
+  const m = r.p([2, 4, 5, 8]), a = r.p({2: [1.5, 2.5, 3.5, 4.5], 4: [1.5, 2.25, 2.5, 1.25], 5: [1.2, 1.6, 2.4, 3.2], 8: [.5, 1.5, 2.5, 1.25]}[m]);
+  return {p: {m, a, F: m * a}, de: `Một lực có độ lớn không đổi ${so(m * a)} N tác dụng vào một vật có khối lượng ${m} kg đang đứng yên. Bỏ qua ma sát. Gia tốc của vật là bao nhiêu m/s²?`, dap: a, dv: "m/s²",
+    giai: `$a = \\frac{F}{m} = \\frac{${so(m * a)}}{${m}} = ${so(a)}$ m/s².`};
+}, {tl: 1, ghi: "Bài tự luận được chuyển thành trả lời ngắn."});
+ngan("D8", "Bài 8 phần D", "nn", "Thả vật từ máy bay", "Đổi km ra m, km/h ra m/s. Tầm xa $L = v_0\\sqrt{\\frac{2h}{g}}$.", r => {
+  const [h, t] = r.p([[.5, 10], [1.125, 15], [2, 20], [2, 20], [3.125, 25]]), v = r.p([100, 110, 120, 130, 140, 150, 160, 180]), k = v * 3.6;
+  return {p: {h, t, v}, de: `Một máy bay ném bom đang bay theo phương ngang ở độ cao ${so(h)} km với $v_0$ = ${so(k)} km/h. Hỏi viên phi công phải thả bom từ xa cách mục tiêu (theo phương ngang) bao nhiêu mét để bom rơi trúng mục tiêu? Biết quả bom được thả theo phương ngang, bỏ qua sức cản của không khí, lấy g = 10 m/s².`, dap: v * t, dv: "m",
+    giai: `Đổi ${so(h)} km = ${so(h * 1000)} m; ${so(k)} km/h = ${v} m/s. Thời gian rơi: $t = \\sqrt{\\frac{2h}{g}} = \\sqrt{\\frac{2.${so(h * 1000)}}{10}} = ${t}$ s. Khoảng cách: $L = v_0t = ${v}.${t} = ${v * t}$ m.`};
+}, {tl: 1, ghi: "Bài tự luận được chuyển thành trả lời ngắn, hỏi theo mét. Thêm \"bỏ qua sức cản của không khí\"."});
+
+/* Đọc đáp số học sinh gõ và chấm: nhận cả dấu phẩy và dấu chấm thập phân */
+const docSo = s => { const t = String(s).replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", "."); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? parseFloat(t) : null; };
+const dungSo = (v, dap) => Math.abs(v - dap) < 1e-6 + Math.abs(dap) * 1e-9;
+if (typeof module !== "undefined") module.exports = {CAU_HOI, CHU_DE, xucXac, so, chu, nhanDau, ct, docSo, dungSo};
+
+</script>
+<script>
+/* CẢNH NÚI: vẽ bằng SVG trong toạ độ cố định (x từ −500 đến 1500, y từ −700 trên trời đến 2800 dưới chân núi). Máy quay di chuyển bằng cách đổi viewBox. */
+const MOC = [[500, 2388], [612, 2332], [700, 2264], [598, 2208], [478, 2168], [350, 2126], [226, 2072], [176, 1996], [288, 1946], [418, 1916], [540, 1868], [502, 1796], [380, 1756], [250, 1716], [140, 1646], [206, 1576], [322, 1522], [184, 1402], [232, 1242], [380, 1236], [500, 1170], [546, 770], [622, 304]];
+const N_MOC = MOC.length - 1, TRAI = {18: "Trại Rừng", 20: "Trại Vách Đá", 22: "Đỉnh núi"};
+const VONG = {17: [[150, 1330], [180, 1262]], 18: [[290, 1236], [330, 1246]], 19: [[430, 1230], [462, 1182]], 20: [[472, 1060], [560, 900]], 21: [[520, 640], [604, 430]]};   // đoạn cong đặc biệt (cầu treo, vách băng)
+const DOAN = MOC.slice(0, -1).map((a, i) => {
+  if (VONG[i]) return [a, ...VONG[i], MOC[i + 1]];
+  const b = MOC[i + 1], t = MOC[i - 1] || a, s = MOC[i + 2] || b, k = .17;
+  return [a, [a[0] + (b[0] - t[0]) * k, a[1] + (b[1] - t[1]) * k], [b[0] - (s[0] - a[0]) * k, b[1] - (s[1] - a[1]) * k], b];
+});
+const viTri = u => {
+  u = Math.max(0, Math.min(N_MOC, u)); const i = Math.min(N_MOC - 1, Math.floor(u)), t = u - i, q = 1 - t, p = DOAN[i];
+  return [0, 1].map(k => q ** 3 * p[0][k] + 3 * q * q * t * p[1][k] + 3 * q * t * t * p[2][k] + t ** 3 * p[3][k]);
+};
+
+/* ── Người leo núi và các bộ đồ ── */
+const VIEN = "#241a4d";
+const MU = {
+  len: (a, b) => `<path d="M-13-55C-14-76 18-76 17-55L18-52H-14Z" fill="${a}" stroke="${VIEN}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-14-57H18V-51H-14Z" fill="${b}" stroke="${VIEN}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="2" cy="-73" r="4.500" fill="${b}" stroke="${VIEN}" stroke-width="1.5"/>`,
+  rong: (a, b) => `<path d="M-9-58C-9-74 13-74 13-58Z" fill="${a}" stroke="${VIEN}" stroke-width="1.8"/><path d="M-9-62H13V-58H-9Z" fill="${b}"/><ellipse cx="2" cy="-57" rx="20" ry="3.800" fill="${a}" stroke="${VIEN}" stroke-width="1.8"/>`,
+  kinh: (a, b) => `<path d="M-13-54C-15-75 19-75 17-54Z" fill="${a}" stroke="${VIEN}" stroke-width="1.8"/><path d="M-13-60H17" stroke="${VIEN}" stroke-width="4"/><rect x="-3" y="-66" width="19" height="10" rx="5" fill="${b}" stroke="${VIEN}" stroke-width="1.8"/><path d="M1-63l4 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+  trum: a => `<path d="M-15-41C-19-74 22-78 19-50C16-62 0-64-4-56C-8-50-8-43-9-38Z" fill="${a}" stroke="${VIEN}" stroke-width="1.8" stroke-linejoin="round"/>`,
+  matna: a => `<path d="M-12-57C-10-74 14-74 16-57C10-62-4-62-12-57Z" fill="#3a2233" stroke="${VIEN}" stroke-width="1.6"/><path d="M-10-55C-2-59 10-59 16-55L15-48C10-45 9-49 5-49C1-49 0-45-6-47Z" fill="${a}" stroke="${VIEN}" stroke-width="1.5"/>`,
+  phihanh: () => `<circle cx="2" cy="-52" r="19.500" fill="#dff3ff" fill-opacity=".38" stroke="#fff" stroke-width="4"/><circle cx="2" cy="-52" r="21.500" fill="none" stroke="${VIEN}" stroke-width="1.6"/><path d="M-8-62q4-6 10-6" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>`,
+  bacboc: () => `<path d="M-12-49C-22-56-14-70-8-66C-6-76 10-76 12-67C20-70 24-56 16-50C18-60 6-63-2-60C-8-60-10-54-12-49Z" fill="#eef0f7" stroke="${VIEN}" stroke-width="1.6"/><circle cx="5" cy="-50" r="4.600" fill="#fff" fill-opacity=".6" stroke="${VIEN}" stroke-width="1.6"/><circle cx="14" cy="-50" r="3.800" fill="#fff" fill-opacity=".6" stroke="${VIEN}" stroke-width="1.6"/>`,
+  vua: () => `<path d="M-12-57C-10-70 14-70 16-57Z" fill="#5b3a2a" stroke="${VIEN}" stroke-width="1.6"/><path d="M-10-61L-12-77L-4-69L3-80L9-69L17-77L15-61Z" fill="#ffc93c" stroke="${VIEN}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="3" cy="-66" r="2.200" fill="#e5383b"/>`,
+  quan: () => `<path d="M-12-56C-10-72 14-72 16-56C8-60-4-60-12-56Z" fill="#3a2233" stroke="${VIEN}" stroke-width="1.6"/><path d="M-13-61C-4-66 8-66 17-61V-56C8-61-4-61-13-56Z" fill="#e5383b" stroke="${VIEN}" stroke-width="1.5"/><path d="M-13-59l-9 4 3 4 7-4" fill="#e5383b" stroke="${VIEN}" stroke-width="1.5" stroke-linejoin="round"/>`
+};
+const DO = [
+  {id: "tapsu", ten: "Tân binh", cach: "Có sẵn", ao: "#ff6b4a", balo: "#ffc93c", mu: MU.len("#0e8f8a", "#fff3d6")},
+  {id: "kiemlam", ten: "Kiểm lâm", cach: "Tới Trại Rừng", ao: "#4d9a4b", balo: "#8a5a3b", mu: MU.rong("#c9a063", "#7a4c2c")},
+  {id: "bang", ten: "Thợ leo băng", cach: "Lên tới đỉnh 1 lần", ao: "#2f8fdc", balo: "#ff6b4a", mu: MU.kinh("#1c4f9c", "#ffb14a")},
+  {id: "aomua", ten: "Áo mưa vàng", cach: "Chuỗi 8 câu đúng", ao: "#ffc93c", balo: "#0e8f8a", mu: MU.trum("#ffc93c")},
+  {id: "anhhung", ten: "Người hùng áo choàng", cach: "Chuỗi 15 câu đúng", ao: "#3f4fd0", choang: "#e5383b", mu: MU.matna("#e5383b")},
+  {id: "vodich", ten: "Vua tốc hành", cach: "Đạt 6 000 điểm trong một lượt", ao: "#ffffff", balo: "#e5383b", mu: MU.quan()},
+  {id: "bachoc", ten: "Nhà bác học", cach: "Làm đúng 40 loại câu", ao: "#f4f6fb", balo: "#8a5a3b", mu: MU.bacboc()},
+  {id: "phihanh", ten: "Phi hành gia", cach: "Lên đỉnh mà không sai câu nào", ao: "#eef2fa", balo: "#c3cbe0", mu: MU.phihanh()},
+  {id: "vua", ten: "Vua núi", cach: "Lên tới đỉnh 5 lần", ao: "#7b3fb5", choang: "#c22f4e", mu: MU.vua()}
+];
+const nguoi = d => `<ellipse cx="1" cy="1" rx="17" ry="4" fill="${VIEN}" opacity=".28"/><g class="xoay"><g class="huong">
+  ${d.choang ? `<path class="khan" d="M-6-37C-22-30-26-14-27-4C-18-8-10-6-2-8L4-36Z" fill="${d.choang}" stroke="${VIEN}" stroke-width="1.8" stroke-linejoin="round"/>` : ""}
+  <path class="chan c1" d="M-3-15L-7-2H-1"/><path class="chan c2" d="M6-15L8-2H14"/>
+  ${d.balo ? `<rect x="-20" y="-38" width="15" height="24" rx="6" fill="${d.balo}" stroke="${VIEN}" stroke-width="1.8"/><path d="M-18-27h10" stroke="${VIEN}" stroke-opacity=".45" stroke-width="1.6"/>` : ""}
+  <path d="M-9-36C-9-41 12-41 12-36L14-14C8-11-5-11-10-14Z" fill="${d.ao}" stroke="${VIEN}" stroke-width="1.8" stroke-linejoin="round"/><path d="M5-37C6-28 7-20 6-13" fill="none" stroke="${VIEN}" stroke-opacity=".3" stroke-width="1.6"/>
+  <g class="tay"><path d="M7-32L17-25" stroke="${VIEN}" stroke-width="9" stroke-linecap="round"/><path d="M7-32L17-25" stroke="${d.ao}" stroke-width="5.800" stroke-linecap="round"/><path d="M18-34L22 0" stroke="#6b4327" stroke-width="2.800" stroke-linecap="round"/><path d="M11-35Q19-40 27-33" fill="none" stroke="#c7d3e6" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="-24" r="3.600" fill="#ffd9b0" stroke="${VIEN}" stroke-width="1.4"/></g>
+  <circle cx="2" cy="-52" r="14.500" fill="#ffd9b0" stroke="${VIEN}" stroke-width="1.8"/><circle cx="-3" cy="-46" r="2.800" fill="#ff9a8a" opacity=".7"/><circle cx="13" cy="-46" r="2.400" fill="#ff9a8a" opacity=".7"/>
+  <g class="mat"><ellipse cx="4" cy="-50" rx="1.900" ry="2.600" fill="${VIEN}"/><ellipse cx="11" cy="-50" rx="1.700" ry="2.500" fill="${VIEN}"/><path d="M4-44Q8-40.500 11-44" fill="none" stroke="${VIEN}" stroke-width="1.700" stroke-linecap="round"/></g>
+  <g class="matbuon"><path d="M2-52l4 3-4 2M13-52l-4 3 4 2" fill="none" stroke="${VIEN}" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="7.500" cy="-42.500" rx="2.400" ry="2" fill="${VIEN}"/></g>
+  ${d.mu}</g></g>`;
+const anhNguoi = d => `<svg viewBox="-32 -84 64 90" aria-hidden="true">${nguoi(d)}</svg>`;
+
+/* ── Vẽ núi ── */
+function veNui(svg) {
+  const r = xucXac(2610), c = [];
+  const tg = (pts, m, o = 1) => `<path d="M${pts}Z" fill="${m}"${o < 1 ? ` opacity="${o}"` : ""}/>`;
+  const day = (y, bien, buoc, mau) => { let d = "M-600 2900"; for (let x = -600; x <= 1600; x += buoc) d += `L${x} ${(y + (r.f() - .5) * bien).toFixed(0)}`; return `<path d="${d}L1600 2900Z" fill="${mau}"/>`; };
+  const may = (x, y, s, m = "#fff", o = .9) => `<path transform="translate(${x} ${y}) scale(${s})" opacity="${o}" d="M-92 20C-112 20-112-4-90-6C-88-30-54-36-42-20C-32-46 12-44 20-16C38-30 66-18 62 0C84-2 88 20 70 20Z" fill="${m}"/>`;
+  const thong = (x, y, s, k) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2.500 0h5v-9h-5z" fill="#4b2f3e"/><path d="M0-58L13-34H7L17-18H9L21-5H-21L-9-18H-17L-7-34H-13Z" fill="${["#1f8a7d", "#187468", "#2a9c85"][k]}"/><path d="M0-58L13-34H7L17-18H9L21-5H0Z" fill="#0c4b57" opacity=".45"/></g>`;
+  const LUNG = "M622 296L596 352L566 392L540 468L506 520L496 622L458 694L446 806L418 900L436 1010L430 1120L452 1166L440 1290L402 1500L380 2900H1600V1660L1300 1520L1130 1330L1010 1150L960 990L880 880L846 736L778 640L748 522L700 452L672 366Z";
+  const TRUOC = "M-600 2060L-420 1960L-300 1880L-180 1760L-70 1690L10 1590L58 1490L104 1408L118 1330L160 1262L186 1240H292L330 1256L352 1340L398 1440L470 1530L560 1610L640 1730L760 1850L900 1930L1080 2060L1300 2120L1600 2190V2900H-600Z";
+  c.push(`<defs>
+  <linearGradient id="gTroi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1a52"/><stop offset=".22" stop-color="#43308a"/><stop offset=".42" stop-color="#9d4a98"/><stop offset=".6" stop-color="#ee6f72"/><stop offset=".76" stop-color="#ffab6e"/><stop offset="1" stop-color="#ffe2a6"/></linearGradient>
+  <linearGradient id="gSang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f8c"/><stop offset=".35" stop-color="#d9698f"/><stop offset="1" stop-color="#8a4a99"/></linearGradient>
+  <linearGradient id="gToi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a429f"/><stop offset="1" stop-color="#2c2768"/></linearGradient>
+  <linearGradient id="gRung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc08c"/><stop offset=".3" stop-color="#2fa08a"/><stop offset="1" stop-color="#146a70"/></linearGradient>
+  <linearGradient id="gRung2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8079"/><stop offset="1" stop-color="#0f4c5c"/></linearGradient>
+  <linearGradient id="gBang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fbff"/><stop offset="1" stop-color="#8fc7f0"/></linearGradient>
+  <linearGradient id="gSuong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2b0" stop-opacity="0"/><stop offset="1" stop-color="#ffd2b0" stop-opacity=".75"/></linearGradient>
+  <clipPath id="cLung"><path d="${LUNG}"/></clipPath><clipPath id="cTruoc"><path d="${TRUOC}"/></clipPath></defs>
+  <rect x="-600" y="-900" width="2200" height="900" fill="#1d1a52"/><rect x="-600" y="-10" width="2200" height="1900" fill="url(#gTroi)"/>`);
+  c.push(Array.from({length: 120}, () => { const y = -700 + r.f() * 1300; return `<circle cx="${(r.f() * 2000 - 500).toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.2 + r.f() * 2.4).toFixed(1)}" fill="#fff" opacity="${(Math.max(.12, .95 - Math.max(0, y) / 700) * (.5 + r.f() * .5)).toFixed(2)}"/>`; }).join(""));
+  c.push(`<path d="M940 40A74 74 0 1 0 1010 150A62 62 0 1 1 940 40Z" fill="#fff3d0"/>`);
+  c.push(`<circle cx="60" cy="1330" r="250" fill="#ffe9b8" opacity=".22"/><circle cx="60" cy="1330" r="170" fill="#ffeec2" opacity=".4"/><circle cx="60" cy="1330" r="104" fill="#fff8df"/>`);
+  c.push(`<g class="may m1">${may(-160, 760, 1.5, "#ffb7a8", .55)}${may(300, 560, 1.1, "#e48fc0", .5)}${may(900, 640, 1.8, "#c77fc6", .45)}${may(1200, 980, 1.6, "#ffb09a", .5)}${may(-320, 1080, 1.5, "#ffd9a8", .65)}</g>`);
+  c.push(day(1490, 190, 110, "#f59a8c"), day(1600, 170, 90, "#d77a9a"), `<rect x="-600" y="1480" width="2200" height="260" fill="url(#gSuong)"/>`, day(1720, 130, 80, "#a75f9e"));
+  // đỉnh chính: mặt trái hứng nắng, mặt phải trong bóng
+  const SONG = "622 296L612 420L646 540L606 676L652 820L612 980L668 1180L640 1500L700 2900";
+  c.push(`<path d="${LUNG}" fill="url(#gToi)"/><g clip-path="url(#cLung)">${tg(`${SONG}L300 2900V200`, "url(#gSang)")}
+    ${tg("612 420L540 468L506 520L556 610L600 560L646 540", "#ffc2a6", .55)}${tg("606 676L496 622L446 806L530 880L560 760", "#ffb09f", .4)}${tg("612 980L530 880L418 900L436 1010L520 1090", "#7a3f92", .35)}${tg("652 820L560 760L530 880L612 980", "#f58c93", .5)}${tg("668 1180L612 980L520 1090L560 1240L640 1500", "#6d3a8e", .4)}${tg("436 1010L520 1090L500 1200L430 1300", "#ff9d95", .35)}
+    ${tg("646 540L700 620L778 640L748 522L700 452L672 366L622 296L612 420", "#7a62c4", .6)}${tg("652 820L740 760L846 736L880 880L790 930", "#6f58ba", .5)}${tg("612 980L652 820L790 930L760 1090L668 1180", "#3a2f80", .55)}${tg("760 1090L880 880L960 990L1010 1150L900 1260", "#6a54b4", .45)}${tg("668 1180L760 1090L900 1260L800 1500L640 1500", "#241f5c", .5)}${tg("900 1260L1010 1150L1130 1330L1300 1520L1000 1600", "#5a48a2", .45)}
+    ${tg("622 296L596 352L566 392L540 468L520 498L556 470L572 520L596 470L606 548L632 500L646 540L612 420", "#fffaf6")}${tg("622 296L612 420L646 540L664 494L684 560L704 500L734 556L748 522L700 452L672 366", "#c9c3f2")}${tg("622 296L618 372L640 420L672 366", "#e6e2ff", .8)}
+    ${tg("496 622L470 668L520 660L556 690L560 640L530 610", "#fff3ee", .9)}${tg("778 640L746 640L770 690L812 716L846 736", "#b9b1ea", .85)}${tg("880 880L850 890L886 950L960 990", "#a79ee0", .7)}${tg("446 806L436 850L486 836L520 862L530 820L486 790", "#ffe6e0", .7)}
+    ${tg("470 1166L488 1040L506 900L536 790L560 640L590 470L604 380L624 330L628 420L612 560L590 700L578 820L548 930L540 1060L534 1168", "url(#gBang)", .92)}
+    <path d="M500 1120l14-90M520 1000l8-70M530 880l18-80M560 720l10-80M588 560l8-70M528 1100l10-60M548 830l12-50" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+    <rect x="300" y="1220" width="1400" height="480" fill="url(#gSuong)"/></g>`);
+  c.push(`<path d="M430 1166L452 1150H560L584 1172L560 1190H450Z" fill="#fff3ee"/><path d="M430 1166L450 1190H560L584 1172L570 1214L500 1226L446 1208Z" fill="#9a5aa6"/>`);
+  c.push(`<g class="may m2">${may(860, 1400, 2, "#ffe0cd", .85)}${may(560, 1452, 1.5, "#fff0e2", .9)}${may(420, 1390, .9, "#fff", .8)}</g>`);
+  // thác nước trong khe núi
+  c.push(`<path d="M408 1470C420 1560 400 1660 430 1760L480 1760C462 1640 470 1560 452 1470Z" fill="#cfeaff" opacity=".0"/>`);
+  // núi rừng phía trước
+  const S2 = "240 1240L262 1330L226 1420L300 1540L262 1660L360 1790L330 1920L470 2050L440 2200L620 2400L640 2900";
+  c.push(`<path d="${TRUOC}" fill="url(#gRung2)"/><g clip-path="url(#cTruoc)">${tg(`${S2}L-700 2900V1200`, "url(#gRung)")}
+    ${tg("240 1240L160 1262L118 1330L104 1408L180 1390L226 1420L262 1330", "#c4e08a", .65)}${tg("58 1490L10 1590L-70 1690L60 1700L150 1600L120 1500", "#9ed98c", .45)}${tg("300 1540L180 1560L150 1600L200 1690L262 1660", "#1c7f78", .4)}${tg("360 1790L262 1660L120 1760L60 1880L200 1900", "#8ed38a", .3)}${tg("330 1920L200 1900L60 1880L-60 2040L160 2080L300 2020", "#1a7a76", .35)}${tg("470 2050L330 1920L300 2020L160 2080L240 2200L440 2200", "#86cf8c", .28)}
+    ${tg("352 1340L330 1256L292 1240H240L262 1330L320 1420", "#3aa08c", .6)}${tg("470 1530L398 1440L320 1420L300 1540L420 1640", "#0f5a63", .5)}${tg("640 1730L560 1610L470 1530L420 1640L520 1760", "#2b8f86", .4)}${tg("760 1850L640 1730L520 1760L470 2050L700 2020L900 1930", "#0d5060", .45)}${tg("900 1930L700 2020L760 2160L1080 2060", "#23857f", .4)}</g>`);
+  const mau = []; for (let u = 0; u <= 18; u += .1) mau.push(viTri(u));
+  const xa = (x, y, d) => mau.every(([a, b]) => Math.hypot(a - x, (b - y) * 1.15) >= d);
+  const bien = [[-420, 1960, -600, 1500], [-180, 1760], [10, 1590], [104, 1408], [160, 1262]], trai = y => y > 1960 ? -500 : y > 1760 ? -420 + (1960 - y) * 1.2 : y > 1590 ? -180 + (1760 - y) * 1.12 : y > 1408 ? 10 + (1590 - y) * .52 : 104 + (1408 - y) * .4, phai = y => y < 1340 ? 340 : y < 1530 ? 352 + (y - 1340) * .62 : y < 1730 ? 470 + (y - 1530) * .85 : y < 1930 ? 640 + (y - 1730) * 1.3 : 900 + (y - 1930) * 1.7;
+  const cay = []; for (let i = 0; i < 2600 && cay.length < 210; i++) { const y = 1290 + Math.sqrt(r.f()) * 1040, a = Math.max(-500, trai(y) + 34), b = Math.min(1400, phai(y) - 34), x = a + r.f() * (b - a); if (xa(x, y - 14, 46) && cay.every(([p, q]) => Math.hypot(p - x, (q - y) * 1.4) > 26)) cay.push([x, y]); }
+  c.push(cay.sort((a, b) => a[1] - b[1]).map(([x, y]) => thong(x.toFixed(0), y.toFixed(0), (.62 + (y - 1290) / 1040 * .5 + r.f() * .18).toFixed(2), Math.floor(r.f() * 3))).join(""));
+  // chân núi: đồi, trường học, ruộng
+  c.push(`<path d="M-600 2390C-300 2320-60 2360 180 2400C420 2440 700 2430 900 2390C1180 2340 1400 2370 1600 2400V2900H-600Z" fill="#1c6e6a"/><path d="M-600 2470C-260 2420 60 2450 340 2480C640 2510 980 2480 1600 2450V2900H-600Z" fill="#12545c"/>
+  <g transform="translate(232 2424)"><path d="M-92 0V-54H92V0Z" fill="#fff1cf"/><path d="M-104-52L-84-80H84L104-52Z" fill="#e5533f"/><path d="M-26 0V-74L0-98L26-74V0Z" fill="#ffe2a6"/><path d="M-34-72L0-106L34-72Z" fill="#c93f34"/><path d="M-10 0V-28C-10-40 10-40 10-28V0Z" fill="#7a3f52"/><circle cx="0" cy="-66" r="9" fill="#fff" stroke="#7a3f52" stroke-width="2.500"/><path d="M0-71V-66L4-63" stroke="#7a3f52" stroke-width="2" fill="none"/>${[-78, -52, 38, 64].map(x => `<rect x="${x}" y="-38" width="16" height="18" rx="2" fill="#5bb6c9"/>`).join("")}<path d="M128 0V-116" stroke="#fff" stroke-width="3.500"/><path d="M129-115H166V-90H129Z" fill="#da251d"/><path d="M147.500-111l2.300 6.900h7.200l-5.800 4.300 2.200 6.900-5.900-4.300-5.900 4.300 2.200-6.900-5.800-4.300h7.200z" fill="#ff0"/></g>`);
+  c.push([[40, 2440, 1.3], [92, 2462, 1], [742, 2438, 1.35], [800, 2466, 1.1], [690, 2470, 1], [-120, 2450, 1.4], [980, 2440, 1.5], [-240, 2480, 1.3], [1120, 2470, 1.4]].map(([x, y, s], i) => thong(x, y, s, i % 3)).join(""));
+  // đường mòn
+  const duong = (a, b) => `M${MOC[a].join(" ")}` + DOAN.slice(a, b).map(d => "C" + d.slice(1).map(p => p.map(n => n.toFixed(1)).join(" ")).join(" ")).join("");
+  c.push(`<path d="${duong(0, 18)}" fill="none" stroke="#0c3f49" stroke-opacity=".5" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 4)"/><path d="${duong(0, 18)}" fill="none" stroke="#f6d49a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="${duong(0, 18)}" fill="none" stroke="#c98f5c" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="2 14"/><path id="daiqua" d="${duong(0, 18)}" fill="none" stroke="#ff6b4a" stroke-width="7" stroke-linecap="round" pathLength="18" stroke-dasharray="0 40"/>`);
+  // cầu treo: 8 tấm ván, mỗi câu đúng sai ứng với 4 tấm
+  const X = k => 292 + k * 21, Yc = x => { const t = (x - 288) / 176; return 1246 - 74 * t + Math.sin(t * Math.PI) * 24; };
+  c.push(`<path d="M288 1206Q376 1226 464 1132" fill="none" stroke="#5b3626" stroke-width="4"/>${Array.from({length: 9}, (_, i) => { const x = 288 + i * 22, t = (x - 288) / 176, y1 = (1 - t) ** 2 * 1206 + 2 * t * (1 - t) * 1226 + t * t * 1132; return `<path d="M${x} ${y1.toFixed(0)}V${Yc(x).toFixed(0)}" stroke="#5b3626" stroke-width="2.200"/>`; }).join("")}
+  ${Array.from({length: 8}, (_, k) => { const x = X(k), y = Yc(x + 9), g = Math.atan2(Yc(x + 18) - Yc(x), 18) * 180 / Math.PI; return `<g transform="translate(${x + 9} ${y.toFixed(1)}) rotate(${g.toFixed(1)})"><rect class="van" id="van${k}" x="-9.500" y="0" width="19" height="9" rx="2.500"/></g>`; }).join("")}
+  <path d="M288 1252V1190M464 1182V1118" stroke="#4a2a1e" stroke-width="8" stroke-linecap="round"/>`);
+  c.push(`<path d="${duong(20, 22)}" fill="none" stroke="#e5383b" stroke-width="3.500" stroke-dasharray="9 7" stroke-linecap="round"/>`);
+  const leu = (x, y, m, m2, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-38 0L0-48L38 0Z" fill="${m}"/><path d="M0-48L38 0H12Z" fill="${m2}"/><path d="M-11 0L0-30L11 0Z" fill="#3b2350"/><path d="M0-48V-60" stroke="#3b2350" stroke-width="3"/><path d="M1-60l16 5-16 6Z" fill="#ffc93c"/></g>`;
+  const lua = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-12 0L12-5M-12-5L12 0" stroke="#5b3626" stroke-width="5" stroke-linecap="round"/><path class="lua" d="M0-28C10-18 12-8 0-5C-12-8-9-18 0-28Z" fill="#ff8a3c"/><path class="lua" d="M0-18C5-13 6-7 0-5C-6-7-5-13 0-18Z" fill="#ffe07a"/></g>`;
+  c.push(`<g transform="translate(470 1908)"><path d="M-24 0V-26H24V0Z" fill="#a8683f"/><path d="M-32-24L0-50L32-24Z" fill="#e5533f"/><path d="M0-50L32-24H8Z" fill="#b93a34"/><path d="M-7 0V-16H7V0Z" fill="#ffe07a"/></g>`);
+  c.push(leu(196, 1240, "#ff6b4a", "#c93f4a", .82), lua(270, 1240), leu(548, 1160, "#3fb6c9", "#2277a8", .66));
+  c.push(MOC.map(([x, y], i) => i === N_MOC ? "" : `<g class="moc" id="moc${i}" transform="translate(${x} ${y})"><circle r="${TRAI[i] || i === 9 ? 13 : 11}"/><text y="4.500" text-anchor="middle">${i || ""}</text></g>`).join(""));
+  c.push(`<g id="cokyluc" transform="translate(0 0)"><path d="M0 0V-46" stroke="${VIEN}" stroke-width="3" stroke-linecap="round"/><path d="M1-46L30-37L1-27Z" fill="#fff" stroke="${VIEN}" stroke-width="1.500"/><text x="4" y="-33" font-size="9">Kỷ lục</text></g>`);
+  c.push(`<g id="co" transform="translate(${MOC[22][0] + 34} ${MOC[22][1] + 26})"><path d="M0 0V-92" stroke="${VIEN}" stroke-width="4" stroke-linecap="round"/><g class="vai"><path d="M2-90H54V-54H2Z" fill="#da251d"/><path d="M28-85l3.200 9.800h10.300l-8.300 6 3.200 9.800-8.400-6-8.400 6 3.200-9.800-8.300-6h10.300z" fill="#ff0"/></g></g>`);
+  c.push(`<g id="nguoi"></g><g id="hat"></g>`);
+  c.push(`<g class="may m1">${may(180, 2080, .8, "#fff", .0)}${may(820, 1160, 1, "#ffe4d6", .7)}${may(330, 900, .8, "#ffd8d0", .75)}${may(800, 420, .8, "#d9c9ff", .5)}</g><g class="chim"><path d="M250 1010q12-12 22 0q12-12 22 0M320 980q9-9 17 0q9-9 17 0M200 965q9-9 17 0q9-9 17 0" fill="none" stroke="${VIEN}" stroke-width="4" stroke-linecap="round"/></g>`);
+  svg.innerHTML = c.join("");
+}
+
+/* ── Máy quay và chuyển động ── */
+const Canh = {
+  svg: null, u: 0, cam: [500, 1000, 1200], luot: 0,
+  dung(svg) { this.svg = svg; veNui(svg); if (typeof ResizeObserver !== "undefined") { const ro = new ResizeObserver(() => this.quay()); ro.observe(svg); } },
+  mac(d) { this.svg.querySelector("#nguoi").innerHTML = nguoi(d); },
+  tiLe() { const b = this.svg.getBoundingClientRect(); return b.height ? b.width / b.height : 1; },
+  quay(x, y, w) { if (x !== undefined) this.cam = [x, y, w]; const [cx, cy, cw] = this.cam, h = cw / this.tiLe(); this.svg.setAttribute("viewBox", `${(cx - cw / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)} ${cw.toFixed(1)} ${h.toFixed(1)}`); },
+  toanCanh() { const k = this.tiLe(); if (k < 1) return [430, 1175, 2150 * k]; const w = Math.min(2200, 1900 * k), h = w / k; return [500, 130 + h / 2, w]; },
+  gan(u) { const [x, y] = viTri(u), k = this.tiLe(), cao = u > 20 ? 300 : 236, w = Math.max(400, Math.min(620, cao * k)); return [x * .8 + 80, y - w / k * .18, w]; },
+  dat(u, to = 1) { this.u = u; const [x, y] = viTri(u); this.svg.querySelector("#nguoi").setAttribute("transform", `translate(${x.toFixed(1)} ${(y - 4).toFixed(1)}) scale(${to})`); },
+  toMoc(n) { this.svg.querySelectorAll(".moc").forEach((m, i) => m.classList.toggle("qua", i < n)); this.svg.querySelector("#daiqua").setAttribute("stroke-dasharray", `${Math.min(18, n)} 40`); this.svg.classList.toggle("toi", n === N_MOC); },
+  kyLuc(n) { const g = this.svg.querySelector("#cokyluc"); g.style.display = n > 0 && n < N_MOC ? "" : "none"; if (n > 0) g.setAttribute("transform", `translate(${MOC[n][0] - 16} ${MOC[n][1] - 6})`); },
+  van(tt) { for (let k = 0; k < 8; k++) this.svg.querySelector("#van" + k).setAttribute("class", `van ${tt[k] || ""}`); },
+  giam: () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches,
+  chay(ms, ve) {
+    if (this.giam()) ms = 1; const ma = ++this.luot, t0 = performance.now();
+    return new Promise(ok => { const f = () => { if (ma !== this.luot) return ok(false); const k = Math.max(0, Math.min(1, (performance.now() - t0) / ms)); ve(k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, k); k < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); });
+  },
+  bay(dich, ms = 900) { const a = [...this.cam]; return this.chay(ms, e => this.quay(...a.map((v, i) => v + (dich[i] - v) * e))); },
+  async di(toi, nhanh = 1) {
+    const tu = this.u, n = this.svg.querySelector("#nguoi"), a = [...this.cam], b = this.gan(toi), h = n.querySelector(".huong");
+    h?.setAttribute("transform", `scale(${viTri(toi)[0] >= viTri(tu)[0] ? 1 : -1} 1)`); n.setAttribute("class", toi > 20 ? "di treo" : "di");
+    const xong = await this.chay((toi > 20 ? 1500 : 850) / nhanh, e => { this.dat(tu + (toi - tu) * e); this.quay(...a.map((v, i) => v + (b[i] - v) * e)); });
+    n.setAttribute("class", ""); if (xong) this.dat(toi);
+  },
+  async nga() {                                                        // trượt chân: tụt xuống một đoạn, treo lắc lư rồi bám lại chỗ cũ
+    const u = this.u, n = this.svg.querySelector("#nguoi"), [x, y] = viTri(u); n.setAttribute("class", "truot");
+    this.svg.classList.remove("rung"); void this.svg.getBoundingClientRect(); this.svg.classList.add("rung");
+    await this.chay(950, (e, k) => { const d = Math.sin(Math.min(1, k * 1.15) * Math.PI) * 34; n.setAttribute("transform", `translate(${(x + Math.sin(k * 22) * 5 * (1 - k)).toFixed(1)} ${(y - 4 + d).toFixed(1)})`); });
+    n.setAttribute("class", "buon"); this.dat(u);
+  },
+  vui() { this.svg.querySelector("#nguoi").setAttribute("class", ""); },
+  no(mau = ["#ffc93c", "#fff", "#ff6b4a"], n = 16) {                          // hạt bắn ra quanh người leo núi
+    if (this.giam()) return; const [x, y] = viTri(this.u), g = this.svg.querySelector("#hat");
+    g.innerHTML = Array.from({length: n}, (_, i) => { const a = i / n * 6.283 + Math.random() * .5, d = 40 + Math.random() * 46; return `<path class="tia" style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d - 12).toFixed(0)}px" transform="translate(${x.toFixed(0)} ${(y - 34).toFixed(0)})" d="M0-6L1.800-1.800 6 0 1.800 1.800 0 6-1.800 1.800-6 0-1.800-1.800Z" fill="${mau[i % mau.length]}"/>`; }).join("").replace(/<path class="tia" style="([^"]*)" transform="([^"]*)"/g, '<g transform="$2"><path class="tia" style="$1"').replace(/\/>/g, "/></g>");
+  },
+  phaoHoa() {
+    if (this.giam()) return; const [x, y] = viTri(N_MOC);
+    this.svg.querySelector("#hat").innerHTML = Array.from({length: 70}, (_, i) => `<g transform="translate(${(x + Math.random() * 420 - 210).toFixed(0)} ${(y - 260 + Math.random() * 90).toFixed(0)})"><rect class="giay" style="--x:${(Math.random() * 120 - 60).toFixed(0)}px;--y:${(260 + Math.random() * 180).toFixed(0)}px;--q:${(Math.random() * 1400 - 700).toFixed(0)}deg;animation-delay:${(Math.random() * 1.6).toFixed(2)}s" width="9" height="13" rx="2" fill="${["#ffc93c", "#ff6b4a", "#3fd0b8", "#fff", "#8fb4ff"][i % 5]}"/></g>`).join("");
+  },
+  sach() { this.svg.querySelector("#hat").innerHTML = ""; }
+};
+if (typeof module !== "undefined") module.exports = {MOC, viTri, DO, nguoi, veNui, Canh};
+
+</script>
+<script>
+/* LUẬT CHƠI, GIAO DIỆN, LƯU TIẾN ĐỘ. Tiến độ chỉ nằm trong máy người chơi, không gửi đi đâu. */
+{
+const $ = s => document.querySelector(s), KHOA = "leo-nui-vat-li-10:v1", THEO = Object.fromEntries(CAU_HOI.map(q => [q.id, q]));
+const CHANG = [{n: 18, goc: 0, ten: "Đường rừng", dang: "tn", kieu: "trắc nghiệm"}, {n: 2, goc: 18, ten: "Cầu treo", dang: "ds", kieu: "đúng sai"}, {n: 2, goc: 20, ten: "Vách băng", dang: "ngan", kieu: "trả lời ngắn"}];
+const MANG = 5, CHOI = 9, NGA_BA = [5, 10, 15], CAP = [[0, "Tập sự"], [2000, "Người đi rừng"], [6000, "Thợ leo dốc"], [14000, "Người dẫn đường"], [28000, "Thợ vách đá"], [50000, "Nhà thám hiểm"], [80000, "Chuyên gia đỉnh núi"], [120000, "Huyền thoại"]];
+const nghin = x => Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g, " ");
+const hat = () => Math.floor(Math.random() * 2 ** 31);
+const homNay = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+const ngayChu = n => `${n % 100}/${Math.floor(n / 100) % 100}`;
+
+/* ── Kho lưu trên máy ── */
+const docKho = () => { try { return JSON.parse(localStorage.getItem(KHOA)) || {}; } catch { return {}; } };
+let kho = Object.assign({luot: {}, xp: 0, diem: 0, moc: 0, chuoi: 0, dinh: 0, bong: {}, the: {}, ngay: {}, do: ["tapsu"], mac: "tapsu", tieng: true}, window.claude?.hot?.data?.kho || docKho());
+const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(kho)); } catch { /* máy chặn lưu thì vẫn chơi bình thường */ } };
+window.claude?.hot?.snapshot?.(() => ({kho}));
+let L = null, cau = null, chon = null, tt = "nha";                        // L: lượt đang chơi; cau: câu đang hiện; chon: phần em chọn; tt: trạng thái màn hình
+
+/* ── Âm thanh tự tạo ── */
+let ac;
+const not = (f, t, d, k = "triangle", v = .12) => { const o = ac.createOscillator(), g = ac.createGain(), s = ac.currentTime + t; o.type = k; o.frequency.setValueAtTime(f, s); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .012); g.gain.exponentialRampToValueAtTime(.001, s + d); o.connect(g).connect(ac.destination); o.start(s); o.stop(s + d + .05); return o; };
+const TIENG = {
+  dung: c => { const g = 392 * 2 ** (Math.min(c, 12) / 12); [1, 1.26, 1.5, 2].forEach((k, i) => not(g * k, i * .075, .2)); },              // chuỗi càng dài, nốt càng cao
+  sai: () => { const o = not(300, 0, .6, "sawtooth", .07); o.frequency.exponentialRampToValueAtTime(80, ac.currentTime + .55); },
+  gan: () => [440, 440].forEach((f, i) => not(f, i * .16, .16, "sine")), chon: () => not(620, 0, .06, "sine", .06),
+  van: () => { not(180, 0, .09, "square", .05); not(760, .02, .12); }, gay: () => { const o = not(220, 0, .25, "sawtooth", .07); o.frequency.exponentialRampToValueAtTime(70, ac.currentTime + .24); },
+  ruong: () => [659, 784, 988, 1319].forEach((f, i) => not(f, i * .06, .25)), sao: () => [784, 988, 1175].forEach((f, i) => not(f, .2 + i * .25, .35)),
+  dinh: () => [523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => { not(f, .1 + i * .16, .42); not(f / 2, .1 + i * .16, .42, "sine", .08); }),
+  het: () => [392, 330, 262].forEach((f, i) => not(f, i * .24, .5, "sine"))
+};
+const keu = (t, x) => { if (!kho.tieng) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); TIENG[t](x); } catch { /* không có âm thanh cũng không sao */ } };
+const rung = m => { try { if (kho.tieng) navigator.vibrate?.(m); } catch { /* máy không rung được */ } };
+
+/* ── Hình nhỏ ── */
+const SVG = (d, vb = "0 0 24 24") => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
+const TIM = '<path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/>', LUA = '<path d="M12 1.500c1 4 6.500 6.500 6.500 13A6.500 6.500 0 0 1 12 22a6.500 6.500 0 0 1-6.500-7.500c0-3 2-4.500 2.500-7 1.500 1 2 2 2 3.500 1.500-2 2.500-5 2-9.500z"/>', SAO = '<path d="M12 1.800l3.100 6.500 7.100.900-5.200 5 1.300 7.100L12 17.900 5.700 21.300 7 14.200l-5.200-5 7.100-.900z"/>';
+const DOVAT = {
+  nua: {ten: "Ống nhòm", ta: "Trắc nghiệm: loại 2 phương án sai. Đúng sai: mở sẵn 1 ý.", h: '<path d="M7 9L13 6V22L6 26C3 27 2 25 3 22ZM25 9L19 6V22L26 26C29 27 30 25 29 22Z" fill="#3f4fd0" stroke="#241a4d" stroke-width="1.800" stroke-linejoin="round"/><path d="M13 10H19V17H13Z" fill="#8f9bff" stroke="#241a4d" stroke-width="1.800"/><circle cx="7.500" cy="23" r="3.200" fill="#bfe6ff" stroke="#241a4d" stroke-width="1.500"/><circle cx="24.500" cy="23" r="3.200" fill="#bfe6ff" stroke="#241a4d" stroke-width="1.500"/>'},
+  goi: {ten: "Bản đồ", ta: "Hiện gợi ý hoặc công thức cần dùng cho một câu.", h: '<path d="M4 8L12 5L20 8L28 5V24L20 27L12 24L4 27Z" fill="#ffe2a6" stroke="#241a4d" stroke-width="1.800" stroke-linejoin="round"/><path d="M12 5V24M20 8V27" stroke="#c98f5c" stroke-width="1.500"/><path d="M7 20C10 15 13 21 16 16S21 13 23 12" fill="none" stroke="#e0452b" stroke-width="2" stroke-dasharray="3 2.500" stroke-linecap="round"/><path d="M22 8l4 4M26 8l-4 4" stroke="#e0452b" stroke-width="2.200" stroke-linecap="round"/>'},
+  khien: {ten: "Dây bảo hiểm", ta: "Tự đỡ em một lần khi trả lời sai, không mất tim.", h: '<path d="M10 24V11A6 6 0 0 1 22 11V21A4.500 4.500 0 0 1 13 21V12" fill="none" stroke="#241a4d" stroke-width="6.500" stroke-linecap="round"/><path d="M10 24V11A6 6 0 0 1 22 11V21A4.500 4.500 0 0 1 13 21V12" fill="none" stroke="#ff6b4a" stroke-width="3.500" stroke-linecap="round"/>'}
+};
+const hinhVat = k => SVG(DOVAT[k].h, "0 0 32 32");
+const sao = n => `<div class="sao" role="img" aria-label="${n} trên 3 sao">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? "co" : ""}">${SAO}</svg>`).join("")}</div>`;
+const cuaCap = xp => { let i = CAP.length - 1; while (CAP[i][0] > xp) i--; return i; };
+const boDo = id => DO.find(d => d.id === id);
+const daLam = () => CAU_HOI.filter(q => kho.the[q.id]?.[0]).length;
+
+/* ── Rút câu cho một lượt ── */
+function rutCau(r, chung) {
+  const uuTien = q => { if (chung) return r.f(); const [d, s] = kho.the[q.id] || [0, 0]; return r.f() + Math.min(d, 4) * .45 - (s > d ? .5 : 0); };          // câu chưa gặp và câu hay sai được rút trước; Núi hôm nay thì như nhau với mọi người
+  const nhat = (ds, n, dem = {}, nhom = new Set()) => { const c = ds.map(q => [uuTien(q), q]), kq = []; while (kq.length < n) { let t = null; for (const [p, q] of c) if (!kq.includes(q) && !(q.nhom && q.nhom !== "song" && nhom.has(q.nhom))) { const v = p + (dem[q.cd] || 0) * .22; if (!t || v < t[0]) t = [v, q]; } if (!t) break; kq.push(t[1]); dem[t[1].cd] = (dem[t[1].cd] || 0) + 1; if (t[1].nhom) nhom.add(t[1].nhom); } return kq; };
+  const tn = CAU_HOI.filter(q => q.dang === "tn"), dem = {}, nhom = new Set();
+  const tinh = r.x(nhat(tn.filter(q => q.tinh), 9, {}, nhom)), lt = r.x(nhat(tn.filter(q => !q.tinh), 12, dem, nhom)), kho3 = tinh.splice(0, 3).map(q => q.id), ds1 = [];
+  for (let i = 0; i < 18; i++) ds1.push([2, 4, 7, 9, 13, 17].includes(i) && tinh.length ? tinh.pop().id : lt.pop().id);
+  const c3 = nhat(CAU_HOI.filter(q => q.dang === "ngan"), 2).map(q => q.id);
+  return {ds: [ds1, nhat(CAU_HOI.filter(q => q.dang === "ds"), 2).map(q => q.id), c3], kho3};
+}
+const luotMoi = che => { const h = che === "ngay" ? homNay() : hat(), r = xucXac(h * 31 + 7); return {che, hat: h, ...rutCau(r, che === "ngay"), sb: r.p([1, 3, 6, 8, 11, 12, 14]), chang: 0, i: 0, xong: 0, no: [], mang: MANG, tui: {nua: 1, goi: 1, khien: 0}, diem: 0, luc: 0, chuoi: 0, caoChuoi: 0, bong: {}, dau: [0, 0, 0], sao: [0, 0, 0], sai: [], bai: {}, saiGi: false, tiepSuc: 0, cau: null, cho: null}; };
+const tramGan = () => L.chang === 2 ? "Trại Vách Đá" : L.chang === 1 ? "Trại Rừng" : L.xong >= CHOI ? "chòi nghỉ mốc 9" : "";                 // chỗ leo lại khi hết tim
+const uCua = () => CHANG[L.chang].goc + L.xong;
+
+/* ── Dựng một câu ── */
+function dungCau(c) {
+  const q = THEO[c.id], r = xucXac(c.hat), b = q.tao(r);
+  if (q.dang === "tn") b.pa = r.x(b.chon.map(([t, g], i) => ({t, g, dung: i === 0})));
+  if (q.dang === "ds") b.y = b.y.map(([t, k, g]) => ({t, k, g}));
+  return {...b, ...c, q};
+}
+const vanCho = () => { const a = Array(8).fill(""); (L?.van || []).forEach((v, i) => a[i] = v); return a; };
+
+/* ── Thanh trên ── */
+function hud() {
+  $("#tim").innerHTML = Array.from({length: MANG}, (_, i) => `<svg viewBox="0 0 24 24" class="${i < L.mang ? "" : "het"}">${TIM}</svg>`).join(""); $("#tim").setAttribute("aria-label", `Còn ${L.mang} tim`);
+  $("#diem").textContent = nghin(L.diem);
+  const u = uCua(); document.querySelectorAll("#tien u").forEach((e, k) => e.style.width = Math.max(0, Math.min(1, (u - CHANG[k].goc) / CHANG[k].n)) * 100 + "%"); $("#tien").setAttribute("aria-label", `Đã leo ${u} trên 22 mốc`);
+  const c = $("#chuoi"); c.hidden = L.chuoi < 2; c.innerHTML = `${SVG(LUA)}Chuỗi ${L.chuoi}, điểm ×${so(heSo(), 1)}`; c.classList.toggle("nong", L.chuoi >= 8);
+}
+const heSo = () => 1 + Math.min(L.chuoi, 10) / 10;
+function veTui(dung) {
+  const d = cau?.q.dang, da = cau || {};
+  $("#tui").innerHTML = !dung ? "" : ["nua", "goi"].map(k => { const khong = !L.tui[k] || (k === "nua" ? d === "ngan" || da.bo || da.mo !== undefined : da.goiY); return `<button type="button" data-vat="${k}" ${khong ? "disabled" : ""} aria-label="${DOVAT[k].ten}, còn ${L.tui[k]}">${hinhVat(k)}<b>${L.tui[k]}</b></button>`; }).join("") + (L.tui.khien ? `<button type="button" data-vat="khien" aria-label="Dây bảo hiểm, còn ${L.tui.khien}">${hinhVat("khien")}<b>${L.tui.khien}</b></button>` : "");
+}
+const nut = (t, khoa = false) => { $("#nut").textContent = t; $("#nut").disabled = khoa; };
+const manHinh = k => { document.body.className = k; $("#hud").hidden = $("#bang").hidden = k === "nha"; };
+const bay = t => { const e = $("#bayso"); e.textContent = t; e.classList.remove("len"); void e.offsetWidth; e.classList.add("len"); };
+
+/* ── Hiện câu ── */
+function veCau(kq) {
+  const q = cau.q, xong = !!kq, C = CHANG[L.chang]; let h = "";
+  const nhan = `<div class="nhan"><b>${kq?.nhan || nhanCau()}</b>${cau.no ? "<i>Gỡ câu đã sai</i>" : ""}${cau.gap === 2 ? "<i>Đường tắt, điểm ×2</i>" : cau.gap === 3 ? "<i>Sao băng, điểm ×3</i>" : ""}<span>${CHU_DE[q.cd]}</span></div>`;
+  if (q.dang === "tn") h = `<div class="pa">${cau.pa.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="${chon === i}" class="${xong ? c.dung ? "ok" : chon === i ? "no" : "" : cau.bo?.includes(i) ? "bo" : ""}" ${xong || cau.bo?.includes(i) ? "disabled" : ""}><span>${"ABCD"[i]}</span><span>${chu(c.t)}</span></button>`).join("")}</div>`;
+  if (q.dang === "ds") h = `${xong ? "" : `<p class="lam">Mỗi ý đúng giữ chắc một tấm ván. Đúng từ 3 ý trở lên là qua được.</p>`}${cau.y.map((y, i) => { const d = chon[i] === y.k; return `<div class="y ${xong ? d ? "d" : "s" : ""}"><span>${"abcd"[i]}) ${chu(y.t)}</span>${xong ? `<b>${y.k ? "Đúng" : "Sai"}</b><small><b>${d ? "Em chọn đúng." : `Em chọn ${chon[i] ? "Đúng" : "Sai"}, chưa chính xác.`}</b> ${chu(y.g)}</small>` : `<span class="doi" role="group" aria-label="Ý ${"abcd"[i]}">${[true, false].map(v => `<button type="button" data-y="${i}" data-v="${v}" aria-pressed="${chon[i] === v}" ${cau.mo === i ? "disabled" : ""}>${v ? "Đúng" : "Sai"}</button>`).join("")}</span>`}</div>`; }).join("")}`;
+  $("#go").innerHTML = q.dang !== "ngan" ? "" : `<div class="nhap"><input id="o" inputmode="none" autocomplete="off" aria-label="Đáp số" placeholder="Đáp số" value="${chon}" ${xong ? "disabled" : ""} maxlength="9"><span>${cau.dv}</span></div>${xong ? "" : `<div class="phim">${["1", "2", "3", "4", "5", ",", "⌫", "6", "7", "8", "9", "0", "−"].map(k => `<button type="button" data-k="${k}" ${k === "⌫" ? 'class="xoa" aria-label="Xoá một kí tự"' : k === "," ? 'aria-label="Dấu phẩy"' : k === "−" ? 'aria-label="Dấu trừ"' : ""}>${k}</button>`).join("")}</div>`}`;
+  manHinh(`choi${q.dang === "ngan" && !xong ? " go" : ""}${xong ? " xong" : ""}`);
+  $("#cuon").innerHTML = (kq?.html || "") + nhan + (cau.goiY && !xong ? `<p class="meo"><b>Gợi ý:</b> ${chu(q.goi)}</p>` : "") + `<p class="de">${chu(cau.de)}</p>` + (cau.hinh || "") + h;
+  $("#cuon").scrollTop = 0; $("#loi").textContent = ""; veTui(!xong);
+}
+const nhanCau = () => cau.no ? CHANG[L.chang].ten : `${CHANG[L.chang].ten}, câu ${L.i + 1}/${CHANG[L.chang].n}`;
+const duoc = () => cau.q.dang === "tn" ? chon !== null : cau.q.dang === "ds" ? !chon.includes(null) : chon !== "";
+function hienCau() {
+  cau = dungCau(L.cau); chon = {tn: null, ds: [null, null, null, null], ngan: ""}[cau.q.dang]; if (cau.mo !== undefined) chon[cau.mo] = cau.y[cau.mo].k; tt = "hoi";
+  veCau(); hud(); $("#sosanh").hidden = true; nut("Chốt", true); Canh.vui(); Canh.van(vanCho());
+  requestAnimationFrame(() => Canh.bay(Canh.gan(Canh.u), 450));
+}
+
+/* ── Đi tiếp ── */
+function tiep() {
+  const C = CHANG[L.chang];
+  if (L.cho === "ruong") return hienRuong();
+  if (L.cho === "trai") return hienTrai();
+  if (L.cau) return hienCau();
+  if (L.i < C.n) {
+    if (L.chang === 0 && NGA_BA.includes(L.i) && !L.duong) return hienNgaBa();
+    const re = L.duong === "tat", id = re ? L.kho3[NGA_BA.indexOf(L.i)] : L.ds[L.chang][L.i];
+    L.cau = {id, hat: (L.hat ^ (L.chang * 100 + L.i + (re ? 50 : 0)) * 2654435761) >>> 0, gap: re ? 2 : L.chang === 0 && L.i === L.sb ? 3 : 1}; L.duong = null;
+  } else if (L.no.length) L.cau = {id: L.no[0], hat: hat(), no: true, gap: 1};
+  luu(); hienCau();
+}
+function hienNgaBa() {
+  tt = "ngaba"; hud(); manHinh("choi"); veTui(false); nut("Chọn một đường", true); $("#go").innerHTML = ""; $("#loi").textContent = "";
+  $("#cuon").innerHTML = `<div class="giua"><h2>Ngã ba đường</h2><p>Em đi lối nào?</p><div class="the">
+    <button type="button" data-duong="mon">${SVG('<path d="M4 30C10 22 22 24 20 16S10 12 14 4" fill="none" stroke="#c98f5c" stroke-width="7" stroke-linecap="round"/><path d="M4 30C10 22 22 24 20 16S10 12 14 4" fill="none" stroke="#f6d49a" stroke-width="4" stroke-linecap="round"/><path d="M25 12l5 9h-10z" fill="#0e8f8a"/><path d="M6 8l4 8H2z" fill="#0e8f8a"/>', "0 0 32 32")}<span><b>Lối mòn</b>Câu lí thuyết, điểm thường</span></button>
+    <button type="button" data-duong="tat" class="lieu">${SVG('<path d="M3 30L13 6L18 13L22 4L30 30Z" fill="#7a62c4"/><path d="M13 6L18 13L16 30H3Z" fill="#ff9f8c"/><path d="M9 26L14 18L18 21L22 10" fill="none" stroke="#e5383b" stroke-width="2.500" stroke-dasharray="3 2.500" stroke-linecap="round"/>', "0 0 32 32")}<span><b>Đường tắt vách đá</b>Câu tính toán, điểm nhân đôi</span></button></div></div>`;
+}
+function hienRuong() {
+  tt = "ruong"; hud(); manHinh("choi"); veTui(false); nut("Chọn một món", true); $("#go").innerHTML = ""; keu("ruong");
+  $("#cuon").innerHTML = `<div class="giua"><h2>Chuỗi ${L.chuoi} câu đúng</h2><p>Em được chọn một món đồ cho vào ba lô.</p><div class="the">${Object.entries(DOVAT).map(([k, v]) => `<button type="button" data-nhan="${k}">${hinhVat(k)}<span><b>${v.ten}</b>${v.ta}</span></button>`).join("")}</div></div>`;
+}
+
+/* ── Chấm ── */
+async function tra() {
+  const d = cau.q.dang, id = cau.id, cd = cau.q.cd, laNo = !!cau.no, nhan = nhanCau(); let so4 = null, dung;
+  if (d === "ngan") { const v = docSo(chon); if (v === null) { $("#loi").textContent = "Đáp số chưa đúng dạng số, ví dụ 12,5. Em sửa lại nhé, chưa mất tim."; return; } dung = dungSo(v, cau.dap); }
+  else if (d === "tn") dung = cau.pa[chon].dung;
+  else { so4 = cau.y.filter((y, i) => y.k === chon[i]).length; dung = so4 === 4; }
+  tt = "di"; const gan = so4 === 3, qua = dung || gan, u0 = uCua(), truoc = kho.xp;
+  /* điểm */
+  let p = 0;
+  if (qua) { p = laNo ? 50 : (d === "tn" ? cau.q.tinh ? 150 : 100 : d === "ds" ? gan ? 180 : 400 : 400) * heSo() * cau.gap; p = Math.round(p / 10) * 10; }
+  if (dung) L.chuoi++; else if (!gan) L.chuoi = 0;
+  L.caoChuoi = Math.max(L.caoChuoi, L.chuoi); L.diem += p; kho.xp += p;
+  /* sổ tay và thống kê */
+  const t = kho.the[id] ||= [0, 0]; t[dung ? 0 : 1]++; const b = L.bai[cd] ||= [0, 0]; b[1]++; if (dung) b[0]++;
+  let giu = false;
+  if (!laNo) { L.dau[L.chang] += d === "ds" ? so4 : dung ? 1 : 0; L.i++; }
+  if (qua) { if (laNo) L.no.shift(); L.xong++; }
+  else { if (L.tui.khien) { L.tui.khien--; giu = true; } else L.mang--; if (laNo) L.no.push(L.no.shift()); else L.no.push(id); }
+  if (!dung) { L.saiGi = true; L.sai = L.sai.filter(s => s.id !== id); L.sai.push({id, hat: cau.hat}); }
+  let hoi = false; if (qua && laNo && L.mang < MANG) { L.mang++; hoi = true; }
+  const u = uCua(), lenCap = cuaCap(kho.xp) > cuaCap(truoc);
+  if (qua && !(u in L.bong)) L.bong[u] = L.diem;
+  if (d === "ds") { const v = cau.y.map((y, i) => y.k === chon[i] ? "ok" : "no"); if (qua) L.van = [...(L.van || []), ...v]; cau.van = v; }
+  const hetChang = L.i >= CHANG[L.chang].n && !L.no.length;
+  if (L.mang <= 0) L.het = true;
+  else if (hetChang) { if (L.chang === 2) L.thang = true; L.cho = L.chang === 2 ? null : "trai"; const s = L.dau[L.chang]; L.sao[L.chang] = L.chang === 0 ? s >= 16 ? 3 : s >= 13 ? 2 : 1 : L.chang === 1 ? s === 8 ? 3 : s >= 6 ? 2 : 1 : s === 2 ? 3 : s === 1 ? 2 : 1; }
+  else if (dung && !laNo && L.chuoi % 4 === 0) L.cho = "ruong";
+  kho.moc = Math.max(kho.moc, u); kho.chuoi = Math.max(kho.chuoi, L.chuoi); L.cau = null; luu();
+  /* hiện kết quả */
+  const KHEN = ["Chính xác!", "Đúng rồi!", "Quá chuẩn!", "Leo khoẻ lắm!"], tieu = dung ? laNo ? "Gỡ được rồi!" : cau.gap === 3 ? "Bắt được sao băng!" : KHEN[Math.floor(Math.random() * KHEN.length)] : gan ? "Đúng 3 trên 4 ý, em vẫn qua được" : giu ? "Trượt chân, dây bảo hiểm đã đỡ" : "Trượt chân rồi!";
+  const phu = [so4 !== null && !qua ? `Em đúng ${so4} trên 4 ý.` : "", p ? `+${nghin(p)} điểm.` : "", hoi ? "Em được hồi 1 tim." : "", !qua ? L.het ? "Em đã hết tim." : `${giu ? "Không mất tim." : `Còn ${L.mang} tim.`} Câu này ${THEO[id].tinh ? "sẽ quay lại với số khác" : "sẽ quay lại"} ở cuối chặng.` : "", lenCap ? `Lên cấp ${CAP[cuaCap(kho.xp)][1]}!` : ""].filter(Boolean).join(" ");
+  const vi = d === "tn" && !dung && cau.pa[chon].g ? `<p><b>Em chọn ${chu(cau.pa[chon].t).replace(/\.$/, "")}.</b> ${chu(cau.pa[chon].g)}</p>` : d === "ngan" && !dung ? `<p><b>Đáp số: ${so(cau.dap)} ${cau.dv}</b></p>` : "";
+  const html = `<section class="kq ${dung ? "" : gan ? "gan" : "sai"}" role="status"><h2>${tieu}</h2>${phu ? `<p class="phu2">${phu}</p>` : ""}${vi}${cau.giai ? `<p>${chu(cau.giai)}</p>` : ""}</section>`;
+  if (d === "ds") { veTui(false); nut("Đang thử từng tấm ván", true); await thuVan(); }
+  veCau({html, nhan}); hud(); nut(L.het ? "Xem kết quả" : L.thang ? "Lên đỉnh!" : "Leo tiếp", true);
+  if (dung) { keu("dung", L.chuoi); $("#chuoi").classList.remove("bat"); void $("#chuoi").offsetWidth; $("#chuoi").classList.add("bat"); } else { keu(gan ? "gan" : "sai"); if (!gan) rung(giu ? 60 : [80, 50, 120]); }
+  if (p) bay(`+${nghin(p)}`);
+  const kl = kho.bong[u], ss = $("#sosanh"); ss.hidden = !(qua && kl !== undefined && L.che !== "ngay"); if (!ss.hidden) ss.textContent = L.diem >= kl ? `Hơn kỷ lục ${nghin(L.diem - kl)} điểm` : `Kém kỷ lục ${nghin(kl - L.diem)} điểm`;
+  await new Promise(r => requestAnimationFrame(r));
+  if (qua) { await Canh.di(u, L.chuoi >= 8 ? 1.35 : 1); if (dung) Canh.no(cau.gap > 1 || L.chuoi >= 8 ? ["#ffc93c", "#fff", "#ff6b4a", "#3fd0b8"] : ["#ffc93c", "#fff"], cau.gap > 1 || L.chuoi >= 8 ? 26 : 14); } else { await Canh.bay(Canh.gan(Canh.u), 200); await Canh.nga(); }
+  Canh.toMoc(u); if (L.thang) { keu("dinh"); Canh.phaoHoa(); } if (L.het) keu("het");
+  if (tt === "di") { tt = "xem"; nut($("#nut").textContent, false); }
+}
+async function thuVan() {                                                     // thử từng tấm ván của cầu treo, tạo hồi hộp trước khi biết kết quả
+  const goc = 4 * (cau.van.filter(x => x === "ok").length >= 3 ? L.xong - 1 : L.xong), v = Array(8).fill(""); (L.van || []).slice(0, goc).forEach((x, i) => v[i] = x);
+  manHinh("choi xong"); await Canh.bay([384, 1205, 300], 350);
+  for (let k = 0; k < 4; k++) { v[goc + k] = cau.van[k]; Canh.van(v); keu(cau.van[k] === "ok" ? "van" : "gay"); await new Promise(r => setTimeout(r, Canh.giam() ? 1 : 340)); }
+}
+
+/* ── Trại nghỉ giữa hai chặng ── */
+const moKhoa = () => {                                                        // xét các bộ đồ vừa đạt điều kiện
+  const dk = {kiemlam: kho.moc >= 18, bang: kho.dinh >= 1, aomua: kho.chuoi >= 8, anhhung: kho.chuoi >= 15, vodich: kho.diem >= 6000, bachoc: daLam() >= 40, phihanh: kho.hoanhao, vua: kho.dinh >= 5}, m = Object.keys(dk).filter(k => dk[k] && !kho.do.includes(k));
+  kho.do.push(...m); luu(); return m;
+};
+const theDo = m => m.map(id => `<div class="moido">${anhNguoi(boDo(id))}<div><b>Bộ đồ mới: ${boDo(id).ten}</b>${boDo(id).cach}. <button type="button" class="nut phu" data-mac="${id}">Mặc luôn</button></div></div>`).join("");
+function hienTrai() {
+  const c = L.chang; tt = "trai"; hud(); manHinh("choi ketqua"); veTui(false); $("#go").innerHTML = ""; keu("sao"); const m = moKhoa();
+  $("#cuon").innerHTML = `<div class="giua">${sao(L.sao[c])}<h2>${["Tới Trại Rừng!", "Qua cầu, tới Trại Vách Đá!"][c]}</h2><p>${c === 0 ? `Em đúng ngay lần đầu ${L.dau[0]} trên 18 câu.` : `Em giữ chắc ${L.dau[1]} trên 8 tấm ván.`} Nghỉ ở trại, em được hồi đủ ${MANG} tim.</p>${theDo(m)}
+    <div class="dich"><b>${["Chặng 2: Cầu treo", "Chặng 3: Vách băng"][c]}</b><br>${["2 câu đúng sai. Mỗi câu có 4 ý, mỗi ý đúng giữ chắc một tấm ván.", "2 câu trả lời ngắn. Em tự tính và gõ đáp số. Chuẩn bị giấy nháp nhé."][c]}</div></div>`;
+  $("#cuon").scrollTop = 0; nut(["Bước lên cầu", "Leo vách băng"][c]);
+}
+function sangChang() { L.chang++; L.i = 0; L.xong = 0; L.no = []; L.mang = MANG; L.cho = null; L.luc = L.diem; L.van = L.chang === 1 ? [] : L.van; luu(); tiep(); }
+
+/* ── Kết quả ── */
+function hienKet() {
+  const lan1 = !L.ghi; tt = "ket"; hud(); manHinh("choi ketqua"); veTui(false); $("#go").innerHTML = "";
+  const cu = kho.diem, u = uCua(); let kl = false;
+  if (lan1) {
+    L.ghi = true; if (L.thang) { kho.dinh++; if (!L.saiGi && !L.tiepSuc) kho.hoanhao = true; }
+    if (L.diem > kho.diem) { kl = cu > 0; kho.diem = L.diem; kho.bong = L.bong; }
+    if (L.che === "ngay") { const n = kho.ngay[L.hat] ||= {diem: 0}; n.diem = Math.max(n.diem, L.diem); for (const k of Object.keys(kho.ngay)) if (+k < homNay()) delete kho.ngay[k]; }
+    L.kl = kl; L.hon = cu;
+  }
+  kl = L.kl; const m = lan1 ? moKhoa() : [], c = cuaCap(kho.xp), sau = CAP[c + 1], dau = L.dau[0] + (L.dau[2]), bai = Object.entries(L.bai).map(([k, [d, t]]) => ({k, d, t, v: d / t})).sort((a, b) => a.v - b.v || b.t - a.t);
+  const thieu = L.hon - L.diem;
+  $("#cuon").innerHTML = `<div class="giua"><h2>${L.thang ? "Em đã lên tới đỉnh!" : `Dừng ở ${CHANG[L.chang].ten.toLowerCase()}, mốc ${u}/22`}</h2>
+    <p class="lon">${nghin(L.diem)} <small>điểm${kl ? ", kỷ lục mới!" : ""}</small></p>${!kl && thieu > 0 ? `<p>Chỉ kém kỷ lục của em ${nghin(thieu)} điểm.</p>` : ""}
+    <div class="saos">${CHANG.map((C, k) => `<div>${sao(L.sao[k])}${C.ten}</div>`).join("")}</div>
+    <p>Đúng ngay lần đầu: ${L.dau[0]}/18 câu trắc nghiệm, ${L.dau[1]}/8 ý đúng sai, ${L.dau[2]}/2 câu trả lời ngắn. Chuỗi dài nhất ${L.caoChuoi} câu.</p>${theDo(m)}
+    <div class="dich">${sau ? `Còn <b>${nghin(sau[0] - kho.xp)} điểm</b> nữa em lên cấp <b>${sau[1]}</b>.<i class="vach"><u style="width:${(kho.xp - CAP[c][0]) / (sau[0] - CAP[c][0]) * 100}%"></u></i>` : `Em đã đạt cấp cao nhất: <b>${CAP[c][1]}</b>.`}</div>
+    ${L.che === "ngay" ? `<button type="button" class="nut phu" data-lam="khoe">Chép kết quả để đố bạn</button><p id="khoe" hidden></p>` : ""}
+    ${L.het && tramGan() ? `<button type="button" class="nut phu" data-lam="moi">Leo lượt mới từ chân núi</button>` : ""}
+    <h3>Kết quả theo phần</h3>${bai.map(x => `<div class="bb ${x.v < .7 ? "yeu" : ""}"><span>${CHU_DE[x.k]}</span><b>${x.d}/${x.t}</b><i class="vach"><u style="width:${Math.max(3, x.v * 100)}%"></u></i></div>`).join("")}
+    ${L.sai.length ? `<h3>Những câu em đã sai</h3>${L.sai.map(s => { const k = dungCau(s); return `<details><summary>${chu(k.de)}</summary><div>${k.hinh || ""}${k.q.dang === "ds" ? k.y.map(y => `<p><b>${y.k ? "Đúng" : "Sai"}:</b> ${chu(y.t)} ${chu(y.g)}</p>`).join("") : `<p><b>Đáp án:</b> ${k.q.dang === "tn" ? chu(k.pa.find(x => x.dung).t) : `${so(k.dap)} ${k.dv}`}</p><p>${chu(k.giai)}</p>`}</div></details>`; }).join("")}` : ""}
+    <button type="button" class="nut phu" data-lam="ve">Về màn hình đầu</button></div>`;
+  $("#cuon").scrollTop = 0; nut(L.het && tramGan() ? `Leo tiếp từ ${tramGan()}` : L.che === "ngay" ? "Leo lại Núi hôm nay" : "Leo lượt mới"); luu();
+}
+function tiepSuc() {                                                          // hết tim: leo lại từ trại gần nhất với câu mới, điểm trở về lúc tới trại
+  const m = luotMoi("thuong"), c = L.chang, x = c ? 0 : CHOI; Object.assign(L, {i: x, xong: x, no: [], mang: MANG, diem: c ? L.luc : L.bong[CHOI] || 0, chuoi: 0, het: false, ghi: false, cau: null, cho: null, tiepSuc: L.tiepSuc + 1}); L.dau[c] = Math.min(x, L.dau[c]); if (L.che !== "ngay") { L.ds[c] = c ? m.ds[c] : [...L.ds[0].slice(0, x), ...m.ds[0].filter(id => !L.ds[0].slice(0, x).includes(id)).slice(0, 18 - x)]; L.kho3 = m.kho3.filter(id => !L.ds[c].includes(id)).concat(m.kho3).slice(0, 3); L.hat = m.hat; } if (c === 1) L.van = [];
+  for (const k of Object.keys(L.bong)) if (+k > CHANG[c].goc + x) delete L.bong[k]; batDau(L);
+}
+function batDau(l) { L = l; kho.luot[l.che] = l; luu(); Canh.sach(); Canh.dat(uCua()); Canh.toMoc(uCua()); Canh.van(vanCho()); Canh.kyLuc(kho.moc); if (L.thang || L.het) return hienKet(); hud(); tiep(); }
+
+/* ── Màn hình đầu ── */
+const doDang = l => l && !l.het && !l.thang && (l.i > 0 || l.chang > 0 || l.cau);
+function veNha() {
+  tt = "nha"; L = null; cau = null; manHinh("nha"); Canh.sach(); Canh.mac(boDo(kho.mac)); Canh.van(Array(8).fill("")); Canh.toMoc(0); Canh.kyLuc(0); Canh.vui(); Canh.dat(18, 3); Canh.luot++;
+  const c = cuaCap(kho.xp), sau = CAP[c + 1], l = kho.luot.thuong, d = homNay(), n = kho.ngay[d], ln = kho.luot.ngay;
+  $("#anh").innerHTML = anhNguoi(boDo(kho.mac)); $("#tencap").textContent = CAP[c][1]; $("#concap").textContent = sau ? `Còn ${nghin(sau[0] - kho.xp)} điểm để lên cấp` : "Cấp cao nhất"; $("#vachcap").style.width = sau ? (kho.xp - CAP[c][0]) / (sau[0] - CAP[c][0]) * 100 + "%" : "100%";
+  $("#kldiem").textContent = kho.diem ? nghin(kho.diem) : "0"; $("#choi").textContent = doDang(l) ? `Leo tiếp, mốc ${CHANG[l.chang].goc + l.xong}/22` : "Leo núi"; $("#moi").hidden = !doDang(l);
+  $("#ngaychu").textContent = doDang(ln) && ln.hat === d ? "Đang leo dở" : n ? `Cao nhất ${nghin(n.diem)} điểm` : `${ngayChu(d)}, cả lớp cùng đề`;
+  $("#nst").textContent = `${daLam()}/${CAU_HOI.length}`; $("#ntd").textContent = `${kho.do.length}/${DO.length}`;
+  requestAnimationFrame(() => Canh.quay(...Canh.toanCanh()));
+}
+const tiengHinh = () => document.querySelectorAll(".tieng").forEach(b => { b.innerHTML = SVG(`<path d="M4 9v6h4l5 4V5L8 9z"/>${kho.tieng ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}`); b.setAttribute("aria-label", kho.tieng ? "Tắt âm thanh" : "Bật âm thanh"); });
+
+/* ── Bảng nổi ── */
+const mo = (ten, nd) => { $("#tamten").textContent = ten; $("#tamnd").innerHTML = nd; $("#tam").hidden = false; $("#tamnd").scrollTop = 0; };
+const DA = ["#e2dcef", "#d99058", "#a9b8d6", "#ffc93c"], vienDa = n => SVG(`<path d="M12 2L21 9L17 21H7L3 9Z" fill="${DA[n]}" stroke="#241a4d" stroke-opacity="${n ? 1 : .25}" stroke-width="1.500" stroke-linejoin="round"/>${n ? '<path d="M3 9H21M12 2L8.500 9L12 21L15.500 9Z" fill="#fff" fill-opacity=".4" stroke="#241a4d" stroke-opacity=".5" stroke-width=".9" stroke-linejoin="round"/>' : ""}`);
+function moSoTay() {
+  mo("Sổ tay", `<div class="chitiet" id="ct">Mỗi loại câu là một viên đá. Làm đúng 1 lần được đá đồng, 2 lần đá bạc, 3 lần đá vàng. Chạm vào viên đá để xem.</div>${Object.entries(CHU_DE).map(([k, t]) => { const ds = CAU_HOI.filter(q => q.cd === k); return `<h3>${t} (${ds.filter(q => kho.the[q.id]?.[0]).length}/${ds.length})</h3><div class="dacuoc">${ds.map(q => `<button type="button" data-da="${q.id}" aria-label="${q.ten}">${vienDa(Math.min(3, kho.the[q.id]?.[0] || 0))}</button>`).join("")}</div>`; }).join("")}`);
+}
+function moTuDo() { mo("Tủ đồ", `<div class="tudo">${DO.map(d => { const co = kho.do.includes(d.id); return `<button type="button" data-mac="${d.id}" aria-pressed="${kho.mac === d.id}" ${co ? "" : "disabled"}>${anhNguoi(d)}<b>${d.ten}</b>${co ? kho.mac === d.id ? "Đang mặc" : "Chạm để mặc" : d.cach}</button>`; }).join("")}</div>`); }
+const moCach = () => mo("Cách chơi", `<ul><li>Núi có 3 chặng: 18 câu trắc nghiệm, 2 câu đúng sai, 2 câu trả lời ngắn.</li><li>Trả lời đúng thì leo một mốc. Trả lời sai thì trượt chân, mất 1 trong ${MANG} tim, và câu đó quay lại ở cuối chặng. Gỡ được thì hồi 1 tim.</li><li>Đúng liên tiếp thì điểm được nhân lên, tối đa gấp đôi. Cứ 4 câu đúng liền nhau em được chọn một món đồ.</li><li>Tới trại là hồi đủ tim. Hết tim thì leo tiếp được từ trại gần nhất, hoặc từ chòi nghỉ ở mốc 9.</li><li>Mỗi lượt có câu mới và số mới. Câu em chưa gặp hoặc hay sai được ưu tiên.</li><li><b>Núi hôm nay:</b> trong một ngày, ai cũng gặp cùng câu, cùng số, nên so điểm với bạn rất công bằng.</li><li>Không tính giờ. Em chuẩn bị giấy nháp và máy tính. Điểm chỉ lưu trên máy này.</li></ul>`);
+
+/* ── Sự kiện ── */
+const vat = k => {
+  if (tt !== "hoi" || !L.tui[k]) return;
+  if (k === "khien") { $("#loi").textContent = "Dây bảo hiểm tự đỡ em khi trả lời sai."; return; }
+  if (k === "nua") { if (cau.q.dang === "tn") { if (cau.bo) return; const s = cau.pa.map((p, i) => p.dung ? -1 : i).filter(i => i >= 0); L.cau.bo = cau.bo = xucXac(cau.hat + 5).x(s).slice(0, 2); if (cau.bo.includes(chon)) chon = null; } else if (cau.q.dang === "ds") { if (cau.mo !== undefined) return; const i = [0, 1, 2, 3].find(i => chon[i] === null) ?? 0; L.cau.mo = cau.mo = i; chon[i] = cau.y[i].k; } else return; }
+  else { if (cau.goiY) return; L.cau.goiY = cau.goiY = true; }
+  L.tui[k]--; luu(); keu("ruong"); veCau(); nut("Chốt", !duoc());
+};
+const go = k => { if (tt !== "hoi" || cau.q.dang !== "ngan") return; $("#loi").textContent = ""; chon = k === "⌫" ? chon.slice(0, -1) : k === "−" ? chon.startsWith("−") ? chon.slice(1) : "−" + chon : chon.length < 9 ? chon + k : chon; $("#o").value = chon; nut("Chốt", !duoc()); };
+const mac = id => { kho.mac = id; luu(); Canh.mac(boDo(id)); keu("ruong"); };
+const chonPa = i => { if (chon === i) return tra(); chon = i; keu("chon"); document.querySelectorAll(".pa button").forEach((x, j) => x.setAttribute("aria-pressed", j === i)); nut("Chốt"); };
+$("#cuon").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return; const D = b.dataset;
+  if (D.mac) { mac(D.mac); b.textContent = "Đã mặc"; b.disabled = true; return; }
+  if (D.lam === "ve") return veNha(); if (D.lam === "moi") return batDau(luotMoi(L.che));
+  if (D.lam === "khoe") { const t = `Leo núi Vật lí 10, Núi hôm nay ${ngayChu(L.hat)}: mình được ${nghin(L.diem)} điểm, tới mốc ${uCua()}/22. Bạn leo được bao nhiêu?`, o = $("#khoe"); o.textContent = t; o.hidden = false; b.textContent = "Kết quả ở ô bên dưới"; try { navigator.clipboard.writeText(t).then(() => { b.textContent = "Đã chép, dán gửi bạn nhé"; }, () => {}); } catch { /* không chép được thì bạn ấy chọn chữ ở ô bên dưới */ } return; }
+  if (tt === "ngaba" && D.duong) { L.duong = D.duong; keu("chon"); luu(); return tiep(); }
+  if (tt === "ruong" && D.nhan) { L.tui[D.nhan]++; L.cho = null; keu("ruong"); luu(); return tiep(); }
+  if (tt !== "hoi") return;
+  if (D.i) return chonPa(+D.i);
+  if (D.y) { chon[+D.y] = D.v === "true"; keu("chon"); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); nut("Chốt", !duoc()); }
+});
+$("#tui").addEventListener("click", e => { const b = e.target.closest("[data-vat]"); if (b) vat(b.dataset.vat); });
+$("#go").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) go(b.dataset.k); });
+$("#go").addEventListener("input", e => { if (e.target.id === "o") { chon = e.target.value; $("#loi").textContent = ""; nut("Chốt", !duoc()); } });
+$("#nut").onclick = () => {
+  if (tt === "hoi" && duoc()) return tra();
+  if (tt === "xem") return L.thang || L.het ? hienKet() : tiep();
+  if (tt === "trai") return sangChang();
+  if (tt === "ket") return L.het && tramGan() ? tiepSuc() : batDau(luotMoi(L.che));
+};
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#tam").hidden) { $("#tam").hidden = true; return; }
+  if (e.target.id === "o" && e.key === "Enter" && duoc()) return tra();
+  if (tt === "hoi" && cau.q.dang === "tn") { const i = "abcd".indexOf(e.key.toLowerCase()), j = i >= 0 ? i : "1234".indexOf(e.key); if (j >= 0 && !cau.bo?.includes(j)) chonPa(j); }
+});
+$("#choi").onclick = () => batDau(doDang(kho.luot.thuong) ? kho.luot.thuong : luotMoi("thuong"));
+$("#moi").onclick = () => batDau(luotMoi("thuong"));
+$("#ngay").onclick = () => { const l = kho.luot.ngay; batDau(doDang(l) && l.hat === homNay() ? l : luotMoi("ngay")); };
+$("#mosotay").onclick = moSoTay; $("#motudo").onclick = moTuDo; $("#mocach").onclick = moCach;
+$("#dong").onclick = () => { $("#tam").hidden = true; if (tt === "nha") veNha(); };
+$("#tam").addEventListener("click", e => {
+  if (e.target.id === "tam") return $("#dong").onclick();
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.mac) { mac(b.dataset.mac); moTuDo(); }
+  if (b.dataset.da) { const q = THEO[b.dataset.da], [d, s] = kho.the[q.id] || [0, 0]; document.querySelectorAll("[data-da]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#ct").innerHTML = `<b>${q.ten}</b>${d || s ? `Đúng ${d} lần, sai ${s} lần.` : "Em chưa gặp câu này."} ${d ? "" : `Gợi ý: ${chu(q.goi)}`}`; }
+});
+$("#ve").onclick = () => { if (tt !== "di") veNha(); };
+document.querySelectorAll(".tieng").forEach(b => b.onclick = () => { kho.tieng = !kho.tieng; luu(); tiengHinh(); if (kho.tieng) keu("chon"); });
+
+Canh.dung($("#nui")); tiengHinh(); veNha();
+if (typeof ResizeObserver !== "undefined") { const roNha = new ResizeObserver(() => { if (tt === "nha") Canh.quay(...Canh.toanCanh()); }); roNha.observe($("#nui")); }
+window.__nui = {xem: () => ({tt, L, cau, kho, chon}), luotMoi, batDau, rutCau, dungCau, veNha};      // dùng cho bài kiểm tra tự động
+}
+
+</script>
+</body>
+</html>
