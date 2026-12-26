@@ -245,7 +245,7 @@ const ct = s => {
       if (c === "_" && s[j] === "^") { const [b, k] = doc_(s, j + 1); h += `<span class="ct2"><sup>${ct(b)}</sup><sub>${ct(a)}</sub></span>`; i = k; }
       else { h += c === "_" ? `<sub>${ct(a)}</sub>` : `<sup>${ct(a)}</sup>`; i = j; }
     }
-    else if (/[a-zA-Z]/.test(c) && !/[a-zA-Z]/.test(s[i + 1] || "") && !/[a-zA-Z]/.test(s[i - 1] || "")) { h += `<i>${c}</i>`; i++; }
+    else if (/[a-zA-Z]/.test(c)) { h += `<i>${c}</i>`; i++; }
     else { h += c === "<" ? "&lt;" : c === ">" ? "&gt;" : c; i++; }
   }
   return h;
@@ -706,7 +706,7 @@ function veNui(svg) {
   c.push(`<g transform="translate(470 1908)"><path d="M-24 0V-26H24V0Z" fill="#a8683f"/><path d="M-32-24L0-50L32-24Z" fill="#e5533f"/><path d="M0-50L32-24H8Z" fill="#b93a34"/><path d="M-7 0V-16H7V0Z" fill="#ffe07a"/></g>`);
   c.push(leu(196, 1240, "#ff6b4a", "#c93f4a", .82), lua(270, 1240), leu(548, 1160, "#3fb6c9", "#2277a8", .66));
   c.push(MOC.map(([x, y], i) => i === N_MOC ? "" : `<g class="moc" id="moc${i}" transform="translate(${x} ${y})"><circle r="${TRAI[i] || i === 9 ? 13 : 11}"/><text y="4.500" text-anchor="middle">${i || ""}</text></g>`).join(""));
-  c.push(`<g id="cokyluc" transform="translate(0 0)"><path d="M0 0V-46" stroke="${VIEN}" stroke-width="3" stroke-linecap="round"/><path d="M1-46L30-37L1-27Z" fill="#fff" stroke="${VIEN}" stroke-width="1.500"/><text x="4" y="-33" font-size="9">Kỷ lục</text></g>`);
+  c.push(`<g id="cokyluc" transform="translate(0 0)"><path d="M0 0V-46" stroke="${VIEN}" stroke-width="3" stroke-linecap="round"/><path d="M1-46H41L36-37L41-28H1Z" fill="#fff" stroke="${VIEN}" stroke-width="1.500"/><text x="5" y="-33.500" font-size="9">Kỷ lục</text></g>`);
   c.push(`<g id="co" transform="translate(${MOC[22][0] + 34} ${MOC[22][1] + 26})"><path d="M0 0V-92" stroke="${VIEN}" stroke-width="4" stroke-linecap="round"/><g class="vai"><path d="M2-90H54V-54H2Z" fill="#da251d"/><path d="M28-85l3.200 9.800h10.300l-8.300 6 3.200 9.800-8.400-6-8.400 6 3.200-9.800-8.300-6h10.300z" fill="#ff0"/></g></g>`);
   c.push(`<g id="nguoi"></g><g id="hat"></g>`);
   c.push(`<g class="may m1">${may(180, 2080, .8, "#fff", .0)}${may(820, 1160, 1, "#ffe4d6", .7)}${may(330, 900, .8, "#ffd8d0", .75)}${may(800, 420, .8, "#d9c9ff", .5)}</g><g class="chim"><path d="M250 1010q12-12 22 0q12-12 22 0M320 980q9-9 17 0q9-9 17 0M200 965q9-9 17 0q9-9 17 0" fill="none" stroke="${VIEN}" stroke-width="4" stroke-linecap="round"/></g>`);
@@ -978,7 +978,7 @@ function tiepSuc() {                                                          //
   const m = luotMoi("thuong"), c = L.chang, x = c ? 0 : CHOI; Object.assign(L, {i: x, xong: x, no: [], mang: MANG, diem: c ? L.luc : L.bong[CHOI] || 0, chuoi: 0, het: false, ghi: false, cau: null, cho: null, tiepSuc: L.tiepSuc + 1}); L.dau[c] = Math.min(x, L.dau[c]); if (L.che !== "ngay") { L.ds[c] = c ? m.ds[c] : [...L.ds[0].slice(0, x), ...m.ds[0].filter(id => !L.ds[0].slice(0, x).includes(id)).slice(0, 18 - x)]; L.kho3 = m.kho3.filter(id => !L.ds[c].includes(id)).concat(m.kho3).slice(0, 3); L.hat = m.hat; } if (c === 1) L.van = [];
   for (const k of Object.keys(L.bong)) if (+k > CHANG[c].goc + x) delete L.bong[k]; batDau(L);
 }
-function batDau(l) { L = l; kho.luot[l.che] = l; luu(); Canh.sach(); Canh.dat(uCua()); Canh.toMoc(uCua()); Canh.van(vanCho()); Canh.kyLuc(kho.moc); if (L.thang || L.het) return hienKet(); hud(); tiep(); }
+function batDau(l) { L = l; kho.luot[l.che] = l; luu(); Canh.sach(); Canh.dat(uCua()); Canh.toMoc(uCua()); Canh.van(vanCho()); Canh.kyLuc(kho.moc > uCua() ? kho.moc : 0); if (L.thang || L.het) return hienKet(); hud(); tiep(); }
 
 /* ── Màn hình đầu ── */
 const doDang = l => l && !l.het && !l.thang && (l.i > 0 || l.chang > 0 || l.cau);
