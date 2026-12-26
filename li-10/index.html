@@ -151,7 +151,7 @@ details{border-top:2px solid var(--nen)}summary{padding:12px 0;font-weight:500;l
 .ct{white-space:nowrap}.ct i{font-family:Georgia,"Times New Roman",serif;font-size:1.06em}
 sup,sub{font-size:.7em;line-height:0}
 .ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.92em;margin:0 3px}.ps>span:first-child{border-bottom:1.6px solid;padding:0 4px 1px}.ps>span:last-child{padding:1px 4px 0}
-.can{display:inline-flex;vertical-align:middle;align-items:stretch}.can>svg{width:11px;flex:none;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}.can>span{border-top:1.6px solid;padding:2px 3px 0 1px}
+.can{margin-left:3px;display:inline-flex;vertical-align:middle;align-items:stretch}.can>svg{width:11px;flex:none;align-self:stretch;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}.can>span{border-top:1.6px solid;padding:2px 3px 0 1px}
 .vt{position:relative;display:inline-block}.vt::before{content:"";position:absolute;left:0;right:-1px;top:.12em;height:1.4px;background:currentColor}.vt::after{content:"";position:absolute;right:-1px;top:calc(.12em - 2.2px);width:4.5px;height:4.5px;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
 .ct2{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.7em;line-height:1.05}.ct2 sup,.ct2 sub{font-size:1em;line-height:inherit;vertical-align:baseline}
 .bienbao{display:block;width:128px;margin:0 auto 14px}
@@ -1036,6 +1036,7 @@ $("#nut").onclick = () => {
 addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("#tam").hidden) { $("#tam").hidden = true; return; }
   if (e.target.id === "o" && e.key === "Enter" && duoc()) return tra();
+  if (e.key === "Enter" && !e.repeat && tt !== "nha" && !$("#nut").disabled && $("#tam").hidden && !e.target.closest?.("button,summary,input")) return $("#nut").onclick();
   if (tt === "hoi" && cau.q.dang === "tn") { const i = "abcd".indexOf(e.key.toLowerCase()), j = i >= 0 ? i : "1234".indexOf(e.key); if (j >= 0 && !cau.bo?.includes(j)) chonPa(j); }
 });
 $("#choi").onclick = () => batDau(doDang(kho.luot.thuong) ? kho.luot.thuong : luotMoi("thuong"));
