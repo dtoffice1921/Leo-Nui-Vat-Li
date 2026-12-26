@@ -877,13 +877,13 @@ function tiep() {
   luu(); hienCau();
 }
 function hienNgaBa() {
-  tt = "ngaba"; hud(); manHinh("choi"); veTui(false); nut("Chọn một đường", true); $("#go").innerHTML = ""; $("#loi").textContent = "";
+  tt = "ngaba"; hud(); manHinh("choi"); veTui(false); nut("Chọn một đường", true); $("#go").innerHTML = ""; $("#loi").textContent = ""; requestAnimationFrame(() => Canh.bay(Canh.gan(Canh.u), 300));
   $("#cuon").innerHTML = `<div class="giua"><h2>Ngã ba đường</h2><p>Em đi lối nào?</p><div class="the">
     <button type="button" data-duong="mon">${SVG('<path d="M4 30C10 22 22 24 20 16S10 12 14 4" fill="none" stroke="#c98f5c" stroke-width="7" stroke-linecap="round"/><path d="M4 30C10 22 22 24 20 16S10 12 14 4" fill="none" stroke="#f6d49a" stroke-width="4" stroke-linecap="round"/><path d="M25 12l5 9h-10z" fill="#0e8f8a"/><path d="M6 8l4 8H2z" fill="#0e8f8a"/>', "0 0 32 32")}<span><b>Lối mòn</b>Câu lí thuyết, điểm thường</span></button>
     <button type="button" data-duong="tat" class="lieu">${SVG('<path d="M3 30L13 6L18 13L22 4L30 30Z" fill="#7a62c4"/><path d="M13 6L18 13L16 30H3Z" fill="#ff9f8c"/><path d="M9 26L14 18L18 21L22 10" fill="none" stroke="#e5383b" stroke-width="2.500" stroke-dasharray="3 2.500" stroke-linecap="round"/>', "0 0 32 32")}<span><b>Đường tắt vách đá</b>Câu tính toán, điểm nhân đôi</span></button></div></div>`;
 }
 function hienRuong() {
-  tt = "ruong"; hud(); manHinh("choi"); veTui(false); nut("Chọn một món", true); $("#go").innerHTML = ""; keu("ruong");
+  tt = "ruong"; hud(); manHinh("choi"); veTui(false); nut("Chọn một món", true); $("#go").innerHTML = ""; keu("ruong"); requestAnimationFrame(() => Canh.bay(Canh.gan(Canh.u), 300));
   $("#cuon").innerHTML = `<div class="giua"><h2>Chuỗi ${L.chuoi} câu đúng</h2><p>Em được chọn một món đồ cho vào ba lô.</p><div class="the">${Object.entries(DOVAT).map(([k, v]) => `<button type="button" data-nhan="${k}">${hinhVat(k)}<span><b>${v.ten}</b>${v.ta}</span></button>`).join("")}</div></div>`;
 }
 
@@ -943,7 +943,7 @@ const moKhoa = () => {                                                        //
 };
 const theDo = m => m.map(id => `<div class="moido">${anhNguoi(boDo(id))}<div><b>Bộ đồ mới: ${boDo(id).ten}</b>${boDo(id).cach}. <button type="button" class="nut phu" data-mac="${id}">Mặc luôn</button></div></div>`).join("");
 function hienTrai() {
-  const c = L.chang; tt = "trai"; hud(); manHinh("choi ketqua"); veTui(false); $("#go").innerHTML = ""; keu("sao"); const m = moKhoa();
+  const c = L.chang; tt = "trai"; hud(); manHinh("choi ketqua"); veTui(false); $("#go").innerHTML = ""; keu("sao"); const m = moKhoa(); requestAnimationFrame(() => Canh.bay(Canh.gan(Canh.u), 300));
   $("#cuon").innerHTML = `<div class="giua">${sao(L.sao[c])}<h2>${["Tới Trại Rừng!", "Qua cầu, tới Trại Vách Đá!"][c]}</h2><p>${c === 0 ? `Em đúng ngay lần đầu ${L.dau[0]} trên 18 câu.` : `Em giữ chắc ${L.dau[1]} trên 8 tấm ván.`} Nghỉ ở trại, em được hồi đủ ${MANG} tim.</p>${theDo(m)}
     <div class="dich"><b>${["Chặng 2: Cầu treo", "Chặng 3: Vách băng"][c]}</b><br>${["2 câu đúng sai. Mỗi câu có 4 ý, mỗi ý đúng giữ chắc một tấm ván.", "2 câu trả lời ngắn. Em tự tính và gõ đáp số. Chuẩn bị giấy nháp nhé."][c]}</div></div>`;
   $("#cuon").scrollTop = 0; nut(["Bước lên cầu", "Leo vách băng"][c]);
