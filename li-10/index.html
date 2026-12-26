@@ -1037,6 +1037,7 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("#tam").hidden) { $("#tam").hidden = true; return; }
   if (e.target.id === "o" && e.key === "Enter" && duoc()) return tra();
   if (e.key === "Enter" && !e.repeat && tt !== "nha" && !$("#nut").disabled && $("#tam").hidden && !e.target.closest?.("button,summary,input")) return $("#nut").onclick();
+  if (tt === "hoi" && cau.q.dang === "ngan" && e.target.id !== "o" && !e.ctrlKey && !e.metaKey && !e.altKey) { const k = {Backspace: "⌫", ".": ",", "-": "−"}[e.key] || e.key; if (/^[0-9,⌫−]$/.test(k)) { e.preventDefault(); return go(k); } }
   if (tt === "hoi" && cau.q.dang === "tn") { const i = "abcd".indexOf(e.key.toLowerCase()), j = i >= 0 ? i : "1234".indexOf(e.key); if (j >= 0 && !cau.bo?.includes(j)) chonPa(j); }
 });
 $("#choi").onclick = () => batDau(doDang(kho.luot.thuong) ? kho.luot.thuong : luotMoi("thuong"));
