@@ -1,7 +1,7 @@
 /* Bộ câu hỏi Chương IV. Vật lí hạt nhân (Bài 21 đến Bài 24). Cách viết câu: xem đầu tệp cau-hoi.js.
    hn(A, Z, X): kí hiệu hạt nhân, số khối A ở trên, số hiệu Z ở dưới. */
 const hn = (A, Z, X) => `<span class="hn"><sup>${A}</sup><sub>${Z}</sub></span>${X}`;
-const UC = "1u.c<sup>2</sup> = 931,5 MeV", NAV = "N<sub>A</sub> = " + mu("6,02", 23) + " mol<sup>−1</sup>", mpn = "m<sub>p</sub> = 1,0073u, m<sub>n</sub> = 1,0087u";
+const UC = "1 amu = 931,5 MeV/c<sup>2</sup>", NAV = "N<sub>A</sub> = " + mu("6,02", 23) + " mol<sup>−1</sup>", mpn = "m<sub>p</sub> = 1,0073 amu, m<sub>n</sub> = 1,0087 amu";
 CAU_HOI.push(
 /* ───────── NHẬN BIẾT ───────── */
 {id: "bn01", bai: 21, muc: 1, dang: "chon", tao: () => ({
@@ -26,18 +26,18 @@ CAU_HOI.push(
   chon: [["năng lượng liên kết riêng."], ["năng lượng liên kết.", "Hạt nhân nặng có năng lượng liên kết lớn nhưng chưa chắc bền hơn. Phải chia cho số nucleon."], ["số khối.", "Hạt nhân có số khối rất lớn lại kém bền."], ["điện tích hạt nhân.", "Điện tích không cho biết mức độ bền vững."]],
   giai: "Năng lượng liên kết riêng là năng lượng liên kết tính cho một nucleon. Giá trị này càng lớn, hạt nhân càng bền vững."})},
 {id: "bn06", bai: 22, muc: 1, dang: "chon", tao: () => ({
-  de: "Trong phản ứng hạt nhân, đại lượng nào sau đây <b>không</b> được bảo toàn?",
-  chon: [["Tổng khối lượng nghỉ của các hạt."], ["Tổng số nucleon.", "Số khối (số nucleon) được bảo toàn."], ["Tổng điện tích.", "Điện tích được bảo toàn."], ["Tổng động lượng.", "Động lượng được bảo toàn."]],
-  giai: "Tổng khối lượng trước và sau phản ứng khác nhau. Phần chênh lệch tương ứng với năng lượng toả ra hoặc thu vào."})},
+  de: "Trong mọi phản ứng hạt nhân, đại lượng nào sau đây được bảo toàn?",
+  chon: [["Tổng số nucleon."], ["Tổng số neutron.", "Neutron có thể biến thành proton, ví dụ trong phóng xạ β<sup>−</sup>."], ["Tổng số proton.", "Tổng điện tích được bảo toàn, còn số proton có thể thay đổi, ví dụ trong phóng xạ β<sup>−</sup>."], ["Tổng khối lượng nghỉ của các hạt.", "Tổng khối lượng trước và sau phản ứng khác nhau, ứng với năng lượng toả ra hoặc thu vào."]],
+  giai: "Phản ứng hạt nhân tuân theo định luật bảo toàn số nucleon (số khối A) và định luật bảo toàn điện tích."})},
 {id: "bn07", bai: 22, muc: 1, dang: "chon", tao: r => {
-  const p = r.b(), H = "phản ứng phân hạch.", N = "phản ứng nhiệt hạch (tổng hợp hạt nhân).";
+  const p = r.b(), H = "phản ứng phân hạch.", N = "phản ứng tổng hợp hạt nhân (nhiệt hạch).";
   return {de: p ? "Một hạt nhân nặng hấp thụ neutron rồi vỡ thành hai hạt nhân có số khối trung bình, kèm theo vài neutron. Đó là" : "Hai hạt nhân rất nhẹ kết hợp thành một hạt nhân nặng hơn ở nhiệt độ rất cao. Đó là",
-    chon: [[p ? H : N], [p ? N : H, p ? "Nhiệt hạch là các hạt nhân nhẹ kết hợp lại." : "Phân hạch là hạt nhân nặng vỡ ra."], ["quá trình phóng xạ α.", "Phóng xạ α là hạt nhân tự phát ra hạt α."], ["phản ứng hoá học.", "Phản ứng hoá học chỉ thay đổi lớp vỏ electron, không làm biến đổi hạt nhân."]],
-    giai: "Phân hạch: hạt nhân nặng vỡ ra. Nhiệt hạch: các hạt nhân nhẹ kết hợp lại. Cả hai đều toả năng lượng."}; }},
+    chon: [[p ? H : N], [p ? N : H, p ? "Tổng hợp hạt nhân là các hạt nhân nhẹ kết hợp lại." : "Phân hạch là hạt nhân nặng vỡ ra."], ["quá trình phóng xạ α.", "Phóng xạ α là hạt nhân tự phát ra hạt α."], ["phản ứng hoá học.", "Phản ứng hoá học chỉ thay đổi lớp vỏ electron, không làm biến đổi hạt nhân."]],
+    giai: "Phân hạch: hạt nhân nặng vỡ ra. Tổng hợp hạt nhân: các hạt nhân nhẹ kết hợp lại. Cả hai đều toả năng lượng."}; }},
 {id: "bn08", bai: 22, muc: 1, dang: "chon", tao: () => ({
   de: "Hệ thức Einstein liên hệ giữa khối lượng m và năng lượng E tương ứng (c là tốc độ ánh sáng trong chân không) là",
   chon: [["E = mc<sup>2</sup>."], ["E = mc.", "Đơn vị không khớp: kg.m/s không phải là jun."], ["E = m<sup>2</sup>c.", "Khối lượng có số mũ 1, tốc độ có số mũ 2."], ["E = mc<sup>2</sup>/2.", "Hệ số 1/2 có trong công thức động năng, không có ở đây."]],
-  giai: "Khối lượng 1u tương ứng với năng lượng khoảng 931,5 MeV."})},
+  giai: "Khối lượng 1 amu tương ứng với năng lượng khoảng 931,5 MeV."})},
 {id: "bn09", bai: 23, muc: 1, dang: "chon", tao: () => ({
   de: "Hiện tượng phóng xạ của một hạt nhân",
   chon: [["có tính tự phát và ngẫu nhiên."], ["xảy ra nhanh hơn khi đun nóng mẫu chất.", "Phóng xạ không phụ thuộc nhiệt độ."], ["chỉ xảy ra khi có neutron bắn vào.", "Phóng xạ là quá trình tự phát, không cần tác động bên ngoài."], ["dừng lại khi nén mẫu chất ở áp suất cao.", "Phóng xạ không phụ thuộc áp suất."]],
@@ -52,11 +52,11 @@ CAU_HOI.push(
   giai: "Sau mỗi chu kì bán rã T, số hạt nhân phóng xạ còn lại bằng một nửa số có ở đầu chu kì đó."})},
 {id: "bn12", bai: 23, muc: 1, dang: "chon", tao: () => ({
   de: "Trong hệ SI, đơn vị của độ phóng xạ là",
-  chon: [["becquerel (Bq)."], ["electronvolt (eV).", "Electronvolt là đơn vị năng lượng."], ["đơn vị khối lượng nguyên tử (u).", "u là đơn vị khối lượng."], ["giây (s).", "Giây là đơn vị thời gian, dùng cho chu kì bán rã."]],
+  chon: [["becquerel (Bq)."], ["electronvolt (eV).", "Electronvolt là đơn vị năng lượng."], ["đơn vị khối lượng nguyên tử (amu).", "amu là đơn vị khối lượng."], ["giây (s).", "Giây là đơn vị thời gian, dùng cho chu kì bán rã."]],
   giai: "1 Bq = 1 phân rã trong một giây."})},
 {id: "bn13", bai: 24, muc: 1, dang: "chon", tao: () => ({
   de: "Nhà máy điện hạt nhân hiện nay lấy năng lượng từ",
-  chon: [["phản ứng phân hạch có kiểm soát."], ["phản ứng phân hạch không kiểm soát.", "Đó là trường hợp bom nguyên tử."], ["phản ứng nhiệt hạch.", "Chưa có nhà máy điện nhiệt hạch nào vận hành thương mại."], ["phản ứng đốt cháy uranium trong oxygen.", "Năng lượng đến từ biến đổi hạt nhân, không phải phản ứng cháy."]],
+  chon: [["phản ứng phân hạch có kiểm soát."], ["phản ứng phân hạch không kiểm soát.", "Đó là trường hợp bom nguyên tử."], ["phản ứng tổng hợp hạt nhân (nhiệt hạch).", "Chưa có nhà máy điện nào dùng phản ứng tổng hợp hạt nhân vận hành thương mại."], ["phản ứng đốt cháy uranium trong oxygen.", "Năng lượng đến từ biến đổi hạt nhân, không phải phản ứng cháy."]],
   giai: "Trong lò phản ứng, các thanh điều khiển hấp thụ bớt neutron để giữ phản ứng dây chuyền ổn định."})},
 {id: "bn14", bai: 24, muc: 1, dang: "chon", tao: () => ({
   de: "Để giảm liều chiếu khi phải làm việc gần nguồn phóng xạ, cách làm nào sau đây <b>sai</b>?",
@@ -102,7 +102,7 @@ CAU_HOI.push(
   chon: [["α, β, γ."], ["γ, β, α.", "Đây là thứ tự giảm dần."], ["α, γ, β.", "Tia γ đâm xuyên mạnh hơn tia β."], ["β, α, γ.", "Tia α bị một tờ giấy chặn lại, yếu hơn tia β."]],
   giai: "Tờ giấy chặn được tia α, tấm nhôm dày vài milimét chặn được tia β, còn tia γ cần lớp chì dày để giảm bớt."})},
 {id: "bh07", bai: 22, muc: 2, dang: "chon", tao: () => ({
-  de: "Phản ứng nhiệt hạch chỉ xảy ra ở nhiệt độ rất cao vì các hạt nhân cần",
+  de: "Phản ứng tổng hợp hạt nhân (nhiệt hạch) chỉ xảy ra ở nhiệt độ rất cao vì các hạt nhân cần",
   chon: [["có động năng đủ lớn để thắng lực đẩy tĩnh điện và lại gần nhau."], ["nở to ra để dễ va chạm với nhau.", "Kích thước hạt nhân không tăng theo nhiệt độ."], ["mất hết điện tích dương trước khi kết hợp.", "Điện tích hạt nhân không mất đi, tổng điện tích được bảo toàn."], ["được cung cấp thêm neutron từ bên ngoài.", "Đó là điều kiện để gây phản ứng phân hạch."]],
   giai: "Các hạt nhân đều mang điện dương nên đẩy nhau. Chúng phải tới rất gần nhau thì lực hạt nhân mới kéo chúng lại."})},
 {id: "bh08", bai: 23, muc: 2, dang: "chon", tao: r => {
@@ -136,12 +136,12 @@ CAU_HOI.push(
     ["Các neutron sinh ra có thể gây ra các phân hạch tiếp theo.", true, "Đó là cơ sở của phản ứng dây chuyền."],
     ["Tổng khối lượng các hạt sau phản ứng lớn hơn trước phản ứng.", false, "Phản ứng toả năng lượng nên tổng khối lượng sau phản ứng nhỏ hơn."],
     ["Năng lượng liên kết riêng của hai mảnh vỡ nhỏ hơn của uranium.", false, "Hai mảnh vỡ bền vững hơn nên có năng lượng liên kết riêng lớn hơn."],
-    ["Phản ứng này cần nhiệt độ hàng trăm triệu độ mới xảy ra.", false, "Đó là điều kiện của nhiệt hạch. Phân hạch này chỉ cần neutron chậm."]]})},
+    ["Phản ứng này cần nhiệt độ hàng trăm triệu độ mới xảy ra.", false, "Đó là điều kiện của phản ứng tổng hợp hạt nhân. Phân hạch này chỉ cần neutron chậm."]]})},
 {id: "bh13", bai: 23, muc: 2, dang: "ds", tao: () => ({
   de: "Xét các tia phóng xạ α, β<sup>−</sup>, γ đi vào vùng có điện trường đều.",
   y: [["Tia γ không bị lệch.", true, "Tia γ là sóng điện từ, không mang điện."],
     ["Tia α và tia β<sup>−</sup> lệch về hai phía ngược nhau.", true, "Tia α mang điện dương, tia β<sup>−</sup> mang điện âm."],
-    ["Tia α lệch về phía bản âm của tụ điện.", true, "Hạt α mang điện tích +2e nên bị bản âm hút."],
+    ["Tia α lệch theo chiều của đường sức điện.", true, "Hạt α mang điện tích +2e nên chịu lực điện cùng chiều với cường độ điện trường."],
     ["Tia γ bị lệch nhiều nhất vì có năng lượng lớn.", false, "Tia γ không mang điện nên không chịu lực điện."],
     ["Tia β<sup>−</sup> là dòng electron bật ra từ lớp vỏ nguyên tử.", false, "Electron này sinh ra trong hạt nhân khi một neutron biến thành proton."],
     ["Tia α đi xa được hàng trăm mét trong không khí.", false, "Tia α chỉ đi được vài xentimét trong không khí."]]})},
@@ -161,7 +161,7 @@ CAU_HOI.push(
     ["Chiếu xạ bằng tia γ có thể diệt vi khuẩn, giúp bảo quản thực phẩm lâu hơn.", true, "Tia γ phá huỷ tế bào vi khuẩn."],
     ["Nhà máy điện hạt nhân khi vận hành hầu như không thải khí CO<sub>2</sub>.", true, "Năng lượng đến từ phân hạch, không phải đốt nhiên liệu hoá thạch."],
     ["Thực phẩm chiếu xạ bằng tia γ đúng quy định sẽ trở thành nguồn phóng xạ.", false, "Tia γ đi qua thực phẩm, không để lại chất phóng xạ trong đó."],
-    ["Chất thải của lò phản ứng hạt nhân hết phóng xạ sau vài ngày.", false, "Một số sản phẩm có chu kì bán rã rất dài, phải cất giữ an toàn hàng nghìn năm."],
+    ["Chất thải của lò phản ứng hạt nhân hết phóng xạ sau vài ngày.", false, "Một số sản phẩm có chu kì bán rã rất dài, phải cất giữ an toàn hàng trăm năm hoặc lâu hơn."],
     ["Thanh điều khiển trong lò phản ứng dùng để phát thêm neutron.", false, "Thanh điều khiển hấp thụ bớt neutron để khống chế phản ứng."]]})},
 
 /* ───────── VẬN DỤNG: trả lời ngắn ───────── */
@@ -171,8 +171,8 @@ CAU_HOI.push(
     dap, sole: 1, dv: "", giai: `Số hạt nhân: ${so(m)} : ${A} × ${mu("6,02", 23)} = ${so(k * 6.02)}.10<sup>23</sup>.<br>Mỗi hạt nhân có ${A} − ${Z} = ${A - Z} neutron.<br>x = ${so(k * 6.02)} × ${A - Z} ≈ ${so(dap, 1)}.`}; }},
 {id: "bv02", bai: 22, muc: 3, dang: "ngan", tao: r => {
   const [A, Z, X, m] = r.p([[4, 2, "He", 4.0015], [7, 3, "Li", 7.0144], [12, 6, "C", 11.9967], [16, 8, "O", 15.9905], [56, 26, "Fe", 55.9207]]), d = Z * 1.0073 + (A - Z) * 1.0087 - m, dap = d * 931.5 / A;
-  return {p: {A, Z, m}, de: `Hạt nhân ${hn(A, Z, X)} có khối lượng ${so(m)}u. Cho ${mpn}, ${UC}. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon?`,
-    dap, sole: 2, dv: "MeV", giai: `Độ hụt khối: Δm = ${Z} × 1,0073 + ${A - Z} × 1,0087 − ${so(m)} = ${so(d)} (u).<br>Năng lượng liên kết: ${so(d)} × 931,5 ≈ ${so(d * 931.5, 2)} MeV.<br>Chia cho ${A} nucleon ≈ ${so(dap, 2)} MeV/nucleon.`}; }},
+  return {p: {A, Z, m}, de: `Hạt nhân ${hn(A, Z, X)} có khối lượng ${so(m)} amu. Cho ${mpn}, ${UC}. Năng lượng liên kết riêng của hạt nhân này là bao nhiêu MeV/nucleon?`,
+    dap, sole: 2, dv: "MeV", giai: `Độ hụt khối: Δm = ${Z} × 1,0073 + ${A - Z} × 1,0087 − ${so(m)} = ${so(d)} (amu).<br>Năng lượng liên kết: ${so(d)} × 931,5 ≈ ${so(d * 931.5, 2)} MeV.<br>Chia cho ${A} nucleon ≈ ${so(dap, 2)} MeV/nucleon.`}; }},
 {id: "bv03", bai: 22, muc: 3, dang: "ngan", tao: r => {
   const he = hn(4, 2, "He"), d = hn(2, 1, "H"), n = hn(1, 0, "n"), p = hn(1, 1, "p");
   const [pt, kl, m1, m2] = r.p([
@@ -180,8 +180,8 @@ CAU_HOI.push(
     [`${d} + ${hn(6, 3, "Li")} → ${he} + ${he}`, [["<sup>2</sup>H", 2.0136], ["<sup>6</sup>Li", 6.0135], ["<sup>4</sup>He", 4.0015]], 8.0271, 8.003],
     [`${p} + ${hn(7, 3, "Li")} → ${he} + ${he}`, [["proton", 1.0073], ["<sup>7</sup>Li", 7.0144], ["<sup>4</sup>He", 4.0015]], 8.0217, 8.003],
     [`${d} + ${d} → ${hn(3, 2, "He")} + ${n}`, [["<sup>2</sup>H", 2.0136], ["<sup>3</sup>He", 3.0149], ["neutron", 1.0087]], 4.0272, 4.0236]]), D = m1 - m2, dap = D * 931.5;
-  return {p: {m1, m2, kl: kl.map(x => x[1])}, de: `Cho phản ứng ${pt}. Khối lượng các hạt: ${kl.map(([a, b]) => `${a}: ${so(b)}u`).join("; ")}. Lấy ${UC}. Phản ứng toả năng lượng bao nhiêu MeV?`,
-    dap, sole: 1, dv: "MeV", giai: `Tổng khối lượng trước: ${so(m1)}u, sau: ${so(m2)}u.<br>Q = (${so(m1)} − ${so(m2)}) × 931,5 = ${so(D)} × 931,5 ≈ ${so(dap, 1)} MeV.`}; }},
+  return {p: {m1, m2, kl: kl.map(x => x[1])}, de: `Cho phản ứng ${pt}. Khối lượng các hạt: ${kl.map(([a, b]) => `${a}: ${so(b)} amu`).join("; ")}. Lấy ${UC}. Phản ứng toả năng lượng bao nhiêu MeV?`,
+    dap, sole: 1, dv: "MeV", giai: `Tổng khối lượng trước: ${so(m1)} amu, sau: ${so(m2)} amu.<br>Q = (${so(m1)} − ${so(m2)}) × 931,5 = ${so(D)} × 931,5 ≈ ${so(dap, 1)} MeV.`}; }},
 {id: "bv04", bai: 23, muc: 3, dang: "ngan", tao: r => {
   const [X, T, t, dv] = r.p([["iodine-131", 8, 20, "ngày"], ["iodine-131", 8, 12, "ngày"], ["phosphorus-32", 14.3, 30, "ngày"], ["polonium-210", 138, 100, "ngày"], ["polonium-210", 138, 200, "ngày"], ["cobalt-60", 5.27, 8, "năm"], ["cobalt-60", 5.27, 3, "năm"]]), m = r.p([20, 40, 50]), dap = m * 2 ** (-t / T);
   return {p: {T, t, m}, de: `Một mẫu ban đầu chứa ${m} g ${X} nguyên chất, chu kì bán rã ${so(T)} ${dv}. Sau ${t} ${dv}, khối lượng ${X} còn lại là bao nhiêu gam?`,
@@ -213,7 +213,7 @@ CAU_HOI.push(
   y: [["Hạt X là neutron.", true, "A = 2 + 3 − 4 = 1, Z = 1 + 1 − 2 = 0."],
     ["Phản ứng toả năng lượng 17,6 MeV.", true, "28,30 − (2,22 + 8,48) = 17,60 MeV."],
     ["Trong ba hạt nhân trên, <sup>4</sup>He bền vững nhất.", true, "Năng lượng liên kết riêng: 1,11; 2,83; 7,08 MeV/nucleon."],
-    ["Đây là phản ứng phân hạch.", false, "Hai hạt nhân nhẹ kết hợp lại nên đây là phản ứng nhiệt hạch."],
+    ["Đây là phản ứng phân hạch.", false, "Hai hạt nhân nhẹ kết hợp lại nên đây là phản ứng tổng hợp hạt nhân."],
     ["Tổng năng lượng liên kết trước phản ứng lớn hơn sau phản ứng.", false, "Trước là 10,70 MeV, sau là 28,30 MeV."],
     ["Nhà máy điện hạt nhân hiện nay dùng phản ứng này để phát điện.", false, "Các nhà máy hiện nay dùng phân hạch uranium hoặc plutonium."]]})},
 {id: "bv11", bai: 23, muc: 3, dang: "ds", tao: r => {
@@ -245,8 +245,8 @@ CAU_HOI.push(
       ["Hạ thêm thanh điều khiển vào lò thì công suất của lò tăng.", false, "Thanh điều khiển hấp thụ neutron nên công suất giảm."],
       ["Nước chảy qua lò chỉ có tác dụng dập tắt phản ứng.", false, "Nước tải nhiệt ra khỏi lò để tạo hơi quay tuabin, và ở nhiều lò còn làm chậm neutron."]]}; }},
 {id: "bv14", bai: 22, muc: 3, dang: "ds", tao: () => ({
-  de: `Hạt nhân ${hn(4, 2, "He")} có khối lượng 4,0015u, hạt nhân ${hn(12, 6, "C")} có khối lượng 11,9967u. Cho ${mpn}, ${UC}.`,
-  y: [["Độ hụt khối của <sup>4</sup>He là 0,0305u.", true, "2 × 1,0073 + 2 × 1,0087 − 4,0015 = 0,0305 (u)."],
+  de: `Hạt nhân ${hn(4, 2, "He")} có khối lượng 4,0015 amu, hạt nhân ${hn(12, 6, "C")} có khối lượng 11,9967 amu. Cho ${mpn}, ${UC}.`,
+  y: [["Độ hụt khối của <sup>4</sup>He là 0,0305 amu.", true, "2 × 1,0073 + 2 × 1,0087 − 4,0015 = 0,0305 (amu)."],
     ["Năng lượng liên kết của <sup>4</sup>He khoảng 28,4 MeV.", true, "0,0305 × 931,5 ≈ 28,4 MeV."],
     ["Ba hạt nhân <sup>4</sup>He kết hợp thành một hạt nhân <sup>12</sup>C thì toả năng lượng.", true, "3 × 4,0015 = 12,0045 lớn hơn 11,9967 nên phản ứng toả năng lượng."],
     ["Khối lượng hạt nhân <sup>4</sup>He lớn hơn tổng khối lượng của 2 proton và 2 neutron riêng lẻ.", false, "Khối lượng hạt nhân luôn nhỏ hơn tổng khối lượng các nucleon riêng lẻ."],

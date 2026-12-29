@@ -22,10 +22,10 @@ const BAI = {
   15: {ten: "Lực từ. Cảm ứng từ", nho: "F = BIL.sinθ, θ là góc giữa dây và đường sức từ. Chiều lực theo quy tắc bàn tay trái."},
   16: {ten: "Từ thông. Cảm ứng điện từ", nho: "Φ = BS.cosα, α là góc giữa đường sức và pháp tuyến. Chỉ khi Φ biến thiên mới có suất điện động."},
   17: {ten: "Máy phát điện xoay chiều", nho: "Giá trị hiệu dụng bằng giá trị cực đại chia √2. Tần số f = 1/T."},
-  18: {ten: "Ứng dụng cảm ứng điện từ", nho: "Máy biến áp: U₁/U₂ = N₁/N₂. Tăng điện áp n lần thì hao phí trên đường dây giảm n² lần."},
+  18: {ten: "Ứng dụng cảm ứng điện từ", nho: "Máy biến áp: U₁/U₂ = N₁/N₂. Máy chỉ dùng được với dòng điện xoay chiều và không làm đổi tần số."},
   19: {ten: "Điện từ trường. Sóng điện từ", nho: "Sóng điện từ là sóng ngang, truyền được trong chân không với tốc độ 3.10⁸ m/s, λ = c/f."},
   21: {ten: "Cấu trúc hạt nhân", nho: "Hạt nhân có Z proton và A − Z neutron. Đồng vị có cùng Z, khác A."},
-  22: {ten: "Phản ứng hạt nhân. Năng lượng liên kết", nho: "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền. 1u ứng với 931,5 MeV."},
+  22: {ten: "Phản ứng hạt nhân. Năng lượng liên kết", nho: "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền. 1 amu ứng với 931,5 MeV."},
   23: {ten: "Hiện tượng phóng xạ", nho: "Sau mỗi chu kì bán rã, số hạt nhân còn lại giảm một nửa."},
   24: {ten: "Công nghiệp hạt nhân", nho: "An toàn phóng xạ: giảm thời gian, tăng khoảng cách, dùng vật che chắn."}
 };

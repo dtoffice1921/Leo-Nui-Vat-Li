@@ -112,11 +112,10 @@ CAU_HOI.push(
   return {p: {U}, de: `Vôn kế xoay chiều mắc vào ổ điện chỉ ${U} V. Điện áp cực đại ở ổ điện khoảng`,
     chon: [[`${so(U * Math.SQRT2, 0)} V.`], [`${U} V.`, "Vôn kế xoay chiều chỉ giá trị hiệu dụng, không phải cực đại."], [`${so(U / Math.SQRT2, 0)} V.`, "Em chia cho √2. Giá trị cực đại phải lớn hơn giá trị hiệu dụng."], [`${2 * U} V.`, "Hệ số là √2, không phải 2."]],
     giai: `Vôn kế chỉ giá trị hiệu dụng. U<sub>0</sub> = U√2 = ${U} × 1,414 ≈ ${so(U * Math.SQRT2, 0)} V.`}; }},
-{id: "th09", bai: 18, muc: 2, dang: "chon", tao: r => {
-  const k = r.p([2, 4, 5, 10, 20]);
-  return {p: {k}, de: `Giữ nguyên công suất truyền đi và đường dây. Nếu tăng điện áp hiệu dụng ở đầu đường dây lên ${k} lần thì công suất hao phí do toả nhiệt trên đường dây`,
-    chon: [[`giảm ${k * k} lần.`], [`giảm ${k} lần.`, "Cường độ dòng điện giảm theo n lần, còn hao phí tỉ lệ với bình phương cường độ."], [`tăng ${k} lần.`, "Tăng điện áp làm giảm cường độ dòng điện nên hao phí giảm."], [`tăng ${k * k} lần.`, "Tăng điện áp làm giảm cường độ dòng điện nên hao phí giảm."]],
-    giai: `P không đổi, U tăng ${k} lần thì I giảm ${k} lần. Hao phí I<sup>2</sup>R giảm ${k}<sup>2</sup> = ${k * k} lần.`}; }},
+{id: "th09", bai: 18, muc: 2, dang: "chon", tao: () => ({
+  de: "Dây của đàn ghi ta điện phải làm bằng thép, không dùng dây nylon được. Lí do là",
+  chon: [["dây thép bị nhiễm từ, nên khi dao động nó làm từ thông qua cuộn dây cảm ứng biến thiên."], ["dây thép dẫn điện từ loa về cuộn dây cảm ứng.", "Dây đàn không nối vào mạch điện của loa."], ["dây thép dao động lâu hơn dây nylon nên âm to hơn.", "Âm to là nhờ máy tăng âm. Dây nylon dao động thì từ thông qua cuộn dây không đổi nên loa không kêu."], ["dây thép tạo ra điện tích khi được gảy.", "Đàn hoạt động nhờ cảm ứng điện từ, không phải nhiễm điện."]],
+  giai: "Dây thép ở gần nam châm nên bị nhiễm từ. Khi gảy, dây dao động làm từ thông qua cuộn dây cảm ứng biến thiên, sinh ra dòng điện cảm ứng đưa tới máy tăng âm và loa."})},
 {id: "th10", bai: 19, muc: 2, dang: "chon", tao: r => {
   const D = ["Sóng vô tuyến", "Tia hồng ngoại", "Ánh sáng nhìn thấy", "Tia tử ngoại", "Tia X", "Tia gamma"], bo = r.n(0, 2, 1), L = D.slice(bo, bo + 4), dai = r.b(), dung = dai ? L[0] : L[3];
   return {p: {dung}, de: `Trong các sóng điện từ sau, sóng nào có <b>${dai ? "bước sóng lớn nhất" : "tần số lớn nhất"}</b> trong chân không?`,
@@ -234,14 +233,14 @@ CAU_HOI.push(
       [`Công suất toả nhiệt trung bình là ${2 * I * I * R} W.`, false, `Đó là công suất tức thời cực đại. Công suất trung bình dùng giá trị hiệu dụng, bằng ${I * I * R} W.`],
       [`Ampe kế xoay chiều mắc nối tiếp chỉ ${so(I * Math.SQRT2, 2)} A.`, false, `Ampe kế chỉ giá trị hiệu dụng ${I} A.`]]}; }},
 {id: "tv13", bai: 18, muc: 3, dang: "ds", tao: r => {
-  const P = r.p([200, 400, 500]), R = r.p([5, 8, 10]), I = P / 10, h = I * I * R / 1000, k = h / P * 100;
-  return {p: {P, R}, de: `Một trạm phát truyền đi công suất ${P} kW bằng đường dây có điện trở tổng cộng ${R} Ω, điện áp hiệu dụng ở đầu đường dây là 10 kV. Coi điện áp và dòng điện cùng pha.`,
-    y: [[`Cường độ dòng điện hiệu dụng trên đường dây là ${I} A.`, true, `I = P/U = ${P} : 10 = ${I} A.`],
-      [`Công suất hao phí trên đường dây là ${so(h)} kW.`, true, `I<sup>2</sup>R = ${I}<sup>2</sup> × ${R} = ${so(h * 1000)} W = ${so(h)} kW.`],
-      [`Nếu tăng điện áp ở đầu đường dây lên 20 kV thì hao phí còn ${so(h / 4)} kW.`, true, "U tăng 2 lần thì I giảm 2 lần, hao phí giảm 4 lần."],
-      [`Hao phí chiếm ${so(2 * k)}% công suất truyền đi.`, false, `${so(h)} : ${P} = ${so(k)}%.`],
-      ["Để tăng điện áp trước khi truyền tải, người ta dùng máy biến áp có số vòng cuộn thứ cấp ít hơn cuộn sơ cấp.", false, "Muốn tăng áp thì cuộn thứ cấp phải có nhiều vòng hơn cuộn sơ cấp."],
-      ["Dùng dây dẫn có tiết diện nhỏ hơn thì hao phí giảm.", false, "Tiết diện nhỏ làm điện trở tăng nên hao phí tăng."]]}; }},
+  const [a, b, U] = r.p([[1100, 60, 12], [2200, 120, 12], [1100, 120, 24], [2200, 50, 5], [1100, 45, 9]]);
+  return {p: {a, b, U}, de: `Máy biến áp lí tưởng có cuộn sơ cấp ${a} vòng, cuộn thứ cấp ${b} vòng. Cuộn sơ cấp mắc vào điện áp xoay chiều có giá trị hiệu dụng 220 V, tần số 50 Hz. Cuộn thứ cấp để hở.`,
+    y: [[`Điện áp hiệu dụng ở hai đầu cuộn thứ cấp là ${U} V.`, true, `U<sub>2</sub> = U<sub>1</sub>.N<sub>2</sub>/N<sub>1</sub> = 220 × ${b} : ${a} = ${U} V.`],
+      ["Đây là máy hạ áp.", true, "Cuộn thứ cấp có ít vòng hơn nên điện áp ra nhỏ hơn điện áp vào."],
+      ["Điện áp ở cuộn thứ cấp có tần số 50 Hz.", true, "Máy biến áp không làm thay đổi tần số."],
+      [`Mắc cuộn sơ cấp vào nguồn điện không đổi 220 V thì điện áp ở cuộn thứ cấp vẫn là ${U} V.`, false, "Dòng điện không đổi tạo từ thông không đổi, nên không có suất điện động cảm ứng ở cuộn thứ cấp."],
+      ["Tăng gấp đôi số vòng của cuộn thứ cấp thì điện áp ở cuộn này giảm một nửa.", false, `Điện áp ở cuộn thứ cấp tỉ lệ thuận với số vòng của nó nên tăng gấp đôi, thành ${2 * U} V.`],
+      ["Cuộn dây nối với nguồn điện gọi là cuộn thứ cấp.", false, "Cuộn nối với nguồn là cuộn sơ cấp. Cuộn nối với tải tiêu thụ là cuộn thứ cấp."]]}; }},
 {id: "tv14", bai: 18, muc: 3, dang: "ds", tao: () => ({
   de: "Bếp từ có một cuộn dây đặt dưới mặt kính, được cấp dòng điện xoay chiều tần số cao. Khi đặt nồi có đáy bằng thép lên bếp, nồi nóng lên.",
   y: [["Từ trường biến thiên của cuộn dây sinh ra dòng điện xoáy trong đáy nồi.", true, "Từ thông qua đáy nồi biến thiên nên có dòng điện cảm ứng khép kín trong khối kim loại."],
@@ -271,10 +270,10 @@ CAU_HOI.push(
     chon: [[b(U, w)], [b(U, w / 2), `Em lấy ω = π/T. Phải là ω = 2π/T.`], [b(U, w, " + π/2"), "Tại t = 0 điện áp đang cực đại, nên pha ban đầu bằng 0."], [b(U + "√2", w), "Giá trị đọc trên đỉnh đồ thị đã là giá trị cực đại, không nhân thêm √2."]],
     giai: `Đỉnh đồ thị: U<sub>0</sub> = ${U} V. Chu kì T = ${T} ms = ${so(T / 1000)} s nên ω = 2π/T = ${w}π rad/s.<br>Tại t = 0, u = U<sub>0</sub> nên pha ban đầu bằng 0.`}; }},
 {id: "tv18", bai: 18, muc: 3, dang: "chon", tao: r => {
-  const [x, k] = r.p([[20, 2], [16, 2], [18, 3], [16, 4], [20, 5], [10, 2]]);
-  return {p: {x, k}, de: `Khi truyền tải điện, hao phí trên đường dây chiếm ${x}% công suất truyền đi. Giữ nguyên công suất truyền đi và đường dây, tăng điện áp ở đầu đường dây lên ${k} lần. Hao phí lúc này chiếm`,
-    chon: [[`${so(x / k / k, 2).replace(/,?0+$/, "")}%.`], [`${so(x / k)}%.`, "Hao phí giảm theo bình phương của số lần tăng điện áp."], [`${x}%.`, "Hao phí thay đổi vì cường độ dòng điện trên đường dây đã giảm."], [`${x * k}%.`, "Tăng điện áp thì hao phí giảm, không tăng."]],
-    giai: `U tăng ${k} lần thì hao phí giảm ${k * k} lần: ${x}% : ${k * k} = ${so(x / k / k, 2).replace(/,?0+$/, "")}%.`}; }},
+  const [N, n, U, V] = r.p([[60, 30, 12, 18], [40, 20, 6, 9], [90, 30, 9, 12], [120, 60, 24, 36], [100, 20, 10, 12]]);
+  return {p: {N, n, U, V}, de: `Một máy biến áp lí tưởng có cuộn thứ cấp để hở, điện áp hiệu dụng ở hai đầu cuộn này là ${U} V. Giữ nguyên cuộn sơ cấp và nguồn điện, quấn thêm ${n} vòng vào cuộn thứ cấp thì điện áp này là ${V} V. Lúc đầu cuộn thứ cấp có`,
+    chon: [[`${N} vòng.`], [`${N + n} vòng.`, "Đó là số vòng sau khi đã quấn thêm."], [`${n} vòng.`, "Đó là số vòng quấn thêm."], [`${so(n * V / U)} vòng.`, "Em lấy số vòng quấn thêm nhân với tỉ số hai điện áp. Tỉ số này áp dụng cho toàn bộ số vòng của cuộn thứ cấp."]],
+    giai: `Điện áp thứ cấp tỉ lệ thuận với số vòng: (N + ${n})/N = ${V} : ${U}.<br>Suy ra N = ${n} × ${U} : (${V} − ${U}) = ${N} vòng.`}; }},
 {id: "tv19", bai: 19, muc: 3, dang: "chon", tao: r => {
   const t = r.p([0.1, 0.2, 0.3, 0.4, 0.6]), d = 150 * t;
   return {p: {t}, de: `Ra-đa phát một xung sóng điện từ và nhận được xung phản xạ từ máy bay sau ${so(t)} ms. Lấy ${TOC}. Khoảng cách từ ra-đa đến máy bay là`,

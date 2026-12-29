@@ -25,7 +25,7 @@ def bv02(n, de): (A, Z), = hat(de); m, mp, mn, u, mev = n; assert (mp, mn, u, me
 def bv03(n, de, q):
     h = hat(de.split("Khối lượng")[0]); assert len(h) == 4 and h[0][0]+h[1][0] == h[2][0]+h[3][0] and h[0][1]+h[1][1] == h[2][1]+h[3][1]
     M = {(2,1): 2.0136, (3,1): 3.0155, (4,2): 4.0015, (1,0): 1.0087, (1,1): 1.0073, (6,3): 6.0135, (7,3): 7.0144, (3,2): 3.0149}
-    assert all(abs(M[x] - y) < 1e-9 for x, y in zip(list(dict.fromkeys(h)), q["p"]["kl"])); assert all(f"{y}".replace(".", ",") + "u" in de for y in q["p"]["kl"])
+    assert all(abs(M[x] - y) < 1e-9 for x, y in zip(list(dict.fromkeys(h)), q["p"]["kl"])); assert all(f"{y}".replace(".", ",") + " amu" in de for y in q["p"]["kl"])
     return (M[h[0]]+M[h[1]]-M[h[2]]-M[h[3]])*931.5
 def bv05(n, de): k, A, T, NA, _, s = n[0], n[-5], n[-4], n[-3], n[-2], n[-1]; e = int(re.search(r"x\.10<sup>(\d+)", de)[1]); assert s == 86400 and NA == 6.02e23; return log(2)/(T*s)*k*1e-6/A*NA/10**e
 giai = {
@@ -48,9 +48,9 @@ chon = {
  "kv15": lambda n, a, q: abs((1e5+1000*10*a[0])/1e5 - n[3]) < 1e-9, "kv16": lambda n, a, q: abs(a[0]+273-300*(1+n[1]/100)) < 1e-6,
  "kv18": lambda n, a, q: abs(a[0]-sqrt(n[1]/n[0])) <= .0051, "kv19": lambda n, a, q: abs(a[0]-100*(1-(n[0]+273)/(n[1]+273))) <= .0501,
  "tn12": lambda n, a, q: ("√2cos" in q["de"]) and a[0] == (n[0] if re.search(r"i = \d", q["de"]) else 1), "th05": lambda n, a, q: abs(a[0]-n[1]*n[0]*1e-4*sin(radians(n[2]))*1000) < 1e-9,
- "th07": lambda n, a, q: a[0] == 1000/q["p"]["T"], "th08": lambda n, a, q: abs(a[0]-n[0]*sqrt(2)) <= .5, "th09": lambda n, a, q: a[0] == n[0]**2,
+ "th07": lambda n, a, q: a[0] == 1000/q["p"]["T"], "th08": lambda n, a, q: abs(a[0]-n[0]*sqrt(2)) <= .5,
  "tv15": lambda n, a, q: abs(a[0]*1e-3*4*n[0]/100 - 4*q["p"]["a"]*1e-3) < 1e-9, "tv16": lambda n, a, q: abs(a[0]-n[0]*n[1]*1e-4*q["p"]["b"]/.2) < 1e-6,
- "tv17": lambda n, a, q: a[0] == q["p"]["U"] and abs(a[1]*pi - 2*pi/(q["p"]["T"]/1000)) < 1e-6, "tv18": lambda n, a, q: abs(a[0]-n[0]/n[1]**2) <= .0051,
+ "tv17": lambda n, a, q: a[0] == q["p"]["U"] and abs(a[1]*pi - 2*pi/(q["p"]["T"]/1000)) < 1e-6, "tv18": lambda n, a, q: abs((a[0]+n[1])/a[0] - n[2]/n[0]) < 1e-9,
  "tv19": lambda n, a, q: abs(a[0]*1000*2 - 3e8*n[0]*1e-3) < 1e-3,
  "bn02": lambda n, a, q: a[0] == (lambda h: h[0]-h[1])(hat(q["de"])[0]),
  "bh01": lambda n, a, q: abs(a[0]-(q["p"]["A2"]/q["p"]["A1"])**(1/3)) < 1e-9,
@@ -79,7 +79,7 @@ Y = lambda q, i: nums(q["y"][i][0])
 g = lambda a, b, e=1e-6: abs(a-b) <= e
 def kv12(q, n): V, t = n[0], n[3]; d = 1.2*300/(t+273); return n[1:3] == [27, 1.2] and g(Y(q, 1)[0], d) and g(Y(q, 2)[0], V*(1.2-d))
 def kv13(q, n): return g(Y(q, 0)[0]/1e23, n[0]*6.02) and g(Y(q, 1)[0]/1e-21, 1.5*1.38e-2*n[1], 1e-6) and Y(q, 2)[0] == 2*n[1]
-def tv13(q, n): P, R, U = n; I = P/U; h = I*I*R/1000; return g(Y(q, 0)[0], I) and g(Y(q, 1)[0], h) and g(Y(q, 2)[1], (P/20)**2*R/1000) and not g(Y(q, 3)[0], h/P*100)
+def tv13(q, n): a, b, U1, f = n[:4]; return (U1, f) == (220, 50) and g(Y(q, 0)[0], U1*b/a) and b < a and Y(q, 2)[0] == f
 ds = {
  "kh12": lambda q, n: (lambda c: len({round(a*b, 6) for a, b in zip(c[0], c[1])}) == 1 and g(Y(q, 1)[-1]*30, c[0][0]*c[1][0]))(cot(q["hinh"])),
  "kh13": lambda q, n: (lambda c: len({round(b/(a+273), 9) for a, b in zip(c[0], c[1])}) == 1 and g(Y(q, 2)[-1], c[1][0]/(c[0][0]+273)*360))(cot(q["hinh"])),
